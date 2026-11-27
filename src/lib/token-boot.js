@@ -1,9 +1,9 @@
 /* Apply saved theme tokens before first paint. Keep in sync with tokens.ts. */
 (function () {
   var KEY = 'kham.tokens';
-  var theme = 'dark';
+  var theme = 'light';
   var hue = 39;
-  var saturation = 120;
+  var saturation = 65;
   var radius = 4;
   try {
     var raw = localStorage.getItem(KEY);

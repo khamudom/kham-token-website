@@ -18,8 +18,8 @@ interface TokenState {
 }
 
 const TOKEN_KEY = 'kham.tokens';
-const DEFAULT_THEME: ThemeName = 'dark'; /* cool charcoal night */
-const TOKEN_DEFAULTS = { hue: 39, saturation: 120, radius: 4 } as const;
+const DEFAULT_THEME: ThemeName = 'light'; /* warm off-white day */
+const TOKEN_DEFAULTS = { hue: 39, saturation: 65, radius: 4 } as const;
 
 const root = document.documentElement;
 

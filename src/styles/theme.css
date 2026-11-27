@@ -1,23 +1,20 @@
 /* ================================================================
    KHAM.UDOM: THE KEY VISUAL. A Charm UX theme override.
 
-   THESIS: cream type column beside a live hover-expand button
-   anatomy: every layer a design-token decision; the accent token
-   recolors UI chrome and the diagram together. No animated ground.
-   OWN-WORLD: Neo Mirai trio: cream paper / mustard gold marks /
-   burnt-orange action from live --accent-h; Exo 2 + Source
-   Serif 4 + Azeret Mono; pill CTAs; dark anatomy stage.
-   STORY: a hiring manager reads the claim, sees the component
-   exploded into tokens, opens the panel, and watches layers re-ink.
-   FIRST VIEWPORT: cream claim left, isometric button anatomy right.
-   FORM: Key Visual split + work-native anatomy figure.
+   THESIS: a light, welcoming type column beside a live hover-expand
+   button anatomy: every layer a design-token decision; the accent
+   token recolors UI chrome and the diagram together.
+   LIGHT (default): warm off-white page, lighter lifted surfaces,
+   slightly deeper alternate bands, warm near-black ink, and one
+   muted accent driven by --accent-h / --accent-s.
+   Exo 2 + Source Serif 4 + Azeret Mono.
 
    Every ch-* component is themed through Charm's token layer;
    the token panel mutates these live.
    ================================================================ */
 :root {
   --accent-h: 39;
-  --accent-s: 120;
+  --accent-s: 65; /* muted by default; the panel can push it up */
   --radius: 4px;
   --border-w: 1px;
 
@@ -33,61 +30,65 @@
   --color-primary-50: oklch(
     0.96 calc(0.03 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-50-alt: #1c1712;
+  --color-primary-50-alt: #2b2926;
   --color-primary-100: oklch(
     0.92 calc(0.05 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-100-alt: #1c1712;
+  --color-primary-100-alt: #2b2926;
   --color-primary-200: oklch(
     0.86 calc(0.1 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-200-alt: #1c1712;
+  --color-primary-200-alt: #2b2926;
   --color-primary-300: oklch(
     0.76 calc(0.14 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-300-alt: #f5f2e7;
+  --color-primary-300-alt: #faf8f4;
   --color-primary-400: oklch(
     0.68 calc(0.16 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-400-alt: #f5f2e7;
+  --color-primary-400-alt: #faf8f4;
   --color-primary-500: oklch(
     0.6 calc(0.17 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-500-alt: #f5f2e7;
+  --color-primary-500-alt: #faf8f4;
   --color-primary-600: oklch(
     0.54 calc(0.16 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-600-alt: #f5f2e7;
+  --color-primary-600-alt: #faf8f4;
   --color-primary-700: oklch(
     0.46 calc(0.14 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-700-alt: #f5f2e7;
+  --color-primary-700-alt: #faf8f4;
   --color-primary-800: oklch(
     0.36 calc(0.11 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-800-alt: #f5f2e7;
+  --color-primary-800-alt: #faf8f4;
   --color-primary-900: oklch(
     0.28 calc(0.08 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-900-alt: #f5f2e7;
+  --color-primary-900-alt: #faf8f4;
   --color-primary-950: oklch(
     0.2 calc(0.05 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-950-alt: #f5f2e7;
+  --color-primary-950-alt: #faf8f4;
 
-  --color-neutral-0: #f5f2e7;
-  --color-neutral-50: #f0ebdc;
-  --color-neutral-100: #ebe4d2;
-  --color-neutral-200: #e2d6c4;
-  --color-neutral-300: #cbbba3;
-  --color-neutral-400: #9a8b76;
-  --color-neutral-500: #5c5348;
-  --color-neutral-600: #4a433a;
-  --color-neutral-700: #38332c;
-  --color-neutral-800: #28241f;
-  --color-neutral-900: #1c1712;
-  --color-neutral-950: #14100c;
-  --color-neutral-1000: #0c0a08;
+  /* Warm neutrals. Step 50 is the lifted surface (lighter than the
+     page), which Charm itself never reads; 100 is the alternate band.
+     Contrast on page / surface / band: ink 13.1 / 13.7 / 11.8,
+     muted 6.6 / 6.8 / 5.9. */
+  --color-neutral-0: #f6f3ee;
+  --color-neutral-50: #faf8f4;
+  --color-neutral-100: #ece7df;
+  --color-neutral-200: #e0d9ce;
+  --color-neutral-300: #c9c0b3;
+  --color-neutral-400: #968d80;
+  --color-neutral-500: #5c564e;
+  --color-neutral-600: #4a4540;
+  --color-neutral-700: #3a3632;
+  --color-neutral-800: #312e2b;
+  --color-neutral-900: #2b2926;
+  --color-neutral-950: #1f1d1b;
+  --color-neutral-1000: #141312;
 
   --bg: var(--color-neutral-0);
   --paper: var(--color-neutral-0);
@@ -95,12 +96,16 @@
   --surface-2: var(--color-neutral-100);
   --ink: var(--color-neutral-900);
   --muted: var(--color-neutral-500);
-  --line: rgb(28 23 18 / 0.14);
+  --line: rgb(43 41 38 / 0.13);
   --rule-ink: var(--color-neutral-900);
-  --accent: var(--color-primary-500);
-  --accent-ink: var(--color-primary-600);
+  /* Light theme uses deeper steps so the muted accent stays legible:
+     fills at 600 (4.99:1 behind --accent-contrast at the default
+     hue), text at 700 (6.0:1+ on page, surface, and band). */
+  --accent: var(--color-primary-600);
+  --accent-hover: var(--color-primary-700);
+  --accent-ink: var(--color-primary-700);
   --accent-soft: var(--color-primary-100);
-  --accent-contrast: #f5f2e7;
+  --accent-contrast: #faf8f4;
   /* Fixed Neo Mirai mustard: labels/marks. Vivid gold fails AA on
      cream, so --gold-ink is the readable paper role; --gold is for
      night / dark grounds. */
@@ -108,7 +113,7 @@
   --gold-ink: #8b6914;
   --media-ground: #000000;
   --pure-white: #ffffff;
-  --scrim: rgb(20 16 12 / 0.55);
+  --scrim: rgb(31 29 27 / 0.55);
   --anatomy-ground: #14161b;
   --anatomy-ink: #e8edf4;
   --anatomy-muted: #8b93a0;
@@ -134,7 +139,7 @@
   --button-active-shadow: none;
   --button-focus-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--accent);
 
-  --card-bg-color: var(--surface-2);
+  --card-bg-color: var(--bg);
   --card-fg-color: var(--ink);
   --card-border-color: var(--line);
   --card-border-size: var(--border-w);
@@ -163,7 +168,7 @@
   --dialog-border-color: var(--line);
   --dialog-border-width: var(--border-w);
   --dialog-border-radius: var(--radius);
-  --dialog-backdrop-color: rgb(20 16 12 / 0.55);
+  --dialog-backdrop-color: rgb(31 29 27 / 0.45);
   --dialog-shadow: none;
   --dialog-size: min(380px, 92vw);
   --dialog-max-width: 380px;
@@ -190,11 +195,11 @@
   --radio-bg-color: var(--accent);
   --radio-border-color: var(--muted);
   --radio-checked-border-color: var(--accent);
-  --radio-hover-bg-color: var(--color-primary-600);
-  --radio-hover-border-color-checked: var(--color-primary-600);
+  --radio-hover-bg-color: var(--accent-hover);
+  --radio-hover-border-color-checked: var(--accent-hover);
   --radio-hover-border-color-unchecked: var(--ink);
-  --radio-active-bg-color: var(--color-primary-600);
-  --radio-active-border-color-checked: var(--color-primary-600);
+  --radio-active-bg-color: var(--accent-hover);
+  --radio-active-border-color-checked: var(--accent-hover);
   --radio-active-border-color-unchecked: var(--ink);
   --radio-label-checked-fg-color: var(--ink);
   --radio-label-checked-hover-fg-color: var(--ink);
@@ -234,6 +239,7 @@
   --color-neutral-1000: #ffffff;
   --line: rgb(238 241 244 / 0.14);
   --accent: var(--color-primary-500);
+  --accent-hover: var(--color-primary-600);
   --accent-ink: var(--color-primary-500);
   --accent-contrast: #0e1114;
   --gold: #d49a00;
@@ -265,6 +271,7 @@
   --color-neutral-1000: #ffffff;
   --line: #ffffff;
   --accent: var(--color-primary-500);
+  --accent-hover: var(--color-primary-600);
   --accent-ink: var(--color-primary-500);
   --accent-contrast: #000000;
   --gold: #ffff00;
@@ -282,10 +289,10 @@
   --button-focus-bg-color: var(--accent);
   --button-focus-fg-color: var(--accent-contrast);
   --button-focus-border-color: var(--accent);
-  --button-hover-bg-color: var(--color-primary-600);
+  --button-hover-bg-color: var(--accent-hover);
   --button-hover-fg-color: var(--accent-contrast);
-  --button-hover-border-color: var(--color-primary-600);
-  --button-active-bg-color: var(--color-primary-700);
+  --button-hover-border-color: var(--accent-hover);
+  --button-active-bg-color: var(--accent-hover);
   --button-active-fg-color: var(--accent-contrast);
   font-size: var(--step-0);
 }
@@ -319,10 +326,10 @@
   --button-border-radius: var(--radius);
   --button-padding-x: 1.1rem;
   --button-padding-y: 0.5rem;
-  --button-hover-bg-color: var(--color-primary-600);
+  --button-hover-bg-color: var(--accent-hover);
   --button-hover-fg-color: var(--accent-contrast);
-  --button-hover-border-color: var(--color-primary-600);
-  --button-active-bg-color: var(--color-primary-700);
+  --button-hover-border-color: var(--accent-hover);
+  --button-active-bg-color: var(--accent-hover);
   --button-active-fg-color: var(--accent-contrast);
   font-family: var(--font-mono);
   font-size: var(--step--1);
