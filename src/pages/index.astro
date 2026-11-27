@@ -54,178 +54,117 @@ import SiteFooter from "../components/SiteFooter.astro";
       </div>
     </section>
 
-    <!-- 02 · work: featured editorial + proof strip + index (not a card grid) -->
+    <!-- 02 · work: three featured projects + compact index -->
     <section class="band" id="work">
       <div class="wrap">
         <header class="band-head">
-          <h2 class="band-title">
-            Design systems, tools, prototypes, and software that shipped.
-          </h2>
+          <h2 class="band-title">Selected work.</h2>
         </header>
 
-        <article class="feature-band product-band">
-          <div class="feature-band-copy">
-            <p class="org">
-              <span>Microsoft CoreAI · systems</span><span>2025-2026</span>
-            </p>
-            <h3>CoreAI Design System</h3>
-            <p class="lede-sm">
-              Two projects on Microsoft CoreAI. The CoreAI Design System unifies
-              Azure Developer Services and related Azure Dev portal apps on
-              Fluent UI, with a React theme package, Storybook, and an MCP so
-              people and agents share the same foundations. I also work with the
-              Foundry Toolkit team on <strong>vsc-ui-react</strong>: VS
-              Code-styled Fluent components that ship in an extension with 1.2M+
-              installs.
-            </p>
-            <div class="card-links">
+        <div class="featured">
+          <article class="feature-band">
+            <div class="feature-band-copy">
+              <p class="org">
+                <span>Microsoft CoreAI · systems · AI tools</span><span
+                  >2025-2026</span
+                >
+              </p>
+              <h3>CoreAI Design System</h3>
+              <!-- TODO(kham): name the specific MCP tools/resources (the case
+                   study says it serves getting-started guidance, usage
+                   examples, and pattern docs) and any adoption facts you can
+                   share publicly. Mirror on /work/coreai. -->
+              <p class="lede-sm">
+                An MCP and Fluent UI design system for Azure Developer Services
+                portals, so people and AI agents share the same foundations. I
+                contribute to the MCP, the React theme package, and Storybook.
+              </p>
               <a href="/work/coreai" class="case-link">View project →</a>
-              <a
-                href="https://commandline.microsoft.com/design-product-simplicity-seamless-ux-ui-agentic-ai-azure-developer-services-foundry/"
-                target="_blank"
-                rel="noopener">Microsoft article ↗</a
-              >
-              <a href="https://ai.azure.com/home" target="_blank" rel="noopener"
-                >Microsoft Foundry ↗</a
-              >
-              <a
-                href="https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio"
-                target="_blank"
-                rel="noopener">Foundry Toolkit ↗</a
-              >
-              <a
-                href="https://github.com/vuxhub/vsc-ui-react"
-                target="_blank"
-                rel="noopener">GitHub vsc-ui-react ↗</a
-              >
-              <a
-                href="https://www.npmjs.com/package/vsc-ui-react"
-                target="_blank"
-                rel="noopener">npm vsc-ui-react ↗</a
-              >
             </div>
-          </div>
-          <div class="feature-band-media">
-            <img
-              class="product-cover"
-              src="/images/foundry.jpg"
-              alt="Microsoft Foundry landing page with the headline The AI app and agent factory"
-              loading="lazy"
-            />
-          </div>
-        </article>
+            <div class="feature-band-media">
+              <img
+                class="product-cover"
+                src="/images/foundry.jpg"
+                alt="Microsoft Foundry landing page with the headline The AI app and agent factory"
+                loading="lazy"
+              />
+            </div>
+          </article>
 
-        <article class="proof-strip">
-          <div class="proof-media">
-            <img
-              class="product-cover"
-              src="/images/charm.jpg"
-              alt="Charm documentation site with Welcome to Charm heading and View components button"
-              loading="lazy"
-            />
-          </div>
-          <div class="proof-copy">
-            <p class="org">
-              <span>open source · systems</span><span>2023-present</span>
-            </p>
-            <h3>Charm UX</h3>
-            <p class="lede-sm">
-              An open-source design system that began as an internal Microsoft
-              library and is now public: 30+ accessible, headless Lit web
-              components in <strong>@charm-ux/core</strong>, plus
-              <strong>@charm-ux/fui</strong> for Fluent-aligned components on top.
-            </p>
-            <div class="card-links">
+          <article class="feature-band feature-band-flip">
+            <div class="feature-band-copy">
+              <p class="org">
+                <span>open source · systems</span><span>2023-present</span>
+              </p>
+              <h3>Charm UX</h3>
+              <p class="lede-sm">
+                An open-source design system of 30+ accessible, headless Lit web
+                components. I contribute to the core components, and this site
+                runs on them.
+              </p>
               <a href="/work/charm" class="case-link">View project →</a>
-              <a
-                href="https://charm-ux.github.io/core/"
-                target="_blank"
-                rel="noopener">Charm site ↗</a
-              >
-              <a
-                href="https://github.com/charm-ux/core"
-                target="_blank"
-                rel="noopener">GitHub @charm-ux/core ↗</a
-              >
-              <a
-                href="https://www.npmjs.com/package/@charm-ux/core"
-                target="_blank"
-                rel="noopener">npm @charm-ux/core ↗</a
-              >
-              <a
-                href="https://www.npmjs.com/package/@charm-ux/fui"
-                target="_blank"
-                rel="noopener">npm @charm-ux/fui ↗</a
+            </div>
+            <div class="feature-band-media">
+              <img
+                class="product-cover"
+                src="/images/charm.jpg"
+                alt="Charm documentation site with Welcome to Charm heading and View components button"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <article class="feature-band">
+            <div class="feature-band-copy">
+              <p class="org">
+                <span>independent · software</span><span>2025-present</span>
+              </p>
+              <h3>The Recipe Room</h3>
+              <p class="lede-sm">
+                A full product from Postgres schema to live PWA, with GPT-4o
+                vision recipe extraction and a chef assistant.
+              </p>
+              <a href="/work/the-recipe-room" class="case-link"
+                >View project →</a
               >
             </div>
-          </div>
-        </article>
-
-        <article class="feature-band product-band">
-          <div class="feature-band-copy">
-            <p class="org">
-              <span>independent · software</span><span>2025-present</span>
-            </p>
-            <h3>The Recipe Room</h3>
-            <p class="lede-sm">
-              Full product from schema to live PWA: Postgres data model, GPT-4o
-              vision recipe extract, chef assistant, and the cookbook UI cooks
-              use. I don't stop at the component layer. I ship the app.
-            </p>
-            <div class="card-links">
-              <a href="/work/the-recipe-room" class="case-link">View project →</a>
-              <a
-                href="https://www.thereciperoom.net/"
-                target="_blank"
-                rel="noopener">Live site ↗</a
-              >
-              <a
-                href="https://github.com/khamudom/the-recipe-room"
-                target="_blank"
-                rel="noopener">GitHub ↗</a
-              >
+            <div class="feature-band-media">
+              <img
+                class="product-cover"
+                src="/images/recipe-room.jpg"
+                alt="The Recipe Room personal recipe collection, with search, sign in, and featured recipe cards"
+                loading="lazy"
+              />
             </div>
-          </div>
-          <div class="feature-band-media">
-            <img
-              class="product-cover"
-              src="/images/recipe-room.jpg"
-              alt="The Recipe Room personal recipe collection, with search, sign in, and featured recipe cards"
-              loading="lazy"
-            />
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article class="feature-band product-band">
-          <div class="feature-band-media">
+        <h3 class="index-title">More work</h3>
+        <ul class="work-index">
+          <li class="work-row">
             <img
-              class="product-cover"
+              class="work-thumb"
               src="/images/athletic.jpg"
-              alt="The Athletic Advertising marketing site with sports-elevated hero and mobile ad formats"
+              alt=""
               loading="lazy"
             />
-          </div>
-          <div class="feature-band-copy">
-            <p class="org">
-              <span>independent · advertising</span><span>2026</span>
-            </p>
-            <h3>The Athletic Advertising</h3>
-            <p class="lede-sm">
-              Production advertising site for The Athletic, part of The New York
-              Times: ad formats, specs, and proof pages for the advertising team,
-              from design through deploy on Astro SSG and Content Collections.
-            </p>
-            <div class="card-links">
+            <div class="work-row-body">
+              <p class="org">
+                <span>independent · software</span><span>2026</span>
+              </p>
+              <h4>The Athletic Advertising</h4>
+              <p>
+                Production advertising site for The Athletic, part of The New
+                York Times, built from design through deploy on Astro.
+              </p>
               <a
                 href="https://theathleticadvertising.com/"
+                class="case-link"
                 target="_blank"
-                rel="noopener">Live site ↗</a
+                rel="noopener">Visit site ↗</a
               >
             </div>
-          </div>
-        </article>
-
-        <ul class="work-index">
+          </li>
           <li class="work-row">
             <img
               class="work-thumb"
@@ -235,26 +174,16 @@ import SiteFooter from "../components/SiteFooter.astro";
             />
             <div class="work-row-body">
               <p class="org">
-                <span>Microsoft Web Platform · systems</span><span
+                <span>Microsoft Web Platform · open source</span><span
                   >2017-2021</span
                 >
               </p>
-              <h3>FAST &amp; Fluent UI Web Components</h3>
+              <h4>FAST &amp; Fluent UI Web Components</h4>
               <p>
-                Open-source contributor: high-contrast work, navigation and
-                section-header for fast.design.
+                Open-source contributions: high-contrast support, plus
+                navigation and section headers for fast.design.
               </p>
-              <div class="card-links">
-                <a href="/work/fast" class="case-link">View project →</a>
-                <a href="https://fast.design/" target="_blank" rel="noopener"
-                  >fast.design ↗</a
-                >
-                <a
-                  href="https://github.com/microsoft/fast"
-                  target="_blank"
-                  rel="noopener">GitHub ↗</a
-                >
-              </div>
+              <a href="/work/fast" class="case-link">View project →</a>
             </div>
           </li>
           <li class="work-row">
@@ -266,21 +195,18 @@ import SiteFooter from "../components/SiteFooter.astro";
             />
             <div class="work-row-body">
               <p class="org">
-                <span>Microsoft Web Platform · prototype</span><span
+                <span>Microsoft Web Platform · prototypes</span><span
                   >2017-2021</span
                 >
               </p>
-              <h3>Microsoft Edge</h3>
+              <h4>Microsoft Edge</h4>
               <p>
-                Live prototypes for Vertical Tabs and feature flows, plus FAST /
-                Fluent components for Shopping, News, and high-contrast
-                DevTools.
+                Live prototypes for Vertical Tabs and other feature flows, plus
+                components for Shopping, News, and high-contrast DevTools.
               </p>
-              <div class="card-links">
-                <a href="/work/microsoft-edge" class="case-link"
-                  >View project →</a
-                >
-              </div>
+              <a href="/work/microsoft-edge" class="case-link"
+                >View project →</a
+              >
             </div>
           </li>
           <li class="work-row">
@@ -294,17 +220,14 @@ import SiteFooter from "../components/SiteFooter.astro";
               <p class="org">
                 <span>Microsoft Xbox · software</span><span>2012-2017</span>
               </p>
-              <h3>Xbox One Dashboard</h3>
+              <h4>Xbox One Dashboard</h4>
               <p>
-                Core UI and prototypes across Home, Community, Store, and One
-                Guide. XAML/MVVM, 10-foot TV experience through three console
-                releases.
+                Core UI and prototypes for Home, Community, Store, and One
+                Guide across three console releases.
               </p>
-              <div class="card-links">
-                <a href="/work/xbox-dashboard" class="case-link"
-                  >View project →</a
-                >
-              </div>
+              <a href="/work/xbox-dashboard" class="case-link"
+                >View project →</a
+              >
             </div>
           </li>
         </ul>
