@@ -757,6 +757,13 @@ header.site {
   }
 }
 @media (max-width: 640px) {
+  .manifesto li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .manifesto-tag {
+    padding-top: 0;
+  }
   .work-row {
     grid-template-columns: 4.5rem minmax(0, 1fr);
   }
