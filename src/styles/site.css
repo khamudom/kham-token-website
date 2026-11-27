@@ -194,8 +194,9 @@ header.site {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
   align-items: center;
   column-gap: clamp(1.5rem, 4vw, 3rem);
-  min-height: min(88svh, 860px);
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  /* sized by its content, not the viewport, so there is no empty
+     band between the hero and the work; more air above than below */
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 .horizon-type {
   display: flex;
@@ -425,6 +426,10 @@ header.site {
 /* ============ sections ============ */
 .band {
   padding-block: clamp(5.5rem, 12vw, 10rem);
+}
+/* the hero already provides space above the first section */
+.horizon + .band {
+  padding-top: clamp(2rem, 5vw, 4rem);
 }
 .band-deep {
   background: var(--surface-2);
