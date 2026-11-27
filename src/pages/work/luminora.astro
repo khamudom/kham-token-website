@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Luminora · Kham Udom"
+  description="Luminora makes Lumies, hand-crafted AI squadmates. Kham Udom works on the UX, front end, and prototypes for Active Mirror, the app where your Lumie lives."
+>
+  <main id="main">
+    <section class="case-page" id="case-luminora" aria-label="Project: Luminora Active Mirror">
+      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
+        <ch-breadcrumb label="Breadcrumb">
+          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
+          <ch-breadcrumb-item current="page">luminora</ch-breadcrumb-item>
+        </ch-breadcrumb>
+
+        <div class="case-head">
+          <div>
+            <h1 tabindex="-1" class="case-title">Luminora: Active Mirror</h1>
+            <div class="chips">
+              <ch-badge>React</ch-badge><ch-badge>TypeScript</ch-badge><ch-badge>React Three Fiber</ch-badge><ch-badge>WebGPU</ch-badge><ch-badge>PWA</ch-badge><ch-badge>Conversational AI</ch-badge>
+            </div>
+          </div>
+          <div class="case-actions">
+            <ch-button class="kh-btn-primary" href="https://www.luminora.ai/" target="_blank">luminora.ai ↗</ch-button>
+          </div>
+        </div>
+
+        <div class="case-section" style="margin-top: 2rem;">
+          <p><strong>The company.</strong> Luminora is building Lumies: hand-crafted, interactive squadmates that learn how you work and help you build a life you love, one goal at a time. Every Lumie is made by artists, not generated. Luminora launches with Wendy, and alpha access opens in waves through 2026.</p>
+          <p><strong>My role.</strong> I joined in September 2025 as a Software Engineer / UX Engineer. I work on technical UX, front-end development, and architecture, and I build high-fidelity prototypes for conversational AI and avatar experiences.</p>
+        </div>
+
+        <!-- TODO(kham): replace with an Active Mirror screenshot you're happy
+             to share publicly; this is the luminora.ai homepage. -->
+        <div class="shot">
+          <figure>
+            <div class="media-frame">
+              <img src="/images/luminora.jpg" alt="Luminora website with the headline A more playful way to win at life and Wendy, a hand-crafted Lumie character, with a chat bubble reading OK yeah this week is a lot" loading="lazy" />
+            </div>
+            <figcaption>fig 1. luminora.ai, with Wendy, the first Lumie.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-section">
+          <h2>Active Mirror</h2>
+          <p>Active Mirror is the app where your Lumie lives and the team's current working project. Your Lumie stands on a 3D stage, chats with you, gets to know you, files away what you tell it, and keeps your tasks moving. It is a browser app built with React and TypeScript, renders the Lumie with React Three Fiber on WebGPU (falling back to WebGL 2), and installs as a PWA.</p>
+        </div>
+
+        <div class="case-section">
+          <h2>What I've shipped there</h2>
+          <ol class="flow-steps">
+            <li><span><strong>First impressions.</strong> A preload splash, so entering the app reveals a 3D scene that is already ready, and a sign-in-only splash that preloads on return visits.</span></li>
+            <li><span><strong>Getting in.</strong> The explore entry flow that new visitors and guest links land on, and calendar connection during onboarding.</span></li>
+            <li><span><strong>Staying current.</strong> PWA update prompts that wait until after sign-in, centered with the app dimmed behind them.</span></li>
+            <li><span><strong>Lumie assets.</strong> Shared Lumie files load from Google Cloud CDN after sign-in.</span></li>
+            <li><span><strong>Mobile.</strong> Layout adjustments for smaller screens.</span></li>
+            <li><span><strong>Team tooling.</strong> Deploy notifications that show the pull request, linked issues, and who merged it, a guide to AI-assisted GitHub issue management, and an automated sync that brings the team's design system into the app.</span></li>
+          </ol>
+        </div>
+
+        <div class="case-section">
+          <h2>How I work there</h2>
+          <p>I prototype and build with AI-assisted tools: Claude Code, Cursor, and MCP, plus Google Gemini for conversational prototypes. I also build those workflows for the team, so UX designers and engineers can go from idea to working build faster. Deploys run on Google Cloud.</p>
+        </div>
+
+        <div class="case-footer-nav">
+          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
