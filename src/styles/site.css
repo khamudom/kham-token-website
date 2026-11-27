@@ -1,6 +1,7 @@
 /* ============================================================
    SITE LAYOUT: THE KEY VISUAL
-   Cream type column + still painterly horizon. No animated ground.
+   Light type column + exploded button anatomy. Generous vertical
+   rhythm between sections; prose capped at --measure.
    ============================================================ */
 *,
 *::before,
@@ -30,6 +31,7 @@ body {
   --step-4: clamp(1.85rem, 1.35rem + 2vw, 2.65rem);
   --step-feature: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
   --step-year: clamp(1.6rem, 1rem + 2vw, 2.4rem);
+  --measure: 65ch;
   --cap: 0.68rem;
   --cap-sm: 0.64rem;
 }
@@ -206,7 +208,7 @@ header.site {
 }
 /* two stacked lines: role / range */
 .claim-kicker {
-  color: var(--gold-ink);
+  color: var(--accent-ink);
   text-transform: uppercase;
   margin: 0 0 1.5rem;
   display: flex;
@@ -422,13 +424,13 @@ header.site {
 
 /* ============ sections ============ */
 .band {
-  padding-block: clamp(4.5rem, 10vw, 8rem);
+  padding-block: clamp(5.5rem, 12vw, 10rem);
 }
 .band-deep {
   background: var(--surface-2);
 }
 .band-head {
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
 }
 .band-title {
   font-size: var(--step-3);
@@ -709,7 +711,7 @@ header.site {
   color: var(--muted);
   font-size: var(--step--1);
   margin: 0.25rem 0 0;
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .timeline-earlier {
@@ -718,7 +720,7 @@ header.site {
   border-top: var(--border-w) solid var(--line);
   color: var(--muted);
   font-size: var(--step--1);
-  max-width: 65ch;
+  max-width: var(--measure);
 }
 .timeline-earlier-label {
   font-family: var(--font-mono);
@@ -755,7 +757,7 @@ header.site {
   margin: 0;
   font-size: var(--step-0);
   color: var(--ink);
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 /* keep each item whole; break lines after the separator, never before */
 .catalog-row dd span {
@@ -1012,7 +1014,7 @@ ch-button::part(button-control):focus:not(:focus-visible) {
 
 /* ============ project pages ============ */
 .case-page > .wrap {
-  background: var(--surface-2);
+  background: var(--surface);
   border: var(--border-w) solid var(--line);
   border-radius: var(--radius);
   margin-block: clamp(1.5rem, 4vw, 3rem);
@@ -1049,7 +1051,7 @@ section:not(.band):not(.horizon) {
   margin: 1rem 0 0;
 }
 .case-section {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
 .case-section h2 {
   font-size: var(--step-2);
@@ -1057,7 +1059,7 @@ section:not(.band):not(.horizon) {
   border-top: var(--border-w) solid var(--line);
 }
 .case-section p {
-  max-width: 68ch;
+  max-width: var(--measure);
   color: var(--muted);
 }
 .case-section p strong {
@@ -1067,7 +1069,7 @@ section:not(.band):not(.horizon) {
 .case-section code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--surface);
+  background: var(--bg);
   border: var(--border-w) solid var(--line);
   border-radius: var(--border-radius-half);
   padding: 0.05rem 0.35rem;
@@ -1082,7 +1084,7 @@ section:not(.band):not(.horizon) {
   width: 100%;
   height: auto;
   display: block;
-  background: var(--surface);
+  background: var(--bg);
   border: var(--border-w) solid var(--line);
   border-radius: var(--radius);
 }
@@ -1128,7 +1130,7 @@ section:not(.band):not(.horizon) {
   margin: 1.5rem 0 0;
   padding: 0;
   counter-reset: fs;
-  max-width: 68ch;
+  max-width: var(--measure);
 }
 .flow-steps li {
   counter-increment: fs;
@@ -1154,7 +1156,7 @@ section:not(.band):not(.horizon) {
 .flow-steps li code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--surface);
+  background: var(--bg);
   border: var(--border-w) solid var(--line);
   border-radius: var(--border-radius-half);
   padding: 0.05rem 0.35rem;
@@ -1257,8 +1259,13 @@ section:not(.band):not(.horizon) {
   html {
     scroll-behavior: auto;
   }
+  /* the diagram still expands on hover/focus, just without motion */
   body,
-  header.site {
+  header.site,
+  .skip-link,
+  .layer,
+  .layer .tag,
+  .vf-play {
     transition: none;
   }
 }
