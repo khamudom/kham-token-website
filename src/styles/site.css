@@ -757,6 +757,14 @@ header.site {
   color: var(--ink);
   max-width: 62ch;
 }
+/* keep each item whole; break lines after the separator, never before */
+.catalog-row dd span {
+  white-space: nowrap;
+}
+.catalog-row dd span:not(:last-child)::after {
+  content: " ·";
+  color: var(--muted);
+}
 
 @media (max-width: 900px) {
   .feature-band,
