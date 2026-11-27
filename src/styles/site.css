@@ -205,17 +205,18 @@ header.site {
   position: relative;
   z-index: 1;
 }
+/* two stacked lines: role / range */
 .claim-kicker {
   color: var(--gold-ink);
   text-transform: uppercase;
   margin: 0 0 1.5rem;
   display: flex;
-  flex-wrap: nowrap;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 0.35rem;
 }
-.claim-kicker .kicker-pair + .kicker-pair::before {
-  content: "·";
-  margin-inline: 0.55em;
+.claim-kicker .kicker-pair {
+  white-space: nowrap;
 }
 .claim {
   font-size: var(--step-4);
@@ -1264,14 +1265,5 @@ section:not(.band):not(.horizon) {
   }
   .nav > ch-button {
     justify-self: end;
-  }
-  .claim-kicker {
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    row-gap: 0.35rem;
-  }
-  .claim-kicker .kicker-pair + .kicker-pair::before {
-    content: none;
   }
 }
