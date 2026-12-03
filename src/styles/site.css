@@ -612,24 +612,30 @@ header.site {
 }
 
 /* ============ approach: manifesto ============ */
-/* Title on top like the other bands; each principle is one full-width
-   row: label | heading | description. Collapses to label + stacked text
-   on tablets and a single column on phones. */
+.manifesto-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.manifesto-head {
+  margin-bottom: 0;
+  position: sticky;
+  top: 5.5rem;
+}
 .manifesto {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  gap: 0;
 }
 .manifesto li {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 0.8fr) minmax(0, 1fr);
-  column-gap: clamp(1.25rem, 3vw, 2.5rem);
-  align-items: baseline;
-  padding-block: 1.4rem;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.75rem;
   border-top: var(--border-w) solid var(--line);
-}
-.manifesto li > div {
-  display: contents;
 }
 .manifesto li:last-child {
   border-bottom: var(--border-w) solid var(--line);
@@ -642,27 +648,18 @@ header.site {
   text-transform: uppercase;
   color: var(--accent-ink);
   line-height: 1.3;
+  padding-top: 0.35rem;
 }
 .manifesto h3 {
   font-size: var(--step-1);
   font-weight: 600;
-  line-height: 1.3;
-  margin: 0;
+  margin: 0 0 0.55rem;
 }
 .manifesto p {
   margin: 0;
   color: var(--muted);
   font-size: var(--step--1);
-  max-width: 52ch;
-}
-@media (max-width: 960px) {
-  .manifesto li {
-    grid-template-columns: 8rem minmax(0, 1fr);
-    row-gap: 0.45rem;
-  }
-  .manifesto p {
-    grid-column: 2;
-  }
+  max-width: 48ch;
 }
 
 /* ============ experience: compact timeline ============ */
@@ -838,21 +835,26 @@ header.site {
 
 @media (max-width: 900px) {
   .feature-band,
-  .feature-band-flip {
+  .feature-band-flip,
+  .manifesto-wrap {
     grid-template-columns: 1fr;
   }
   /* image first on narrow screens */
   .feature-band .feature-band-media {
     order: -1;
   }
+  .manifesto-head {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
 }
 @media (max-width: 640px) {
   .manifesto li {
     grid-template-columns: 1fr;
-    row-gap: 0.45rem;
+    gap: 0.5rem;
   }
-  .manifesto p {
-    grid-column: auto;
+  .manifesto-tag {
+    padding-top: 0;
   }
   .work-row {
     grid-template-columns: 4.5rem minmax(0, 1fr);
