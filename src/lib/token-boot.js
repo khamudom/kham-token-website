@@ -3,7 +3,7 @@
   var KEY = 'kham.tokens';
   var theme = 'light';
   var hue = 270;
-  var saturation = 75;
+  var saturation = 0;
   var radius = 4;
   try {
     var raw = localStorage.getItem(KEY);

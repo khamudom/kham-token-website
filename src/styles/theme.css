@@ -4,17 +4,18 @@
    THESIS: a light, welcoming type column beside a live hover-expand
    button anatomy: every layer a design-token decision; the accent
    token recolors UI chrome and the diagram together.
-   LIGHT (default): warm off-white page, lighter lifted surfaces,
-   slightly deeper alternate bands, warm near-black ink, and one
-   muted accent driven by --accent-h / --accent-s.
+   LIGHT (default): soft off-white page, lighter lifted surfaces,
+   slightly deeper alternate bands, near-black ink, and a black
+   accent. Raising --accent-s in the token panel blends the accent
+   from black toward the --accent-h hue.
    Exo 2 + Source Serif 4 + Azeret Mono.
 
    Every ch-* component is themed through Charm's token layer;
    the token panel mutates these live.
    ================================================================ */
 :root {
-  --accent-h: 270; /* muted indigo */
-  --accent-s: 75; /* muted by default; the panel can push it up */
+  --accent-h: 270; /* the hue color blends toward as saturation rises */
+  --accent-s: 0; /* 0 = neutral (black) accent by default */
   --radius: 4px;
   --border-w: 1px;
 
@@ -25,70 +26,68 @@
   --font-family-base: var(--font-body);
   --heading-font-family: var(--font-display);
 
-  /* Mid steps stay lighter + higher chroma so accent reads as
-     Neo Mirai burnt orange (#D84C10-ish), not muddy umber. */
+  /* Primary ramp: OKLCH steps driven by --accent-h / --accent-s.
+     At saturation 0 every step is a neutral gray. */
   --color-primary-50: oklch(
     0.96 calc(0.03 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-50-alt: #2b2926;
+  --color-primary-50-alt: #1c1c1c;
   --color-primary-100: oklch(
     0.92 calc(0.05 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-100-alt: #2b2926;
+  --color-primary-100-alt: #1c1c1c;
   --color-primary-200: oklch(
     0.86 calc(0.1 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-200-alt: #2b2926;
+  --color-primary-200-alt: #1c1c1c;
   --color-primary-300: oklch(
     0.76 calc(0.14 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-300-alt: #faf8f4;
+  --color-primary-300-alt: #fafafa;
   --color-primary-400: oklch(
     0.68 calc(0.16 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-400-alt: #faf8f4;
+  --color-primary-400-alt: #fafafa;
   --color-primary-500: oklch(
     0.6 calc(0.17 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-500-alt: #faf8f4;
+  --color-primary-500-alt: #fafafa;
   --color-primary-600: oklch(
     0.54 calc(0.16 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-600-alt: #faf8f4;
+  --color-primary-600-alt: #fafafa;
   --color-primary-700: oklch(
     0.46 calc(0.14 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-700-alt: #faf8f4;
+  --color-primary-700-alt: #fafafa;
   --color-primary-800: oklch(
     0.36 calc(0.11 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-800-alt: #faf8f4;
+  --color-primary-800-alt: #fafafa;
   --color-primary-900: oklch(
     0.28 calc(0.08 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-900-alt: #faf8f4;
+  --color-primary-900-alt: #fafafa;
   --color-primary-950: oklch(
     0.2 calc(0.05 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-primary-950-alt: #faf8f4;
+  --color-primary-950-alt: #fafafa;
 
-  /* Warm neutrals. Step 50 is the lifted surface (lighter than the
-     page), which Charm itself never reads; 100 is the alternate band.
-     Contrast on page / surface / band: ink 13.1 / 13.7 / 11.8,
-     muted 6.6 / 6.8 / 5.9. */
-  --color-neutral-0: #f6f3ee;
-  --color-neutral-50: #faf8f4;
-  --color-neutral-100: #ece7df;
-  --color-neutral-200: #e0d9ce;
-  --color-neutral-300: #c9c0b3;
-  --color-neutral-400: #968d80;
-  --color-neutral-500: #5c564e;
-  --color-neutral-600: #4a4540;
-  --color-neutral-700: #3a3632;
-  --color-neutral-800: #312e2b;
-  --color-neutral-900: #2b2926;
-  --color-neutral-950: #1f1d1b;
-  --color-neutral-1000: #141312;
+  /* Neutral grays. Step 50 is the lifted surface (lighter than the
+     page), which Charm itself never reads; 100 is the alternate band. */
+  --color-neutral-0: #f5f5f5;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #ebebeb;
+  --color-neutral-200: #dedede;
+  --color-neutral-300: #c4c4c4;
+  --color-neutral-400: #8f8f8f;
+  --color-neutral-500: #595959;
+  --color-neutral-600: #474747;
+  --color-neutral-700: #383838;
+  --color-neutral-800: #2e2e2e;
+  --color-neutral-900: #1c1c1c;
+  --color-neutral-950: #141414;
+  --color-neutral-1000: #0a0a0a;
 
   --bg: var(--color-neutral-0);
   --paper: var(--color-neutral-0);
@@ -96,16 +95,19 @@
   --surface-2: var(--color-neutral-100);
   --ink: var(--color-neutral-900);
   --muted: var(--color-neutral-500);
-  --line: rgb(43 41 38 / 0.13);
+  --line: rgb(28 28 28 / 0.13);
   --rule-ink: var(--color-neutral-900);
-  /* Light theme uses deeper steps so the muted accent stays legible:
-     fills at 600 (4.87:1 behind --accent-contrast at the default
-     hue), text at 700 (5.9:1+ on page, surface, and band). */
-  --accent: var(--color-primary-600);
-  --accent-hover: var(--color-primary-700);
-  --accent-ink: var(--color-primary-700);
+  /* The accent blends from --accent-neutral (black here, white in
+     dark) at saturation 0 to the full hue at saturation 50+. Light
+     fills use step 600 and text uses 700; blending toward black only
+     raises contrast, so the full-hue end is the floor (AA). */
+  --accent-neutral: #111111;
+  --accent-mix: calc(min(var(--accent-s) * 2, 100) * 1%);
+  --accent: color-mix(in oklch, var(--color-primary-600) var(--accent-mix), var(--accent-neutral));
+  --accent-hover: color-mix(in oklch, var(--color-primary-700) var(--accent-mix), #3a3a3a);
+  --accent-ink: color-mix(in oklch, var(--color-primary-700) var(--accent-mix), var(--accent-neutral));
   --accent-soft: var(--color-primary-100);
-  --accent-contrast: #faf8f4;
+  --accent-contrast: #fafafa;
   /* Fixed Neo Mirai mustard: labels/marks. Vivid gold fails AA on
      cream, so --gold-ink is the readable paper role; --gold is for
      night / dark grounds. */
@@ -113,7 +115,7 @@
   --gold-ink: #8b6914;
   --media-ground: #000000;
   --pure-white: #ffffff;
-  --scrim: rgb(31 29 27 / 0.55);
+  --scrim: rgb(20 20 20 / 0.55);
   --anatomy-ground: #14161b;
   --anatomy-ink: #e8edf4;
   --anatomy-muted: #8b93a0;
@@ -210,7 +212,7 @@
   accent-color: var(--accent);
 }
 
-/* night: cool charcoal: not warm umber / brown */
+/* night: neutral charcoal; the accent blends toward white */
 :root[data-theme="dark"] {
   --color-primary-500: oklch(
     0.72 calc(0.14 * var(--accent-s) / 100) var(--accent-h)
@@ -224,24 +226,25 @@
   --color-primary-50: oklch(
     0.22 calc(0.04 * var(--accent-s) / 100) var(--accent-h)
   );
-  --color-neutral-0: #0e1114;
-  --color-neutral-50: #151a1f;
-  --color-neutral-100: #1c2228;
-  --color-neutral-200: #2a323a;
-  --color-neutral-300: #3e4852;
-  --color-neutral-400: #6b7580;
-  --color-neutral-500: #9aa3ad;
-  --color-neutral-600: #c2c8ce;
-  --color-neutral-700: #d7dce1;
-  --color-neutral-800: #e6eaee;
-  --color-neutral-900: #eef1f4;
-  --color-neutral-950: #f7f8fa;
+  --color-neutral-0: #101010;
+  --color-neutral-50: #171717;
+  --color-neutral-100: #1e1e1e;
+  --color-neutral-200: #2c2c2c;
+  --color-neutral-300: #424242;
+  --color-neutral-400: #717171;
+  --color-neutral-500: #a3a3a3;
+  --color-neutral-600: #c7c7c7;
+  --color-neutral-700: #dbdbdb;
+  --color-neutral-800: #e8e8e8;
+  --color-neutral-900: #f0f0f0;
+  --color-neutral-950: #f8f8f8;
   --color-neutral-1000: #ffffff;
-  --line: rgb(238 241 244 / 0.14);
-  --accent: var(--color-primary-500);
-  --accent-hover: var(--color-primary-600);
-  --accent-ink: var(--color-primary-500);
-  --accent-contrast: #0e1114;
+  --line: rgb(240 240 240 / 0.14);
+  --accent-neutral: #f0f0f0;
+  --accent: color-mix(in oklch, var(--color-primary-500) var(--accent-mix), var(--accent-neutral));
+  --accent-hover: color-mix(in oklch, var(--color-primary-600) var(--accent-mix), #c7c7c7);
+  --accent-ink: color-mix(in oklch, var(--color-primary-500) var(--accent-mix), var(--accent-neutral));
+  --accent-contrast: #101010;
   --gold: #d49a00;
   --gold-ink: #d49a00;
   --badge-bg-color: transparent;

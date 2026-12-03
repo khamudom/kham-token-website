@@ -19,7 +19,7 @@ interface TokenState {
 
 const TOKEN_KEY = 'kham.tokens';
 const DEFAULT_THEME: ThemeName = 'light'; /* warm off-white day */
-const TOKEN_DEFAULTS = { hue: 270, saturation: 75, radius: 4 } as const;
+const TOKEN_DEFAULTS = { hue: 270, saturation: 0, radius: 4 } as const;
 
 const root = document.documentElement;
 
