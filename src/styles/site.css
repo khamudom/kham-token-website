@@ -679,10 +679,13 @@ header.site {
   background: var(--line);
 }
 .timeline li {
+  --tl-pad: 1.1rem;
+  --tl-role-lh: 1.3;
   display: grid;
   grid-template-columns: 4.2rem 1fr;
+  align-items: first baseline; /* year sits on the title's baseline */
   gap: 2.4rem;
-  padding-block: 1.1rem;
+  padding-block: var(--tl-pad);
   position: relative;
 }
 .timeline .yr {
@@ -690,13 +693,13 @@ header.site {
   font-size: var(--step--1);
   color: var(--muted);
   text-align: right;
-  padding-top: 0.2rem;
 }
 .timeline li::before {
   content: "";
   position: absolute;
   left: calc(5.4rem - 4px);
-  top: 1.55rem;
+  /* Centered on the title's first line. */
+  top: calc(var(--tl-pad) + var(--step-1) * var(--tl-role-lh) / 2 - 3.5px);
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -705,6 +708,7 @@ header.site {
 }
 .timeline .role {
   display: block;
+  line-height: var(--tl-role-lh);
   font-weight: 600;
   font-family: var(--font-display);
   font-size: var(--step-1);
@@ -872,7 +876,7 @@ header.site {
   }
   .timeline li::before {
     left: 0;
-    top: 1.35rem;
+    top: calc(1.35rem + 1px); /* centered on the year */
   }
   .timeline .yr {
     text-align: left;
