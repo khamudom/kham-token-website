@@ -726,45 +726,45 @@ header.site {
    opening it reveals the description. Keyboard and screen readers
    get expand/collapse for free. */
 .tl-item {
-  max-width: 40rem; /* keeps the +/× toggle near the role text */
+  max-width: 40rem;
 }
 .tl-item > summary {
   list-style: none;
   cursor: pointer;
-  position: relative;
-  padding-right: 2.5rem;
   border-radius: var(--border-radius-sm);
 }
 .tl-item > summary::-webkit-details-marker {
   display: none;
 }
-.tl-item > summary::after {
-  content: "+";
-  position: absolute;
-  right: 0.25rem;
-  top: 0.05rem;
-  width: 1.6rem;
-  height: 1.6rem;
-  display: grid;
-  place-items: center;
-  border: var(--border-w) solid var(--line);
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  line-height: 1;
-  color: var(--ink);
-  transition: rotate 0.25s ease, background-color 0.2s ease;
-}
-.tl-item[open] > summary::after {
+/* A small chevron after the org line: the only expand cue. */
+.tl-item > summary .org2::after {
+  content: "";
+  display: inline-block;
+  width: 0.38em;
+  height: 0.38em;
+  margin-left: 0.6em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
   rotate: 45deg;
+  translate: 0 -0.2em;
+  opacity: 0.55;
+  transition: rotate 0.25s ease, translate 0.25s ease, opacity 0.2s ease;
 }
-.tl-item > summary:hover .role {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+.tl-item[open] > summary .org2::after {
+  rotate: -135deg;
+  translate: 0 0.05em;
 }
-.tl-item > summary:hover::after {
-  background: var(--surface-2);
+.tl-item > summary:hover .org2::after,
+.tl-item > summary:focus-visible .org2::after {
+  opacity: 1;
+}
+/* The rail dot fills on hover and stays filled while open. */
+.timeline li::before {
+  transition: background-color 0.2s ease;
+}
+.timeline li:has(> .tl-item > summary:hover)::before,
+.timeline li:has(> .tl-item[open])::before {
+  background: var(--accent);
 }
 .tl-item > summary:focus-visible {
   outline: 3px solid var(--accent);
@@ -782,7 +782,8 @@ header.site {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tl-item > summary::after {
+  .tl-item > summary .org2::after,
+  .timeline li::before {
     transition: none;
   }
 }
