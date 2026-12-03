@@ -4,10 +4,10 @@ import Base from "../../layouts/Base.astro";
 
 <Base
   title="Luminora · Kham Udom"
-  description="Luminora makes Lumies, hand-crafted AI squadmates. Kham Udom works on the UX, front end, and prototypes for Active Mirror, the app where your Lumie lives."
+  description="Luminora: engineering an AI-native product ecosystem. Kham Udom's work on Active Mirror, the Forma design system, agentic engineering workflows, cross-device data sync, and delivery infrastructure."
 >
   <main id="main">
-    <section class="case-page" id="case-luminora" aria-label="Project: Luminora Active Mirror">
+    <section class="case-page" id="case-luminora" aria-label="Project: Luminora">
       <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
         <ch-breadcrumb label="Breadcrumb">
           <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
@@ -17,52 +17,455 @@ import Base from "../../layouts/Base.astro";
 
         <div class="case-head">
           <div>
-            <h1 tabindex="-1" class="case-title">Luminora: Active Mirror</h1>
+            <h1 tabindex="-1" class="case-title">Luminora</h1>
+            <p class="lm-subtitle">Engineering an AI-native product ecosystem.</p>
+            <dl class="lm-facts">
+              <div><dt>Role</dt><dd>Software Engineer / UX Engineer</dd></div>
+              <div><dt>Timeline</dt><dd>September 2025 – present</dd></div>
+            </dl>
             <div class="chips">
-              <ch-badge>React</ch-badge><ch-badge>TypeScript</ch-badge><ch-badge>React Three Fiber</ch-badge><ch-badge>WebGPU</ch-badge><ch-badge>PWA</ch-badge><ch-badge>Conversational AI</ch-badge>
+              <ch-badge>React</ch-badge><ch-badge>TypeScript</ch-badge><ch-badge>Design systems</ch-badge><ch-badge>Supabase</ch-badge><ch-badge>MCP</ch-badge><ch-badge>GitHub Actions</ch-badge>
             </div>
           </div>
           <div class="case-actions">
-            <ch-button class="kh-btn-primary" href="https://www.luminora.ai/" target="_blank">luminora.ai ↗</ch-button>
+            <ch-button class="kh-btn-ghost" href="https://www.luminora.ai/" target="_blank">luminora.ai ↗</ch-button>
           </div>
         </div>
 
         <div class="case-section" style="margin-top: 2rem;">
-          <p><strong>The company.</strong> Luminora is building Lumies: hand-crafted, interactive squadmates that learn how you work and help you build a life you love, one goal at a time. Every Lumie is made by artists, not generated. Luminora launches with Wendy, and alpha access opens in waves through 2026.</p>
-          <p><strong>My role.</strong> I joined in September 2025 as a Software Engineer / UX Engineer. I work on technical UX, front-end development, and architecture, and I build high-fidelity prototypes for conversational AI and avatar experiences.</p>
+          <p>
+            Luminora builds interactive AI companions, called Lumies, that combine
+            conversation, a real-time 3D character, personal productivity, and
+            context that carries over between sessions.
+          </p>
+          <p>
+            My work spans product engineering, technical UX, application
+            architecture, design systems, and developer experience. I build
+            functional prototypes and production interfaces, the accessible
+            component library the apps share, the client side of real-time service
+            integrations, and the pipelines that take a change from branch to
+            reviewed pull request.
+          </p>
+          <p>
+            The team builds with AI coding agents. My part of that is the
+            engineering around them: the specifications, constraints, shared
+            instructions, and verification gates that keep agent-assisted work
+            consistent with the architecture and safe to review.
+          </p>
+          <p class="lm-note">
+            Luminora is pre-launch. On this page, <em>merged</em> means merged to
+            the main branch. I note where work is still awaiting deployment or was
+            verified only in a test environment.
+          </p>
         </div>
 
-        <!-- TODO(kham): replace with an Active Mirror screenshot you're happy
-             to share publicly; this is the luminora.ai homepage. -->
-        <div class="shot">
+        <nav class="lm-toc" aria-label="Case study sections">
+          <ol>
+            <li><a href="#active-mirror">Active Mirror: AI-native product engineering</a></li>
+            <li><a href="#forma">Forma: an AI-native design system</a></li>
+            <li><a href="#agentic">Agentic engineering and developer experience</a></li>
+            <li><a href="#architecture">Application architecture and data</a></li>
+            <li><a href="#delivery">Engineering infrastructure and delivery</a></li>
+          </ol>
+        </nav>
+
+        <!-- TODO(kham): once cleared for public use, put an Active Mirror
+             screenshot here as fig 1 and move the company site lower. -->
+        <div class="shot lm-shot-context">
           <figure>
             <div class="media-frame">
               <img src="/images/luminora.jpg" alt="Luminora website with the headline A more playful way to win at life and Wendy, a hand-crafted Lumie character, with a chat bubble reading OK yeah this week is a lot" loading="lazy" />
             </div>
-            <figcaption>fig 1. luminora.ai, with Wendy, the first Lumie.</figcaption>
+            <figcaption>fig 1. luminora.ai, the company site, with Wendy, the first Lumie.</figcaption>
           </figure>
         </div>
 
-        <div class="case-section">
-          <h2>Active Mirror</h2>
-          <p>Active Mirror is the app where your Lumie lives and the team's current working project. Your Lumie stands on a 3D stage, chats with you, gets to know you, files away what you tell it, and keeps your tasks moving. It is a browser app built with React and TypeScript, renders the Lumie with React Three Fiber on WebGPU (falling back to WebGL 2), and installs as a PWA.</p>
-        </div>
+        <!-- ============ 01 Active Mirror ============ -->
+        <div class="case-section" id="active-mirror">
+          <h2><span class="lm-num">01</span> Active Mirror: AI-native product engineering</h2>
+          <p class="lm-meta">UX engineering · React, TypeScript, CSS Modules, Vite, Zustand, React Three Fiber, WebGPU, WebSockets, PWA</p>
+          <p>
+            Active Mirror is the app where your Lumie lives. In one browser tab it
+            has to work as a conventional web app (sign-in, onboarding, panels,
+            settings), a chat client for a streaming AI backend, and a real-time 3D
+            scene rendered with React Three Fiber on WebGPU, falling back to WebGL
+            2. It installs as a PWA and is used on phones as much as on desktops.
+            Those layers compete for the same first load, the same main thread, and
+            the same small screen.
+          </p>
+          <p>
+            Active Mirror is a team codebase. I own specific surfaces in it, mostly
+            where people first meet the product: startup, sign-in, updates, the
+            conversation layout, mobile behavior, and the cross-device
+            customization work described in <a href="#architecture">section 04</a>.
+          </p>
 
-        <div class="case-section">
-          <h2>What I've shipped there</h2>
+          <h3>Interaction decisions</h3>
           <ol class="flow-steps">
-            <li><span><strong>First impressions.</strong> A preload splash, so entering the app reveals a 3D scene that is already ready, and a sign-in-only splash that preloads on return visits.</span></li>
-            <li><span><strong>Getting in.</strong> The explore entry flow that new visitors and guest links land on, and calendar connection during onboarding.</span></li>
-            <li><span><strong>Staying current.</strong> PWA update prompts that wait until after sign-in, centered with the app dimmed behind them.</span></li>
-            <li><span><strong>Lumie assets.</strong> Shared Lumie files load from Google Cloud CDN after sign-in.</span></li>
-            <li><span><strong>Mobile.</strong> Layout adjustments for smaller screens.</span></li>
-            <li><span><strong>Team tooling.</strong> Deploy notifications that show the pull request, linked issues, and who merged it, a guide to AI-assisted GitHub issue management, and an automated sync that brings the team's design system into the app.</span></li>
+            <li><span><strong>Load only what the moment needs.</strong> Signed-out visitors see a sign-in splash, and the app fetches no 3D assets until they sign in. A returning visitor with a stored session sees a progress bar from first paint while the scene preloads underneath, so the reveal lands on a stage that is already ready. Before that, I split the avatar runtime and each dock app into lazy chunks so the 3D stack stays out of the entry bundle.</span></li>
+            <li><span><strong>Don't interrupt sign-in with an update.</strong> I switched the service worker from automatic updates to a prompt. A new build waits, and the Update / Later prompt appears only after a signed-in profile has loaded and the app has revealed, centered with the app dimmed behind it. Later keeps the current session usable.</span></li>
+            <li><span><strong>Keep speech readable in front of a moving character.</strong> Chat bubbles follow a column beside Wendy's head and show only the current exchange, the player on top and Wendy below, with solid fills so text stays legible over the 3D scene.</span></li>
+            <li><span><strong>One entry path for guests.</strong> I removed a separate guest demo and sent guest links to a single explore entry flow that reveals the app when boot finishes.</span></li>
+            <li><span><strong>Phones are a primary target.</strong> Layout, drawer, and composer behavior were tuned for small screens and touch, including keeping the send tap reliable and Enter inserting a new line on mobile keyboards.</span></li>
           </ol>
+
+          <h3>UI foundations</h3>
+          <p>
+            Before Forma existed, I moved Active Mirror's app chrome from scattered
+            inline and utility styles to co-located CSS Modules backed by one token
+            file, with a shared panel shell for app panels, the dock, speech
+            bubbles, and the chat input. That migration changed presentation only,
+            with no API or store changes, and it is what made a shared design system
+            practical later.
+          </p>
+          <!-- TODO(kham): screenshots for this section, see the asset checklist:
+               startup splash (desktop + phone), Update / Later prompt, chat
+               bubbles beside Wendy. -->
+        </div>
+
+        <!-- ============ 02 Forma ============ -->
+        <div class="case-section" id="forma">
+          <h2><span class="lm-num">02</span> Forma: an AI-native design system</h2>
+          <p class="lm-meta">Design engineering · design tokens, React, Storybook, Figma, MCP, axe-core</p>
+          <p>
+            Forma is Luminora's design system. I started it and I'm its primary
+            author. Before Forma, each Luminora web app kept its own token file and
+            primitives, partly from my own earlier work. Three kinds of consumers
+            were about to depend on one system: designers in Figma, engineers in
+            React, and coding agents, which copy whatever pattern is closest to
+            hand. Without one source of truth and a contract written for each of
+            them, inconsistencies multiply with every change.
+          </p>
+
+          <h3>Architecture</h3>
+          <p>
+            One canonical, DTCG-compatible token file is the only thing people
+            edit. A generator produces everything else: the <code>--fm-*</code> CSS
+            custom properties, a typed TypeScript catalog, an agent-readable
+            metadata file, and a projection of Figma variables. Freshness checks
+            fail the build if any generated output is stale, so there is never a
+            second catalog to reconcile.
+          </p>
+          <p>
+            Components ship in three packages: tokens, foundational UI, and
+            conversation and agent patterns. They are backend-agnostic. They take
+            props and callbacks and never import the AI service or the database
+            client, which keeps them testable in isolation and portable between
+            apps. App-specific behavior stays in the app. When I moved the HUD panel
+            shell into Forma, dragging, pinning, and spawn animation stayed in an
+            Active Mirror wrapper.
+          </p>
+
+          <figure class="lm-fig">
+            <ol class="lm-pipeline" aria-label="Forma token and component pipeline">
+              <li>
+                <p class="lm-stage">source</p>
+                <ul class="lm-nodes">
+                  <li><strong>Canonical tokens</strong><span>one DTCG-compatible file, the only one people edit</span></li>
+                </ul>
+              </li>
+              <li>
+                <p class="lm-stage">generated</p>
+                <ul class="lm-nodes">
+                  <li><strong>CSS theme</strong><span><code>--fm-*</code> properties · light, dark, contrast</span></li>
+                  <li><strong>TypeScript catalog</strong><span>typed token names and themes</span></li>
+                  <li><strong>Token metadata</strong><span>intent, usage rules, contrast pairings</span></li>
+                  <li><strong>Figma projection</strong><span>variable collections and aliases</span></li>
+                </ul>
+              </li>
+              <li>
+                <p class="lm-stage">consumed by</p>
+                <ul class="lm-nodes">
+                  <li><strong>React packages</strong><span>foundations · conversation and agent UI</span></li>
+                  <li><strong>Storybook</strong><span>docs, interactive examples, a11y tests, MCP</span></li>
+                  <li><strong>Figma</strong><span>variables via approved sync · Code Connect</span></li>
+                  <li><strong>Coding agents</strong><span>metadata, consumer contract, skills</span></li>
+                  <li><strong>Apps</strong><span>Active Mirror, via vendored packages</span></li>
+                </ul>
+              </li>
+            </ol>
+            <figcaption>fig 2. One token source feeds code, documentation, design files, and agents. Every output on the right is generated or derived; none is edited by hand.</figcaption>
+          </figure>
+
+          <h3>Components for AI interfaces</h3>
+          <p>
+            The conversation package covers the states that AI products tend to
+            improvise: streaming responses, thinking, agent status, tool execution,
+            errors, and action approval. Accessibility rules are specific to those
+            states. Thinking uses a single polite live region. Streaming
+            announcements are throttled so a screen reader isn't flooded as text
+            arrives. Errors use <code>role="alert"</code> and don't move focus, so
+            the user keeps their place.
+          </p>
+          <p>
+            The foundations follow the same rules: native controls, visible
+            <code>:focus-visible</code> outlines, 44px minimum targets on default
+            controls, a high-contrast theme that removes glass blur and thickens
+            focus outlines, and reduced motion that removes looping animation.
+          </p>
+          <!-- TODO(kham): Storybook screenshots, see the asset checklist:
+               conversation states and the theme toolbar in light / dark / contrast. -->
+
+          <h3>Readable by agents as well as people</h3>
+          <p>
+            Agents get the same contract people do, in a form they can parse. The
+            token metadata exposes each token's lifecycle, intent, allowed and
+            disallowed uses, and its declared foreground and background pairings,
+            with the WCAG contrast level each pairing must meet. A portable
+            consumer guide tells an agent in any app how to install Forma, which
+            package to use, and which imports are off limits. Component roots carry
+            stable class names and data attributes for tooling, and Storybook runs
+            an MCP server so agents can query the component catalog directly.
+          </p>
+          <p>
+            Metadata doesn't enforce anything by itself. Tooling and instructions
+            have to apply it, and Forma's documentation says so plainly.
+          </p>
+
+          <h3>Figma, in both directions</h3>
+          <ol class="flow-steps">
+            <li><span><strong>Code Connect</strong> links Forma's Figma components to their React implementations, so designers and engineers see the same component API.</span></li>
+            <li><span><strong>Variable synchronization.</strong> A deterministic projection turns the canonical tokens into Figma variable collections. A repository-owned adapter plans the reconciliation, validates the plan, and produces a read-only preflight and a write script for the official Figma MCP server. Nothing is written until a person approves the plan and the target file, and the production library is refused by default.</span></li>
+            <li><span><strong>Verified in a sandbox.</strong> I ran the sync end to end in a disposable Figma file: 12 collections, 159 variables, and 130 native variable aliases, followed by a controlled update and restore that ended in a plan with no remaining changes. These figures describe that test file, not production use.</span></li>
+            <li><span><strong>Native component authoring.</strong> A designer quickstart, a component-authoring contract, and an agent skill let an agent build native Figma component sets from Forma through the Figma MCP server. A 10-variant Button set was built in the sandbox, and its variable bindings were read back to check them. It's a starting point that still needs design review.</span></li>
+          </ol>
+          <!-- TODO(kham): Figma screenshots, see the asset checklist: variable
+               collections panel and the sandbox Button component set. -->
+
+          <h3>Verification</h3>
+          <p>
+            Changes run through typecheck, ESLint with the jsx-a11y rules,
+            Stylelint, Vitest with Testing Library, and Playwright. The Playwright
+            suites open Storybook stories in light, dark, and contrast themes,
+            measure rendered color contrast against WCAG AA, and run axe-core
+            scans. A consumer check packs the libraries and installs them into a
+            throwaway Vite app, which catches export and packaging mistakes that
+            in-repo tests miss. When the foundations landed, the suite reported 119
+            unit, 40 accessibility, and 21 browser token tests passing. Automated
+            checks find a lot, but they aren't a conformance audit, and I don't
+            present them as one.
+          </p>
+        </div>
+
+        <!-- ============ 03 Agentic engineering ============ -->
+        <div class="case-section" id="agentic">
+          <h2><span class="lm-num">03</span> Agentic engineering and developer experience</h2>
+          <p class="lm-meta">Design engineering · software engineering · Claude Code, OpenAI Codex, Cursor, MCP, GitHub, Storybook, Figma</p>
+          <p>
+            Designers and engineers on the team work with Claude Code, Codex, and
+            Cursor in the same repositories. Each tool reads a different
+            instruction file, so rules drift between them. An agent also writes
+            plausible code that ignores the architecture unless the architecture is
+            written down where it looks. The problem I took on was making
+            agent-assisted work predictable: the same rules, checks, and review,
+            whichever tool or person starts the change.
+          </p>
+          <p>
+            I treat designers, developers, and agents as consumers of the same
+            engineering system. Each needs the rules in a form it can use.
+          </p>
+
+          <h3>What I put in place</h3>
+          <ol class="flow-steps">
+            <li><span><strong>One source for instructions.</strong> Shared skills live in one directory with one MCP configuration, so Cursor, Claude Code, and Copilot read the same setup. A shared GitHub issue policy covers repository routing, an Epic → Feature → User Story → Task/Bug hierarchy, approvals, and verification. AGENTS.md, CLAUDE.md, and a Cursor rule link to it instead of keeping copies. It keeps the team's existing one-issue-per-story convention and requires confirmation before restructuring existing issues.</span></li>
+            <li><span><strong>One definition of done.</strong> <code>npm run verify</code> runs typecheck, lint, tests, and build. Developers, agents, and CI run the same command, and a workflow runs it on pull requests to main. A verify-change skill tells agents when and how to run it.</span></li>
+            <li><span><strong>Rules for parallel agents.</strong> Guidelines for running agents in separate Git worktrees let several work at once without touching the primary checkout.</span></li>
+            <li><span><strong>Design-system-aware agents.</strong> Forma's consumer contract, token metadata, Storybook MCP, and Figma authoring skill give an agent building UI the system to start from, so it doesn't invent its own styles.</span></li>
+            <li><span><strong>Read-only by default.</strong> Workflows that touch shared systems write nothing until a person approves. Figma sync's check and plan modes are read-only, applying a plan requires an approved plan and file, and the production Figma library is off limits unless someone deliberately selects it.</span></li>
+          </ol>
+
+          <figure class="lm-fig">
+            <ol class="lm-flow" aria-label="Agent-assisted delivery workflow">
+              <li><strong>Product requirements</strong><span>A GitHub issue in the Epic → Story hierarchy</span></li>
+              <li><strong>Technical specification</strong><span>Acceptance criteria and constraints, written before code</span></li>
+              <li><strong>Agent-assisted implementation</strong><span>In its own worktree, reading shared instructions, skills, and the Forma contract</span></li>
+              <li><strong>Automated verification</strong><span><code>npm run verify</code> locally and on the pull request</span></li>
+              <li class="lm-human"><strong>Human review</strong><span>An engineer reads the diff and its verification notes</span><span class="lm-own">human step</span></li>
+              <li><strong>Delivery</strong><span>Merge, deploy, and a notice that links the PR and its issues</span></li>
+            </ol>
+            <figcaption>fig 3. Agents speed up step 3. The steps before and after it are what make that output reviewable, and the human review step is never skipped.</figcaption>
+          </figure>
+        </div>
+
+        <!-- ============ 04 Architecture and data ============ -->
+        <div class="case-section" id="architecture">
+          <h2><span class="lm-num">04</span> Application architecture and data</h2>
+          <p class="lm-meta">Software engineering · TypeScript, Zustand, WebSockets, Supabase, PostgreSQL, Edge Functions</p>
+          <p>
+            Active Mirror is a client-heavy TypeScript app. React and Zustand stores
+            hold interface and session state, Forma supplies the components, and
+            React Three Fiber renders the Lumie. Conversation runs over an
+            authenticated WebSocket to Aelora, the team's AI orchestration service,
+            which calls Google Gemini. Accounts, saved data, and small server-side
+            operations run on Supabase: Auth, PostgreSQL with row-level security,
+            and Edge Functions.
+          </p>
+          <p>
+            Aelora and much of Active Mirror's architecture belong to other
+            engineers on the team. My work is the client side of those
+            integrations, such as moving chat onto the authenticated WebSocket and
+            hardening reconnection, plus the player customization data path, end to
+            end from interface to database.
+          </p>
+
+          <figure class="lm-fig">
+            <div class="lm-arch">
+              <p class="lm-legend">Labels show my involvement: <b>built</b> means I built or own it, <b>contributed</b> means I built parts of it, <b>team</b> means other engineers own it.</p>
+              <ul class="lm-layer" aria-label="Clients">
+                <li><strong>Desktop browser</strong><span>same app, same account</span></li>
+                <li><strong>Mobile, installed PWA</strong><span>same app, same account</span></li>
+              </ul>
+              <ul class="lm-layer lm-layer-app" aria-label="Active Mirror client application">
+                <li><strong>Active Mirror</strong><span>React · TypeScript · Zustand · React Three Fiber</span><span class="lm-own">contributed</span></li>
+                <li><strong>Forma components</strong><span>tokens · UI · conversation UI</span><span class="lm-own">built</span></li>
+                <li><strong>Startup, sign-in, PWA updates</strong><span>boot splash · auth entry · update prompt</span><span class="lm-own">built</span></li>
+              </ul>
+              <div class="lm-split">
+                <div>
+                  <p class="lm-link">WebSocket · signed-in session</p>
+                  <ul class="lm-layer" aria-label="AI services">
+                    <li><strong>Aelora orchestration</strong><span>persona, memory, tools</span><span class="lm-own">team</span></li>
+                    <li><strong>Google Gemini</strong><span>model calls from Aelora</span><span class="lm-own">team</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="lm-link">HTTPS · signed-in session</p>
+                  <ul class="lm-layer" aria-label="Supabase services">
+                    <li><strong>Supabase Auth</strong><span>sessions shared by both paths</span><span class="lm-own">team</span></li>
+                    <li><strong>Edge Functions</strong><span>customization save and load</span><span class="lm-own">contributed</span></li>
+                    <li><strong>PostgreSQL</strong><span>row-level security · customization migrations</span><span class="lm-own">contributed</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <figcaption>fig 4. Simplified system view. The client holds no service secrets; both paths authenticate with the user's Supabase session.</figcaption>
+          </figure>
+
+          <h3>Case study: customization that follows you across devices</h3>
+          <p>
+            <strong>Problem.</strong> Players dress and recolor their Lumie. Those
+            choices lived in browser storage, so a look made on a laptop didn't
+            exist on a phone. Moving them to the account exposed the real problem:
+            two devices can edit the same record, a phone app left open holds stale
+            state, and a naive save from either device overwrites newer work or
+            reports a conflict that isn't real.
+          </p>
+          <p>
+            <strong>Approach.</strong> I built it as a series of small pull
+            requests, each safe to ship on its own.
+          </p>
+          <ol class="flow-steps">
+            <li><span><strong>Account persistence with revisions.</strong> Wardrobe, palette, and per-part colors save to the player's account. Local edits are batched, and each save carries a revision number, so a device with older data can't overwrite a newer cloud edit. Pending changes wait in an account-scoped browser cache until they land.</span></li>
+            <li><span><strong>A backward-compatible format.</strong> I reorganized saved data around a single "current look" of pieces and colors, keyed by catalog ID, while older clients kept working during rollout. Existing rows upgrade on their next successful save instead of through a bulk rewrite.</span></li>
+            <li><span><strong>Sync on app lifecycle.</strong> When the app returns to the foreground or reconnects, it reloads the latest saved look, then retries this device's pending edits against the revision check. That covers a phone app left open during a desktop edit, and duplicate resume events are handled.</span></li>
+            <li><span><strong>Removing false conflicts.</strong> Cold startup was writing the release's default colors into the player's record, which then collided with real cloud saves. I kept defaults out of customization records entirely, and the recovery action stays available until a real conflict is resolved.</span></li>
+            <li><span><strong>A synced theme library.</strong> Saved themes became a revisioned library per account that merges by theme ID, with an import for themes that existed in only one browser.</span></li>
+          </ol>
+          <p>
+            <strong>Why revisions instead of last-write-wins.</strong> Last-write-wins
+            is simpler, but here the latest write often comes from a stale tab
+            waking up. A revision check turns that case into a reload and retry
+            instead of silent data loss.
+          </p>
+          <p>
+            <strong>Verification.</strong> The theme-sync pull request reports 126
+            passing targeted tests, a clean typecheck and lint, and local PostgreSQL
+            checks of access rules and concurrent saves. Earlier PRs in the series
+            tested the Edge Function against both client formats, auth, stale saves,
+            and the revision race. Each PR also lists the few full-suite failures
+            that reproduce on an unchanged checkout instead of omitting them.
+          </p>
+          <p>
+            <strong>Status.</strong> The series is merged. Rollout requires the
+            database migrations and Edge Function to deploy before the app, and I
+            haven't verified production deployment, so I don't claim it here.
+          </p>
+          <!-- TODO(kham): screen recording, see the asset checklist: change a
+               look on desktop, foreground the phone app, watch it update. -->
+        </div>
+
+        <!-- ============ 05 Infrastructure and delivery ============ -->
+        <div class="case-section" id="delivery">
+          <h2><span class="lm-num">05</span> Engineering infrastructure and delivery</h2>
+          <p class="lm-meta">Software engineering · developer experience · GitHub Actions, Google Cloud Build, Cloud Run, Vitest, Playwright, Testing Library, axe-core, ESLint</p>
+          <p>
+            Forma's packages are private and aren't published to a registry, so
+            apps consume them as vendored package archives. Copying builds between
+            repositories by hand is how versions drift apart, so I automated the
+            handoff and kept a person at the merge.
+          </p>
+
+          <figure class="lm-fig">
+            <ol class="lm-flow" aria-label="Forma distribution workflow">
+              <li><strong>Merge to Forma main</strong><span>A change to a package or the consumer contract</span></li>
+              <li><strong>Build packages</strong><span>GitHub Actions builds tokens, UI, then conversation UI, in order</span></li>
+              <li><strong>Pack archives</strong><span>One archive per package</span></li>
+              <li><strong>Update consumer</strong><span>Refresh Active Mirror's vendored packages and its copy of the agent contract</span></li>
+              <li><strong>Open pull request</strong><span>Created automatically on Active Mirror</span></li>
+              <li class="lm-human"><strong>Review and merge</strong><span>An engineer reviews and merges. Teammates pull and install.</span><span class="lm-own">human step</span></li>
+            </ol>
+            <figcaption>fig 5. Steps 1–5 run automatically. Step 6 is a person's decision; nothing merges on its own.</figcaption>
+          </figure>
+
+          <h3>What it took to get right</h3>
+          <p>
+            The first version packed before building, which broke type resolution
+            in the consuming app. CI now owns an ordered build before packing.
+            Container builds needed the archives copied in before
+            <code>npm ci</code>, and stale integrity hashes had to be cleared on
+            install. I then added more contributor-side tooling: provenance
+            manifests, integrity hashes, CI on macOS, Linux, and Windows, and agent
+            startup checks. The team preferred a plain contributor workflow, so I
+            removed the startup checks and checkout lock and kept the parts that
+            earned their place: the release workflow, the manifest, and the CI
+            integrity check. Adopting a Forma update is back to pull and
+            install.
+          </p>
+
+          <h3>Deploy traceability</h3>
+          <p>
+            Deploys run through Google Cloud Build to Cloud Run. I added deployment
+            notifications for the team's chat that link the merged pull request,
+            its linked issues, and who merged it, so anyone can trace a deploy back
+            to the work. The notifier authenticates as a GitHub App with short-lived
+            tokens and read-only permissions, reads its credentials from Google Cloud
+            Secret Manager, and resolves linked issues through the GraphQL API. The
+            step is allowed to fail on purpose: a GitHub or chat outage can't mark a
+            successful deploy as failed. 41 unit tests cover it.
+          </p>
+
+          <h3>Quality gates</h3>
+          <p>
+            Across the repositories I work in, changes go through typecheck,
+            ESLint, Vitest with Testing Library, Playwright with axe-core, token
+            freshness checks, a consumer install test for packages, and WebGPU and
+            WebGL 2 smoke tests for the 3D stage. When a full suite has failures
+            that also occur on an unchanged checkout, I report them in the pull
+            request rather than skip or hide them.
+          </p>
+        </div>
+
+        <!-- ============ status + transfer ============ -->
+        <div class="case-section">
+          <h2>Where things stand</h2>
+          <dl class="lm-status">
+            <div><dt>Merged and in use</dt><dd>Forma packages in Active Mirror through the automated sync, the shared verification command and workflow, shared agent instructions and issue policy, and deploy notifications.</dd></div>
+            <div><dt>Merged, awaiting deployment</dt><dd>Cross-device customization and theme sync.</dd></div>
+            <div><dt>Verified in a sandbox</dt><dd>Figma variable synchronization and native Figma component authoring.</dd></div>
+            <div><dt>Next</dt><dd>A production Figma library strategy, more native components after design review, and moving more of Active Mirror onto Forma.</dd></div>
+          </dl>
         </div>
 
         <div class="case-section">
-          <h2>How I work there</h2>
-          <p>I prototype and build with AI-assisted tools: Claude Code, Cursor, and MCP, plus Google Gemini for conversational prototypes. I also build those workflows for the team, so UX designers and engineers can go from idea to working build faster. Deploys run on Google Cloud.</p>
+          <h2>What transfers</h2>
+          <p>
+            At Luminora I work across the whole path: interaction design in a 3D,
+            AI-driven product; a design system with contracts for designers,
+            engineers, and agents; the data layer behind a cross-device feature; and
+            the pipelines that build, verify, and deliver all of it. What connects
+            them is building systems that other people, and their agents, can rely
+            on.
+          </p>
         </div>
 
         <div class="case-footer-nav">
@@ -72,3 +475,313 @@ import Base from "../../layouts/Base.astro";
     </section>
   </main>
 </Base>
+
+<style>
+  /* Page-scoped: Luminora case study only. Uses site tokens; no new colors. */
+  .lm-subtitle {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.35;
+    color: var(--muted);
+    margin: 0.4rem 0 0;
+  }
+  .lm-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.75rem;
+    margin: 1rem 0 0;
+    font-size: var(--step--1);
+  }
+  .lm-facts dt,
+  .lm-status dt {
+    font-family: var(--font-mono);
+    font-size: var(--cap);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .lm-facts dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  .lm-note {
+    font-size: var(--step--1);
+  }
+
+  .lm-toc {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: var(--border-w) solid var(--line);
+  }
+  .lm-toc ol {
+    margin: 0;
+    padding-left: 1.4rem;
+    font-size: var(--step--1);
+    columns: 2 18rem;
+    column-gap: 2rem;
+  }
+  .lm-toc li {
+    padding-block: 0.2rem;
+    break-inside: avoid;
+  }
+  .lm-toc li::marker {
+    font-family: var(--font-mono);
+    color: var(--muted);
+  }
+
+  /* the marketing site is context, not the hero */
+  .lm-shot-context {
+    max-width: min(100%, 34rem);
+    margin-top: 2rem;
+  }
+
+  .case-section[id] {
+    scroll-margin-top: 5rem;
+  }
+  .lm-num {
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    font-weight: 600;
+    color: var(--accent-ink);
+    margin-right: 0.35em;
+  }
+  .lm-meta {
+    font-family: var(--font-mono);
+    font-size: var(--cap);
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+  .case-section h3 {
+    font-size: var(--step-0);
+    margin: 2rem 0 0.6rem;
+  }
+
+  /* ---- shared figure shell for the HTML diagrams ---- */
+  .lm-fig {
+    margin: 1.75rem 0 0;
+  }
+  .lm-fig figcaption {
+    font-family: var(--font-mono);
+    font-size: var(--cap);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    max-width: var(--measure);
+  }
+  .lm-fig strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+  .lm-fig span {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    margin-top: 0.2rem;
+  }
+  .lm-fig code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+  .lm-fig ul,
+  .lm-fig ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* fig 2: source → generated → consumed (.lm-fig prefix outranks the list reset) */
+  .lm-fig .lm-pipeline {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--bg);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+  }
+  .lm-pipeline > li {
+    position: relative;
+  }
+  .lm-pipeline > li + li::before {
+    content: "→";
+    content: "→" / "";
+    position: absolute;
+    left: -1.15rem;
+    top: 0;
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+  }
+  .lm-stage {
+    font-family: var(--font-mono);
+    font-size: var(--cap);
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+    margin: 0 0 0.6rem;
+  }
+  .lm-nodes {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .lm-nodes li,
+  .lm-layer li {
+    padding: 0.65rem 0.8rem;
+    background: var(--surface);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-md);
+  }
+
+  /* fig 3 + 5: numbered step flow */
+  .lm-flow {
+    counter-reset: lmf;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .lm-flow li {
+    counter-increment: lmf;
+    padding: 0.8rem 0.9rem;
+    background: var(--bg);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-md);
+  }
+  .lm-flow li::before {
+    content: "0" counter(lmf) " →";
+    content: "0" counter(lmf) " →" / "";
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--cap);
+    font-weight: 600;
+    color: var(--accent-ink);
+    margin-bottom: 0.35rem;
+  }
+  .lm-flow li:last-child::before {
+    content: "0" counter(lmf);
+    content: "0" counter(lmf) / "";
+  }
+  /* human decision points: stronger rule + a text marker, never color alone */
+  .lm-flow li.lm-human {
+    border-color: var(--accent);
+    border-width: calc(var(--border-w) * 2);
+  }
+
+  /* fig 4: layered architecture */
+  .lm-fig .lm-arch {
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--bg);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+  }
+  .lm-legend {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .lm-legend b {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .lm-layer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.6rem;
+  }
+  .lm-layer-app {
+    padding: 0.6rem;
+    border: var(--border-w) dashed var(--line);
+    border-radius: var(--radius);
+  }
+  .lm-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .lm-split .lm-layer {
+    grid-template-columns: 1fr;
+  }
+  .lm-link {
+    font-family: var(--font-mono);
+    font-size: var(--cap);
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+    margin: 0 0 0.5rem;
+  }
+  .lm-link::before {
+    content: "↕ ";
+    content: "↕ " / "";
+  }
+  .lm-fig .lm-own {
+    display: inline-block;
+    margin-top: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: var(--cap-sm);
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    padding: 0.05rem 0.4rem;
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-half);
+  }
+
+  /* status */
+  .lm-status {
+    margin: 1.25rem 0 0;
+    max-width: var(--measure);
+  }
+  .lm-status > div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1.25rem;
+    padding-block: 0.8rem;
+    border-bottom: var(--border-w) solid var(--line);
+  }
+  .lm-status dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 860px) {
+    .lm-pipeline,
+    .lm-flow,
+    .lm-split {
+      grid-template-columns: 1fr;
+    }
+    .lm-pipeline > li + li::before {
+      content: "↓";
+      content: "↓" / "";
+      position: static;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .lm-flow li::before {
+      content: "0" counter(lmf) " ↓";
+      content: "0" counter(lmf) " ↓" / "";
+    }
+    .lm-flow li:last-child::before {
+      content: "0" counter(lmf);
+      content: "0" counter(lmf) / "";
+    }
+  }
+  @media (min-width: 861px) and (max-width: 1100px) {
+    .lm-flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .lm-status > div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .lm-flow li.lm-human {
+      border-color: Highlight;
+    }
+  }
+</style>
