@@ -629,11 +629,13 @@ header.site {
 /* ============ approach: manifesto ============ */
 .manifesto-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 6vw, 5rem);
+  /* Title column hugs the title; the list takes the rest. */
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
 }
 .manifesto-head {
+  container-type: normal; /* a header container query would zero its max-content width */
   margin-bottom: 0;
   position: sticky;
   top: 5.5rem;
