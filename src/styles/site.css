@@ -704,36 +704,87 @@ header.site {
   border: 2px solid var(--accent);
 }
 .timeline .role {
+  display: block;
   font-weight: 600;
   font-family: var(--font-display);
   font-size: var(--step-1);
+  color: var(--ink);
 }
 .timeline .org2 {
+  display: block;
   color: var(--muted);
   font-size: var(--step--1);
 }
 .timeline .desc {
   color: var(--muted);
   font-size: var(--step--1);
-  margin: 0.25rem 0 0;
+  margin: 0.5rem 0 0;
   max-width: var(--measure);
 }
 
-.timeline-earlier {
-  margin: 1.5rem 0 0;
-  padding-top: 1.25rem;
-  border-top: var(--border-w) solid var(--line);
-  color: var(--muted);
-  font-size: var(--step--1);
-  max-width: var(--measure);
+/* Each role is a native <details>: the summary shows role + org,
+   opening it reveals the description. Keyboard and screen readers
+   get expand/collapse for free. */
+.tl-item {
+  max-width: 40rem; /* keeps the +/× toggle near the role text */
 }
-.timeline-earlier-label {
+.tl-item > summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding-right: 2.5rem;
+  border-radius: var(--border-radius-sm);
+}
+.tl-item > summary::-webkit-details-marker {
+  display: none;
+}
+.tl-item > summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 0.05rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border: var(--border-w) solid var(--line);
+  border-radius: 50%;
   font-family: var(--font-mono);
-  font-size: var(--cap);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  line-height: 1;
   color: var(--ink);
-  margin-right: 0.35rem;
+  transition: rotate 0.25s ease, background-color 0.2s ease;
+}
+.tl-item[open] > summary::after {
+  rotate: 45deg;
+}
+.tl-item > summary:hover .role {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.tl-item > summary:hover::after {
+  background: var(--surface-2);
+}
+.tl-item > summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tl-item[open] .desc {
+    animation: tl-reveal 0.25s ease;
+  }
+  @keyframes tl-reveal {
+    from {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-item > summary::after {
+    transition: none;
+  }
 }
 
 /* ============ skills catalog ============ */
