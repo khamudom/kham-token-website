@@ -312,7 +312,7 @@ import SiteFooter from "../components/SiteFooter.astro";
       </div>
     </section>
 
-    <!-- 04 · experience: compact timeline -->
+    <!-- 04 · experience: timeline; each role expands to its description -->
     <section class="band" id="experience">
       <div class="wrap">
         <header class="band-head">
@@ -321,50 +321,112 @@ import SiteFooter from "../components/SiteFooter.astro";
         <ol class="timeline">
           <li>
             <span class="yr">2025+</span>
-            <div>
-              <span class="role">Software Engineer / UX&nbsp;Engineer&nbsp;·&nbsp;Luminora</span>
-              <div class="org2">AI-powered interactive web apps</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Software Engineer / UX&nbsp;Engineer&nbsp;·&nbsp;Luminora</span>
+                <span class="org2">AI-powered interactive web apps</span>
+              </summary>
               <p class="desc">
                 Front-end architecture and prototypes for conversational AI and
-                avatar experiences in Active Mirror, Luminora Forma (an accessible design system
-                with tokens and Storybook serving two apps), and AI-assisted
-                tooling for designers and engineers built with Claude Code,
-                Cursor, and MCP.
+                avatar experiences in Active Mirror, Luminora Forma (an
+                accessible design system with tokens and Storybook serving two
+                apps), and AI-assisted tooling for designers and engineers built
+                with Claude Code, Cursor, and MCP.
               </p>
-            </div>
+            </details>
           </li>
           <li>
             <span class="yr">2025–26</span>
-            <div>
-              <span class="role">UX Engineer · Microsoft CoreAI</span>
-              <div class="org2">CoreAI design system · contract</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">UX Engineer · Microsoft CoreAI</span>
+                <span class="org2">CoreAI design system · contract</span>
+              </summary>
               <p class="desc">
                 Design system work for Azure Dev portals (Fluent UI theme,
                 Storybook, and MCP), plus vsc-ui-react for the Foundry Toolkit.
               </p>
-            </div>
+            </details>
           </li>
           <li>
             <span class="yr">2023</span>
-            <div>
-              <span class="role"
-                >Software Engineer · Microsoft C+E CX Studio</span
-              >
-              <div class="org2">Charm UX design system · contract</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Software Engineer · Microsoft C+E CX Studio</span>
+                <span class="org2">Charm UX design system · contract</span>
+              </summary>
               <p class="desc">
                 Core components for @charm-ux/core and @charm-ux/fui: headless
                 Lit components themed through design tokens.
               </p>
-            </div>
+            </details>
+          </li>
+          <li>
+            <span class="yr">2022</span>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Independent Software Engineer</span>
+                <span class="org2">Client products, concept → deployment</span>
+              </summary>
+              <p class="desc">
+                Accessible, performant web applications built in direct
+                partnership with clients.
+              </p>
+            </details>
+          </li>
+          <li>
+            <span class="yr">2021</span>
+            <details class="tl-item">
+              <summary>
+                <span class="role">UX Engineer · Microsoft Web Prototyping</span>
+                <span class="org2">Concept → working software</span>
+              </summary>
+              <p class="desc">
+                Interactive prototypes for early product decisions. Live builds
+                over static mocks so stakeholders could try the idea.
+              </p>
+            </details>
+          </li>
+          <li>
+            <span class="yr">2017</span>
+            <details class="tl-item">
+              <summary>
+                <span class="role">UX Engineer · Microsoft Web Platform</span>
+                <span class="org2">FAST · Fluent UI · Edge</span>
+              </summary>
+              <p class="desc">
+                Core components for Edge, News, and Shopping; accessibility and
+                UI performance initiatives.
+              </p>
+            </details>
+          </li>
+          <li>
+            <span class="yr">2012</span>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Design Developer · Microsoft Xbox</span>
+                <span class="org2">Xbox Dashboard</span>
+              </summary>
+              <p class="desc">
+                Core UI and prototypes for the Xbox One Dashboard across the
+                2013 launch and the 2015 and 2017 releases.
+              </p>
+            </details>
+          </li>
+          <li>
+            <span class="yr">2002</span>
+            <details class="tl-item">
+              <summary>
+                <span class="role">3D Environment Artist · Amaze Entertainment</span>
+                <span class="org2">Cross-platform games</span>
+              </summary>
+              <p class="desc">
+                Nine years building detailed 3D worlds and interactive assets.
+                That craft still shapes how I build interfaces.
+              </p>
+            </details>
           </li>
         </ol>
-        <p class="timeline-earlier">
-          <span class="timeline-earlier-label">Earlier:</span> Independent
-          software engineer (2022), Microsoft Web Prototyping (2021), Microsoft
-          Web Platform: FAST, Fluent, Edge (2017), Xbox One Dashboard (2012),
-          and nine years as a 3D environment artist at Amaze Entertainment
-          (2002).
-        </p>
       </div>
     </section>
 
