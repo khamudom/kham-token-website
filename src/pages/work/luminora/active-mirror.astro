@@ -1,0 +1,173 @@
+---
+import Base from "../../../layouts/Base.astro";
+import "../../../styles/luminora.css";
+---
+
+<Base
+  title="Active Mirror · Luminora · Kham Udom"
+  description="Active Mirror case study: building a real-time AI companion experience across desktop and mobile, including cross-device state sync with revision-based conflict handling."
+>
+  <main id="main">
+    <section class="case-page" id="case-active-mirror" aria-label="Case study: Active Mirror">
+      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
+        <ch-breadcrumb label="Breadcrumb">
+          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/work/luminora">luminora</ch-breadcrumb-item>
+          <ch-breadcrumb-item current="page">active mirror</ch-breadcrumb-item>
+        </ch-breadcrumb>
+
+        <div class="case-head">
+          <div>
+            <h1 tabindex="-1" class="case-title">Active Mirror</h1>
+            <p class="lm-subtitle">Building an AI-native interactive experience.</p>
+            <dl class="lm-facts">
+              <div><dt>Disciplines</dt><dd>UX engineering · Software engineering</dd></div>
+              <div><dt>Stack</dt><dd>React, TypeScript, Zustand, React Three Fiber, WebSockets, Supabase</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="case-section" style="margin-top: 2rem;">
+          <h2>Overview and my role</h2>
+          <p>
+            Active Mirror is the app where your Lumie lives: a 3D character you
+            talk to, who keeps your tasks and goals moving. It runs in the
+            browser, installs as a progressive web app, and is used on phones as
+            much as on desktops.
+          </p>
+          <p>
+            It's a team codebase. I own the surfaces where people first meet the
+            product (startup, sign-in, updates, and the conversation layout), and
+            I built the cross-device data path for player customization end to
+            end. I often start with a functional prototype inside the real app,
+            so interaction ideas are tested against real data and real latency.
+          </p>
+          <!-- TODO(kham): hero screenshot of Active Mirror (desktop, Wendy on
+               stage with a conversation in progress). See the asset list. -->
+        </div>
+
+        <div class="case-section">
+          <h2>Three apps in one browser tab</h2>
+          <p>
+            One tab has to work as a conventional web app, a chat client for a
+            streaming AI service, and a real-time 3D scene rendered on WebGPU with
+            a WebGL 2 fallback. All three compete for the same first load, the
+            same main thread, and the same small screen.
+          </p>
+        </div>
+
+        <div class="case-section">
+          <h2>Load, update, and talk only when it helps the user</h2>
+          <p>
+            Startup does only what each moment needs. Signed-out visitors get a
+            sign-in splash and download no 3D assets. Returning visitors see
+            progress from the first paint while the scene preloads underneath,
+            and the 3D runtime loads as its own chunk, kept out of the entry
+            bundle.
+          </p>
+          <p>
+            Updates wait their turn. I switched the service worker from silent
+            updates to a prompt that appears only after sign-in, so a new release
+            never reloads someone partway through onboarding.
+          </p>
+          <p>
+            I moved chat onto the AI service's authenticated WebSocket, and in
+            Luminora's companion chat app I hardened the same connection:
+            reconnecting on token refresh with backoff, discarding stale sockets,
+            and restoring the conversation after a drop. Speech bubbles follow
+            the character so text stays readable over a moving scene, and
+            layouts were tuned for touch.
+          </p>
+
+          <figure class="lm-fig">
+            <div class="lm-arch">
+              <p class="lm-legend">Labels show my involvement: <b>built</b> means I built or own it, <b>contributed</b> means I built parts of it, <b>team</b> means other engineers own it.</p>
+              <ul class="lm-layer" aria-label="Clients">
+                <li><strong>Desktop browser</strong><span>same app, same account</span></li>
+                <li><strong>Phone, installed PWA</strong><span>same app, same account</span></li>
+              </ul>
+              <ul class="lm-layer lm-layer-app" aria-label="Active Mirror client application">
+                <li><strong>Active Mirror</strong><span>React · TypeScript · Zustand · React Three Fiber</span><span class="lm-own">contributed</span></li>
+                <li><strong>Startup, sign-in, updates</strong><span>splash · auth entry · update prompt</span><span class="lm-own">built</span></li>
+                <li><strong>Customization sync</strong><span>revisioned saves · lifecycle refresh</span><span class="lm-own">built</span></li>
+              </ul>
+              <div class="lm-split">
+                <div>
+                  <p class="lm-link">WebSocket · signed-in session</p>
+                  <ul class="lm-layer" aria-label="AI services">
+                    <li><strong>Aelora orchestration</strong><span>persona, memory, tools</span><span class="lm-own">team</span></li>
+                    <li><strong>Google Gemini</strong><span>model calls from Aelora</span><span class="lm-own">team</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="lm-link">HTTPS · signed-in session</p>
+                  <ul class="lm-layer" aria-label="Supabase services">
+                    <li><strong>Supabase Auth</strong><span>one session for both paths</span><span class="lm-own">team</span></li>
+                    <li><strong>Edge Functions</strong><span>customization save and load</span><span class="lm-own">contributed</span></li>
+                    <li><strong>PostgreSQL</strong><span>row-level security</span><span class="lm-own">contributed</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <figcaption>fig 1. Simplified architecture. The client holds no service secrets; both paths authenticate with the user's session.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-section">
+          <h2>Deep dive: customization that follows you across devices</h2>
+          <p>
+            <strong>The problem.</strong> Players dress and recolor their Lumie,
+            and those choices lived in browser storage. Moving them to the account
+            exposed the harder problem: two devices can edit the same record, a
+            phone left open holds stale state, and a naive save either overwrites
+            newer work or reports a conflict that isn't real.
+          </p>
+          <p>
+            <strong>The approach.</strong> Each save carries a revision number,
+            so a device holding older data can't overwrite a newer edit. Local
+            edits are batched and kept in an account-scoped cache until they land.
+            When the app returns to the foreground or reconnects, it reloads the
+            latest look, then retries its own pending edits against that revision.
+          </p>
+          <p>
+            I chose revisions over last-write-wins because here the latest write
+            is often a stale tab waking up. A revision check turns that case into
+            a reload and retry instead of silent data loss.
+          </p>
+          <p>
+            Two details mattered. The saved format changed while older clients
+            were still in use, so records upgrade on their next successful save
+            rather than through a bulk migration. And startup had been writing
+            default colors into player records, which created false conflicts.
+            Keeping defaults out of saved data removed them.
+          </p>
+          <!-- TODO(kham): short screen recording: change a look on desktop,
+               bring the phone app to the foreground, watch it update. -->
+        </div>
+
+        <div class="case-section">
+          <h2>Results and verification</h2>
+          <p>
+            The work shipped as a series of small pull requests, each safe to
+            release on its own. The theme-sync change reports 126 passing targeted
+            tests, a clean typecheck and lint, and local PostgreSQL checks of
+            access rules and concurrent saves. Earlier changes tested the server
+            function against both data formats, authentication, stale saves, and
+            the revision race.
+          </p>
+          <p>
+            Everything is merged. Rollout requires database and server-function
+            deploys ahead of the app, and I haven't verified production
+            deployment, so I don't claim it here.
+          </p>
+        </div>
+
+        <div class="case-footer-nav lm-pager">
+          <ch-button class="kh-btn-ghost" href="/work/luminora">← Luminora overview</ch-button>
+          <a class="case-link" href="/work/luminora/forma">Next case study: Forma →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

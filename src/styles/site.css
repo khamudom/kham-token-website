@@ -1,6 +1,7 @@
 /* ============================================================
    SITE LAYOUT: THE KEY VISUAL
-   Cream type column + still painterly horizon. No animated ground.
+   Light type column + exploded button anatomy. Generous vertical
+   rhythm between sections; prose capped at --measure.
    ============================================================ */
 *,
 *::before,
@@ -29,8 +30,8 @@ body {
   --step-3: clamp(1.45rem, 1.2rem + 1vw, 1.85rem);
   --step-4: clamp(1.85rem, 1.35rem + 2vw, 2.65rem);
   --step-feature: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
-  --step-proof: clamp(1.2rem, 1.05rem + 0.55vw, 1.4rem);
   --step-year: clamp(1.6rem, 1rem + 2vw, 2.4rem);
+  --measure: 65ch;
   --cap: 0.68rem;
   --cap-sm: 0.64rem;
 }
@@ -84,6 +85,21 @@ a:hover {
   max-width: 1180px;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+/* List-style sections (Experience, Skills, the More work index) read
+   best in a narrower column; centering it keeps the page balanced
+   instead of leaving an empty strip on the right. */
+.wrap-narrow {
+  max-width: calc(55rem + 2 * clamp(1.25rem, 4vw, 2.5rem));
+}
+/* The timeline's titles are short, so it gets a tighter column. */
+.wrap-timeline {
+  max-width: calc(42rem + 2 * clamp(1.25rem, 4vw, 2.5rem));
+}
+.index-title,
+.work-index {
+  max-width: 55rem;
+  margin-inline: auto;
 }
 
 .cap {
@@ -193,8 +209,9 @@ header.site {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
   align-items: center;
   column-gap: clamp(1.5rem, 4vw, 3rem);
-  min-height: min(88svh, 860px);
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  /* sized by its content, not the viewport, so there is no empty
+     band between the hero and the work; more air above than below */
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 .horizon-type {
   display: flex;
@@ -205,17 +222,18 @@ header.site {
   position: relative;
   z-index: 1;
 }
+/* two stacked lines: role / range */
 .claim-kicker {
-  color: var(--gold-ink);
+  color: var(--accent-ink);
   text-transform: uppercase;
   margin: 0 0 1.5rem;
   display: flex;
-  flex-wrap: nowrap;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 0.35rem;
 }
-.claim-kicker .kicker-pair + .kicker-pair::before {
-  content: "·";
-  margin-inline: 0.55em;
+.claim-kicker .kicker-pair {
+  white-space: nowrap;
 }
 .claim {
   font-size: var(--step-4);
@@ -422,13 +440,17 @@ header.site {
 
 /* ============ sections ============ */
 .band {
-  padding-block: clamp(4.5rem, 10vw, 8rem);
+  padding-block: clamp(5.5rem, 12vw, 10rem);
+}
+/* the hero already provides space above the first section */
+.horizon + .band {
+  padding-top: clamp(2rem, 5vw, 4rem);
 }
 .band-deep {
   background: var(--surface-2);
 }
 .band-head {
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
 }
 .band-title {
   font-size: var(--step-3);
@@ -482,20 +504,45 @@ header.site {
   text-decoration: underline;
 }
 
-/* ============ work: featured editorial ============ */
+/* one primary link per work item */
+.case-link,
+.case-link:visited,
+.case-link:active {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--cap);
+  letter-spacing: 0.04em;
+  color: var(--accent-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.case-link:hover {
+  text-decoration: underline;
+}
+
+/* ============ work: three featured + compact index ============ */
+.featured {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 6rem);
+  margin-bottom: clamp(4rem, 9vw, 6.5rem);
+}
 .feature-band {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(2rem, 5vw, 3.5rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-  padding-bottom: clamp(3rem, 6vw, 4.5rem);
-  margin-bottom: clamp(3rem, 6vw, 4.5rem);
-  border-bottom: var(--border-w) solid var(--line);
+}
+.feature-band-flip {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+.feature-band-flip .feature-band-media {
+  order: -1;
 }
 .feature-band-copy {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 .feature-band-copy h3 {
   font-size: var(--step-feature);
@@ -505,24 +552,9 @@ header.site {
   max-width: 22ch;
 }
 .feature-band-media {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  align-items: flex-start;
   min-width: 0;
-  max-width: 100%;
-}
-
-/* product proof: photo plate */
-.product-band {
-  border-bottom: var(--border-w) solid var(--line);
-  margin-bottom: clamp(3rem, 6vw, 4.5rem);
-  padding-bottom: clamp(3rem, 6vw, 4.5rem);
-}
-.product-band .feature-band-media {
   overflow: hidden;
   width: 100%;
-  border: 0;
   border-radius: var(--border-radius-md);
   background: var(--media-ground);
   box-shadow: 0 0 0 var(--border-w) var(--line);
@@ -536,44 +568,19 @@ header.site {
   object-position: top;
 }
 
-/* charm proof: reverse split on cream paper (no accent wash) */
-.proof-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: center;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  margin-bottom: clamp(3rem, 6vw, 4.5rem);
-  background: var(--surface);
-  border: var(--border-w) solid var(--line);
-  border-radius: var(--border-radius-md);
+/* remaining work as compact index rows */
+.index-title {
+  font-family: var(--font-mono);
+  font-size: var(--cap);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 auto 1rem;
 }
-.proof-media {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  width: 100%;
-  border-radius: var(--border-radius-md);
-  background: var(--media-ground);
-  box-shadow: 0 0 0 var(--border-w) var(--line);
-  line-height: 0;
-}
-.proof-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-}
-.proof-copy h3 {
-  font-size: var(--step-proof);
-  font-weight: 600;
-  margin: 0;
-}
-
-/* remaining work as magazine index rows */
 .work-index {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   border-top: var(--border-w) solid var(--line);
 }
@@ -582,7 +589,7 @@ header.site {
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 1.75rem);
   align-items: start;
-  padding-block: 1.35rem;
+  padding-block: 1.5rem;
   border-bottom: var(--border-w) solid var(--line);
 }
 .work-thumb {
@@ -593,9 +600,15 @@ header.site {
   object-position: top;
   border-radius: var(--border-radius-xs);
 }
-.work-row-body h3 {
+.work-row-body {
+  display: flex;
+  flex-direction: column;
+}
+.work-row-body h4 {
+  font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: 600;
+  line-height: 1.25;
   margin: 0.35rem 0 0.4rem;
   letter-spacing: -0.01em;
 }
@@ -603,24 +616,26 @@ header.site {
   margin: 0;
   color: var(--muted);
   font-size: var(--step--1);
-  max-width: 52ch;
+  max-width: 60ch;
 }
 .work-row-body .org {
   justify-content: flex-start;
   gap: 1.25rem;
 }
-.work-row-body .card-links {
+.work-row-body .case-link {
   margin-top: 0.65rem;
 }
 
 /* ============ approach: manifesto ============ */
 .manifesto-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 6vw, 5rem);
+  /* Title column hugs the title; the list takes the rest. */
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
 }
 .manifesto-head {
+  container-type: normal; /* a header container query would zero its max-content width */
   margin-bottom: 0;
   position: sticky;
   top: 5.5rem;
@@ -681,10 +696,13 @@ header.site {
   background: var(--line);
 }
 .timeline li {
+  --tl-pad: 1.1rem;
+  --tl-role-lh: 1.3;
   display: grid;
   grid-template-columns: 4.2rem 1fr;
+  align-items: start;
   gap: 2.4rem;
-  padding-block: 1.1rem;
+  padding-block: var(--tl-pad);
   position: relative;
 }
 .timeline .yr {
@@ -692,13 +710,17 @@ header.site {
   font-size: var(--step--1);
   color: var(--muted);
   text-align: right;
-  padding-top: 0.2rem;
+  /* Same line box as the title, so the year, dot, and title share
+     one vertical center. */
+  line-height: calc(var(--step-1) * var(--tl-role-lh));
+  translate: 0 1px; /* optical: digits sit slightly high */
 }
 .timeline li::before {
   content: "";
   position: absolute;
   left: calc(5.4rem - 4px);
-  top: 1.55rem;
+  /* Centered on the title's first line. */
+  top: calc(var(--tl-pad) + var(--step-1) * var(--tl-role-lh) / 2 - 3.5px);
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -706,19 +728,86 @@ header.site {
   border: 2px solid var(--accent);
 }
 .timeline .role {
+  display: block;
+  line-height: var(--tl-role-lh);
   font-weight: 600;
   font-family: var(--font-display);
   font-size: var(--step-1);
+  color: var(--ink);
 }
 .timeline .org2 {
+  display: block;
   color: var(--muted);
   font-size: var(--step--1);
 }
 .timeline .desc {
   color: var(--muted);
   font-size: var(--step--1);
-  margin: 0.25rem 0 0;
-  max-width: 62ch;
+  margin: 0.5rem 0 0;
+  max-width: var(--measure);
+}
+
+/* Each role is a native <details>: the summary shows role + org,
+   opening it reveals the description. Keyboard and screen readers
+   get expand/collapse for free. */
+.tl-item > summary {
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+}
+.tl-item > summary::-webkit-details-marker {
+  display: none;
+}
+/* A small chevron after the org line: the only expand cue. */
+.tl-item > summary .org2::after {
+  content: "";
+  display: inline-block;
+  width: 0.38em;
+  height: 0.38em;
+  margin-left: 0.6em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -0.2em;
+  opacity: 0.55;
+  transition: rotate 0.25s ease, translate 0.25s ease, opacity 0.2s ease;
+}
+.tl-item[open] > summary .org2::after {
+  rotate: -135deg;
+  translate: 0 0.05em;
+}
+.tl-item > summary:hover .org2::after,
+.tl-item > summary:focus-visible .org2::after {
+  opacity: 1;
+}
+/* The rail dot fills on hover and stays filled while open. */
+.timeline li::before {
+  transition: background-color 0.2s ease;
+}
+.timeline li:has(> .tl-item > summary:hover)::before,
+.timeline li:has(> .tl-item[open])::before {
+  background: var(--accent);
+}
+.tl-item > summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tl-item[open] .desc {
+    animation: tl-reveal 0.25s ease;
+  }
+  @keyframes tl-reveal {
+    from {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-item > summary .org2::after,
+  .timeline li::before {
+    transition: none;
+  }
 }
 
 /* ============ skills catalog ============ */
@@ -747,24 +836,40 @@ header.site {
   margin: 0;
   font-size: var(--step-0);
   color: var(--ink);
-  max-width: 62ch;
+  max-width: var(--measure);
+}
+/* keep each item whole; break lines after the separator, never before */
+.catalog-row dd span {
+  white-space: nowrap;
+}
+.catalog-row dd span:not(:last-child)::after {
+  content: " ·";
+  color: var(--muted);
 }
 
 @media (max-width: 900px) {
   .feature-band,
-  .proof-strip,
+  .feature-band-flip,
   .manifesto-wrap {
     grid-template-columns: 1fr;
+  }
+  /* image first on narrow screens */
+  .feature-band .feature-band-media {
+    order: -1;
   }
   .manifesto-head {
     position: static;
     margin-bottom: 1.5rem;
   }
-  .proof-strip {
-    padding: 1.25rem;
-  }
 }
 @media (max-width: 640px) {
+  .manifesto li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .manifesto-tag {
+    padding-top: 0;
+  }
   .work-row {
     grid-template-columns: 4.5rem minmax(0, 1fr);
   }
@@ -789,13 +894,14 @@ header.site {
   }
   .timeline li::before {
     left: 0;
-    top: 1.35rem;
+    top: calc(1.35rem + 1px); /* centered on the year */
   }
   .timeline .yr {
     text-align: left;
+    line-height: inherit;
+    translate: none;
   }
   .feature-band-copy .org,
-  .proof-copy .org,
   .work-row-body .org {
     flex-wrap: wrap;
     white-space: normal;
@@ -989,7 +1095,7 @@ ch-button::part(button-control):focus:not(:focus-visible) {
 
 /* ============ project pages ============ */
 .case-page > .wrap {
-  background: var(--surface-2);
+  background: var(--surface);
   border: var(--border-w) solid var(--line);
   border-radius: var(--radius);
   margin-block: clamp(1.5rem, 4vw, 3rem);
@@ -1026,7 +1132,7 @@ section:not(.band):not(.horizon) {
   margin: 1rem 0 0;
 }
 .case-section {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
 .case-section h2 {
   font-size: var(--step-2);
@@ -1034,7 +1140,7 @@ section:not(.band):not(.horizon) {
   border-top: var(--border-w) solid var(--line);
 }
 .case-section p {
-  max-width: 68ch;
+  max-width: var(--measure);
   color: var(--muted);
 }
 .case-section p strong {
@@ -1044,7 +1150,7 @@ section:not(.band):not(.horizon) {
 .case-section code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--surface);
+  background: var(--bg);
   border: var(--border-w) solid var(--line);
   border-radius: var(--border-radius-half);
   padding: 0.05rem 0.35rem;
@@ -1059,7 +1165,7 @@ section:not(.band):not(.horizon) {
   width: 100%;
   height: auto;
   display: block;
-  background: var(--surface);
+  background: var(--bg);
   border: var(--border-w) solid var(--line);
   border-radius: var(--radius);
 }
@@ -1105,7 +1211,7 @@ section:not(.band):not(.horizon) {
   margin: 1.5rem 0 0;
   padding: 0;
   counter-reset: fs;
-  max-width: 68ch;
+  max-width: var(--measure);
 }
 .flow-steps li {
   counter-increment: fs;
@@ -1131,7 +1237,7 @@ section:not(.band):not(.horizon) {
 .flow-steps li code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--surface);
+  background: var(--bg);
   border: var(--border-w) solid var(--line);
   border-radius: var(--border-radius-half);
   padding: 0.05rem 0.35rem;
@@ -1234,8 +1340,13 @@ section:not(.band):not(.horizon) {
   html {
     scroll-behavior: auto;
   }
+  /* the diagram still expands on hover/focus, just without motion */
   body,
-  header.site {
+  header.site,
+  .skip-link,
+  .layer,
+  .layer .tag,
+  .vf-play {
     transition: none;
   }
 }
@@ -1264,14 +1375,5 @@ section:not(.band):not(.horizon) {
   }
   .nav > ch-button {
     justify-self: end;
-  }
-  .claim-kicker {
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    row-gap: 0.35rem;
-  }
-  .claim-kicker .kicker-pair + .kicker-pair::before {
-    content: none;
   }
 }
