@@ -1,0 +1,167 @@
+---
+import Base from "../../../layouts/Base.astro";
+import "../../../styles/luminora.css";
+---
+
+<Base
+  title="Forma · Luminora · Kham Udom"
+  description="Forma case study: a design system for humans and AI agents, with canonical tokens, accessible React components, Storybook, and Figma interoperability."
+>
+  <main id="main">
+    <section class="case-page" id="case-forma" aria-label="Case study: Forma">
+      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
+        <ch-breadcrumb label="Breadcrumb">
+          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/work/luminora">luminora</ch-breadcrumb-item>
+          <ch-breadcrumb-item current="page">forma</ch-breadcrumb-item>
+        </ch-breadcrumb>
+
+        <div class="case-head">
+          <div>
+            <h1 tabindex="-1" class="case-title">Forma</h1>
+            <p class="lm-subtitle">A design system for humans and AI agents.</p>
+            <dl class="lm-facts">
+              <div><dt>Role</dt><dd>Creator and primary author</dd></div>
+              <div><dt>Disciplines</dt><dd>Design engineering · Developer experience</dd></div>
+              <div><dt>Stack</dt><dd>Design tokens, React, TypeScript, Storybook, Figma, MCP</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="case-section" style="margin-top: 2rem;">
+          <h2>Why I created Forma</h2>
+          <p>
+            Before Forma, each Luminora web app kept its own tokens and
+            primitives, partly from my own earlier work. Three kinds of consumers
+            were about to depend on one system: designers in Figma, engineers in
+            React, and AI coding agents, which copy whatever pattern is closest to
+            hand. I started Forma to give all three one source of truth.
+          </p>
+          <!-- TODO(kham): Storybook screenshot, conversation components in
+               light, dark, and contrast. See the asset list. -->
+        </div>
+
+        <div class="case-section">
+          <h2>One system, three kinds of reader</h2>
+          <p>
+            A design system usually serves people who can ask questions. Agents
+            can't. Rules that live in someone's head get ignored, and every
+            generated change adds drift. Forma had to be explicit enough for a
+            machine to follow and still pleasant for designers and engineers to
+            use.
+          </p>
+        </div>
+
+        <div class="case-section">
+          <h2>Everything derives from the tokens</h2>
+          <p>
+            One canonical token file is the only thing people edit. A generator
+            produces the light, dark, and high-contrast themes, a typed catalog,
+            machine-readable metadata, and Figma variables. Builds fail if any
+            output is stale, so there is never a second catalog to reconcile.
+          </p>
+
+          <figure class="lm-fig">
+            <ol class="lm-pipeline" aria-label="How Forma's outputs derive from one token source">
+              <li>
+                <p class="lm-stage">source</p>
+                <ul class="lm-nodes">
+                  <li><strong>Canonical tokens</strong><span>the only file people edit</span></li>
+                </ul>
+              </li>
+              <li>
+                <p class="lm-stage">generated</p>
+                <ul class="lm-nodes">
+                  <li><strong>Themes</strong><span>light · dark · high contrast</span></li>
+                  <li><strong>Typed catalog</strong><span>TypeScript token names</span></li>
+                  <li><strong>Token metadata</strong><span>intent, usage rules, contrast pairings</span></li>
+                  <li><strong>Figma variables</strong><span>collections and aliases</span></li>
+                </ul>
+              </li>
+              <li>
+                <p class="lm-stage">consumed by</p>
+                <ul class="lm-nodes">
+                  <li><strong>Designers</strong><span>Figma variables · native components · Code Connect</span></li>
+                  <li><strong>Engineers</strong><span>React packages · Storybook</span></li>
+                  <li><strong>AI agents</strong><span>metadata · consumer contract · Storybook MCP</span></li>
+                  <li><strong>Apps</strong><span>Active Mirror, through packaged releases</span></li>
+                </ul>
+              </li>
+            </ol>
+            <figcaption>fig 1. Designers, engineers, and agents read the same source. Everything to the right of the tokens is generated or derived.</figcaption>
+          </figure>
+
+          <p style="margin-top: 1.75rem;">
+            Components have typed props and callbacks and no knowledge of the
+            backend, so they're testable in isolation and portable between apps.
+            A dedicated package covers the states AI products tend to improvise:
+            streaming, thinking, tool execution, agent status, errors, and action
+            approval. Each has its own accessibility rules, such as throttled
+            streaming announcements and errors that alert without moving focus.
+          </p>
+          <p>
+            Agents get the same rules in a form they can parse: token metadata
+            with intent and required contrast pairings, a portable consumer
+            contract, and Storybook's MCP server for querying components. The
+            metadata enforces nothing on its own; tooling and instructions have to
+            apply it.
+          </p>
+        </div>
+
+        <div class="case-section">
+          <h2>Deep dive: Figma and code from the same source</h2>
+          <p>
+            Code Connect links Forma's Figma components to their React
+            implementations, so designers and engineers see the same component
+            API. For variables, a deterministic projection turns the tokens into
+            Figma collections. A sync tool plans each change, validates the plan,
+            and writes through the official Figma MCP server only after a person
+            approves both the plan and the target file. The production library is
+            refused by default.
+          </p>
+          <p>
+            I ran it end to end in a disposable sandbox file: 12 collections, 159
+            variables, and 130 native aliases, then a controlled update and
+            restore that ended with nothing left to change. Those figures describe
+            the sandbox, not production adoption.
+          </p>
+          <p>
+            The same approach extends to components. A designer quickstart, an
+            authoring contract, and an agent skill let an agent build native Figma
+            components from Forma through MCP. A ten-variant Button set built in
+            the sandbox had its variable bindings read back to confirm them. It's
+            a starting point awaiting design review, and choosing a production
+            library strategy comes next.
+          </p>
+          <!-- TODO(kham): Figma screenshots: the variable collections panel and
+               the sandbox Button component set. -->
+        </div>
+
+        <div class="case-section">
+          <h2>Results and verification</h2>
+          <p>
+            Every change runs typecheck, lint with accessibility rules, unit tests
+            with Testing Library, and Playwright suites that open Storybook stories
+            in all three themes, measure rendered contrast against WCAG AA, and
+            run axe-core. A consumer check installs the packaged libraries into a
+            throwaway app to catch packaging mistakes. When the foundations landed,
+            119 unit, 40 accessibility, and 21 browser token tests passed.
+            Automated checks aren't a conformance audit, and I don't present them
+            as one.
+          </p>
+          <p>
+            Forma reaches Active Mirror as packaged releases. A merge to main
+            builds the libraries and opens a pull request on the app, and an
+            engineer reviews and merges it.
+          </p>
+        </div>
+
+        <div class="case-footer-nav lm-pager">
+          <ch-button class="kh-btn-ghost" href="/work/luminora">← Luminora overview</ch-button>
+          <a class="case-link" href="/work/luminora/active-mirror">Next case study: Active Mirror →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

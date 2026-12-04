@@ -5,7 +5,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 
 <Base
   title="Kham Udom"
-  description="UX engineer specializing in design systems, interactive prototypes, and production software. This site runs on Charm UX, an open-source design system he contributes to."
+  description="Design engineer and UX engineer. Kham Udom builds design systems and tools for designers, developers, and AI agents, prototypes ideas, and ships products from schema to UI. This site runs on Charm UX, an open-source design system he contributes to."
 >
   <main id="main">
     <!-- 01 · key visual: claim + hover-expand anatomy -->
@@ -13,16 +13,16 @@ import SiteFooter from "../components/SiteFooter.astro";
       <div class="wrap horizon-inner">
         <div class="horizon-type">
           <p class="cap claim-kicker">
-            <span class="kicker-pair">UX engineer · design systems</span>
-            <span class="kicker-pair">prototypes · software</span>
+            <span class="kicker-pair">design engineer · UX engineer</span>
+            <span class="kicker-pair">systems · prototypes · AI tools</span>
           </p>
           <h1 class="claim">
             I turn design into <em>software</em> that ships.
           </h1>
           <p class="lede">
-            I prototype ideas into something you can try, ship full products
-            from schema to UI, and build the design systems teams scale on for
-            game consoles, browsers, and AI developer platforms.
+            I build design systems and the tools designers, developers, and AI
+            agents use with them, prototype ideas into something you can try,
+            and ship products from schema to UI.
           </p>
         </div>
         <div
@@ -54,178 +54,148 @@ import SiteFooter from "../components/SiteFooter.astro";
       </div>
     </section>
 
-    <!-- 02 · work: featured editorial + proof strip + index (not a card grid) -->
+    <!-- 02 · work: three featured projects + compact index -->
     <section class="band" id="work">
       <div class="wrap">
         <header class="band-head">
-          <h2 class="band-title">
-            Design systems, tools, prototypes, and software that shipped.
-          </h2>
+          <h2 class="band-title">Selected work.</h2>
         </header>
 
-        <article class="feature-band product-band">
-          <div class="feature-band-copy">
-            <p class="org">
-              <span>Microsoft CoreAI · systems</span><span>2025-2026</span>
-            </p>
-            <h3>CoreAI Design System</h3>
-            <p class="lede-sm">
-              Two projects on Microsoft CoreAI. The CoreAI Design System unifies
-              Azure Developer Services and related Azure Dev portal apps on
-              Fluent UI, with a React theme package, Storybook, and an MCP so
-              people and agents share the same foundations. I also work with the
-              Foundry Toolkit team on <strong>vsc-ui-react</strong>: VS
-              Code-styled Fluent components that ship in an extension with 1.2M+
-              installs.
-            </p>
-            <div class="card-links">
-              <a href="/work/coreai" class="case-link">View project →</a>
-              <a
-                href="https://commandline.microsoft.com/design-product-simplicity-seamless-ux-ui-agentic-ai-azure-developer-services-foundry/"
-                target="_blank"
-                rel="noopener">Microsoft article ↗</a
-              >
-              <a href="https://ai.azure.com/home" target="_blank" rel="noopener"
-                >Microsoft Foundry ↗</a
-              >
-              <a
-                href="https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio"
-                target="_blank"
-                rel="noopener">Foundry Toolkit ↗</a
-              >
-              <a
-                href="https://github.com/vuxhub/vsc-ui-react"
-                target="_blank"
-                rel="noopener">GitHub vsc-ui-react ↗</a
-              >
-              <a
-                href="https://www.npmjs.com/package/vsc-ui-react"
-                target="_blank"
-                rel="noopener">npm vsc-ui-react ↗</a
-              >
+        <div class="featured">
+          <article class="feature-band">
+            <div class="feature-band-copy">
+              <p class="org">
+                <span>Luminora · AI · software</span>
+                <span>2025-present</span>
+              </p>
+              <h3>Luminora</h3>
+              <!-- TODO(kham): swap the cover for an Active Mirror screenshot
+                   once you have one you're happy to share publicly. -->
+              <p class="lede-sm">
+                Luminora makes Lumies, hand-crafted AI squadmates that help you
+                win at life. Active Mirror is the working app where your Lumie
+                gets to know you and keeps your tasks moving. I work on its UX,
+                front end, and prototypes.
+              </p>
+              <a href="/work/luminora" class="case-link">
+                View project →
+              </a>
             </div>
-          </div>
-          <div class="feature-band-media">
-            <img
-              class="product-cover"
-              src="/images/foundry.jpg"
-              alt="Microsoft Foundry landing page with the headline The AI app and agent factory"
-              loading="lazy"
-            />
-          </div>
-        </article>
+            <div class="feature-band-media">
+              <img
+                class="product-cover"
+                src="/images/luminora.jpg"
+                alt="Luminora website with the headline A more playful way to win at life and Wendy, a hand-crafted Lumie character"
+                loading="lazy"
+              />
+            </div>
+          </article>
 
-        <article class="proof-strip">
-          <div class="proof-media">
+          <article class="feature-band feature-band-flip">
+            <div class="feature-band-copy">
+              <p class="org">
+                <span>Microsoft CoreAI · systems · AI tools</span>
+                <span>2025-2026</span>
+              </p>
+              <h3>CoreAI Design System</h3>
+              <!-- TODO(kham): name the specific MCP tools/resources (the case
+                   study says it serves getting-started guidance, usage
+                   examples, and pattern docs) and any adoption facts you can
+                   share publicly. Mirror on /work/coreai. -->
+              <p class="lede-sm">
+                An MCP and Fluent UI design system for Azure Developer Services
+                portals, so people and AI agents share the same foundations. I
+                contribute to the MCP, the React theme package, and Storybook.
+              </p>
+              <a href="/work/coreai" class="case-link">
+                View project →
+              </a>
+            </div>
+            <div class="feature-band-media">
+              <img
+                class="product-cover"
+                src="/images/foundry.jpg"
+                alt="Microsoft Foundry landing page with the headline The AI app and agent factory"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+
+        <h3 class="index-title">More work</h3>
+        <ul class="work-index">
+          <li class="work-row">
             <img
-              class="product-cover"
+              class="work-thumb"
               src="/images/charm.jpg"
-              alt="Charm documentation site with Welcome to Charm heading and View components button"
+              alt=""
               loading="lazy"
             />
-          </div>
-          <div class="proof-copy">
-            <p class="org">
-              <span>open source · systems</span><span>2023-present</span>
-            </p>
-            <h3>Charm UX</h3>
-            <p class="lede-sm">
-              An open-source design system that began as an internal Microsoft
-              library and is now public: 30+ accessible, headless Lit web
-              components in <strong>@charm-ux/core</strong>, plus
-              <strong>@charm-ux/fui</strong> for Fluent-aligned components on top.
-            </p>
-            <div class="card-links">
-              <a href="/work/charm" class="case-link">View project →</a>
-              <a
-                href="https://charm-ux.github.io/core/"
-                target="_blank"
-                rel="noopener">Charm site ↗</a
-              >
-              <a
-                href="https://github.com/charm-ux/core"
-                target="_blank"
-                rel="noopener">GitHub @charm-ux/core ↗</a
-              >
-              <a
-                href="https://www.npmjs.com/package/@charm-ux/core"
-                target="_blank"
-                rel="noopener">npm @charm-ux/core ↗</a
-              >
-              <a
-                href="https://www.npmjs.com/package/@charm-ux/fui"
-                target="_blank"
-                rel="noopener">npm @charm-ux/fui ↗</a
-              >
+            <div class="work-row-body">
+              <p class="org">
+                <span>open source · systems</span>
+                <span>2023-present</span>
+              </p>
+              <h4>Charm UX</h4>
+              <p>
+                An open-source design system of 30+ accessible, headless Lit web
+                components. I contribute to the core components, and this site
+                runs on them.
+              </p>
+              <a href="/work/charm" class="case-link">
+                View project →
+              </a>
             </div>
-          </div>
-        </article>
-
-        <article class="feature-band product-band">
-          <div class="feature-band-copy">
-            <p class="org">
-              <span>independent · software</span><span>2025-present</span>
-            </p>
-            <h3>The Recipe Room</h3>
-            <p class="lede-sm">
-              Full product from schema to live PWA: Postgres data model, GPT-4o
-              vision recipe extract, chef assistant, and the cookbook UI cooks
-              use. I don't stop at the component layer. I ship the app.
-            </p>
-            <div class="card-links">
-              <a href="/work/the-recipe-room" class="case-link">View project →</a>
-              <a
-                href="https://www.thereciperoom.net/"
-                target="_blank"
-                rel="noopener">Live site ↗</a
-              >
-              <a
-                href="https://github.com/khamudom/the-recipe-room"
-                target="_blank"
-                rel="noopener">GitHub ↗</a
-              >
-            </div>
-          </div>
-          <div class="feature-band-media">
+          </li>
+          <li class="work-row">
             <img
-              class="product-cover"
+              class="work-thumb"
               src="/images/recipe-room.jpg"
-              alt="The Recipe Room personal recipe collection, with search, sign in, and featured recipe cards"
+              alt=""
               loading="lazy"
             />
-          </div>
-        </article>
-
-        <article class="feature-band product-band">
-          <div class="feature-band-media">
+            <div class="work-row-body">
+              <p class="org">
+                <span>independent · software</span>
+                <span>2025-present</span>
+              </p>
+              <h4>The Recipe Room</h4>
+              <p>
+                A full product from Postgres schema to live PWA, with GPT-4o
+                vision recipe extraction and a chef assistant.
+              </p>
+              <a href="/work/the-recipe-room" class="case-link">
+                View project →
+              </a>
+            </div>
+          </li>
+          <li class="work-row">
             <img
-              class="product-cover"
+              class="work-thumb"
               src="/images/athletic.jpg"
-              alt="The Athletic Advertising marketing site with sports-elevated hero and mobile ad formats"
+              alt=""
               loading="lazy"
             />
-          </div>
-          <div class="feature-band-copy">
-            <p class="org">
-              <span>independent · advertising</span><span>2026</span>
-            </p>
-            <h3>The Athletic Advertising</h3>
-            <p class="lede-sm">
-              Production advertising site for The Athletic, part of The New York
-              Times: ad formats, specs, and proof pages for the advertising team,
-              from design through deploy on Astro SSG and Content Collections.
-            </p>
-            <div class="card-links">
+            <div class="work-row-body">
+              <p class="org">
+                <span>independent · software</span>
+                <span>2026</span>
+              </p>
+              <h4>The Athletic Advertising</h4>
+              <p>
+                Production advertising site for The Athletic, part of The New
+                York Times, built from design through deploy on Astro.
+              </p>
               <a
                 href="https://theathleticadvertising.com/"
+                class="case-link"
                 target="_blank"
-                rel="noopener">Live site ↗</a
+                rel="noopener"
               >
+                Visit site ↗
+              </a>
             </div>
-          </div>
-        </article>
-
-        <ul class="work-index">
+          </li>
           <li class="work-row">
             <img
               class="work-thumb"
@@ -235,26 +205,17 @@ import SiteFooter from "../components/SiteFooter.astro";
             />
             <div class="work-row-body">
               <p class="org">
-                <span>Microsoft Web Platform · systems</span><span
-                  >2017-2021</span
-                >
+                <span>Microsoft Web Platform · open source</span>
+                <span>2017-2021</span>
               </p>
-              <h3>FAST &amp; Fluent UI Web Components</h3>
+              <h4>FAST &amp; Fluent UI Web Components</h4>
               <p>
-                Open-source contributor: high-contrast work, navigation and
-                section-header for fast.design.
+                Open-source contributions: high-contrast support, plus
+                navigation and section headers for fast.design.
               </p>
-              <div class="card-links">
-                <a href="/work/fast" class="case-link">View project →</a>
-                <a href="https://fast.design/" target="_blank" rel="noopener"
-                  >fast.design ↗</a
-                >
-                <a
-                  href="https://github.com/microsoft/fast"
-                  target="_blank"
-                  rel="noopener">GitHub ↗</a
-                >
-              </div>
+              <a href="/work/fast" class="case-link">
+                View project →
+              </a>
             </div>
           </li>
           <li class="work-row">
@@ -266,21 +227,17 @@ import SiteFooter from "../components/SiteFooter.astro";
             />
             <div class="work-row-body">
               <p class="org">
-                <span>Microsoft Web Platform · prototype</span><span
-                  >2017-2021</span
-                >
+                <span>Microsoft Web Platform · prototypes</span>
+                <span>2017-2021</span>
               </p>
-              <h3>Microsoft Edge</h3>
+              <h4>Microsoft Edge</h4>
               <p>
-                Live prototypes for Vertical Tabs and feature flows, plus FAST /
-                Fluent components for Shopping, News, and high-contrast
-                DevTools.
+                Live prototypes for Vertical Tabs and other feature flows, plus
+                components for Shopping, News, and high-contrast DevTools.
               </p>
-              <div class="card-links">
-                <a href="/work/microsoft-edge" class="case-link"
-                  >View project →</a
-                >
-              </div>
+              <a href="/work/microsoft-edge" class="case-link">
+                View project →
+              </a>
             </div>
           </li>
           <li class="work-row">
@@ -292,225 +249,274 @@ import SiteFooter from "../components/SiteFooter.astro";
             />
             <div class="work-row-body">
               <p class="org">
-                <span>Microsoft Xbox · software</span><span>2012-2017</span>
+                <span>Microsoft Xbox · software</span>
+                <span>2012-2017</span>
               </p>
-              <h3>Xbox One Dashboard</h3>
+              <h4>Xbox One Dashboard</h4>
               <p>
-                Core UI and prototypes across Home, Community, Store, and One
-                Guide. XAML/MVVM, 10-foot TV experience through three console
-                releases.
+                Core UI and prototypes for Home, Community, Store, and One Guide
+                across three console releases.
               </p>
-              <div class="card-links">
-                <a href="/work/xbox-dashboard" class="case-link"
-                  >View project →</a
-                >
-              </div>
+              <a href="/work/xbox-dashboard" class="case-link">
+                View project →
+              </a>
             </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 03 · approach: manifesto stack, not three equal cards -->
-    <section class="band band-deep" id="approach">
-      <div class="wrap manifesto-wrap">
-        <header class="band-head manifesto-head">
-          <h2 class="band-title">Prototype. Ship. Systematize.</h2>
-        </header>
-        <ol class="manifesto">
-          <li>
-            <span class="manifesto-tag">prototype</span>
-            <div>
-              <h3>Live builds beat static designs</h3>
-              <p>
-                Nine years building 3D game worlds taught me to make things you
-                can walk through. Code a rough live version, try it, then harden
-                what works into production.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="manifesto-tag">product</span>
-            <div>
-              <h3>I ship the app, not just the components</h3>
-              <p>
-                Schema, API, UI, deploy. I've taken apps from first sketch to a
-                live URL (The Recipe Room, Athletic Advertising) and built
-                platform UI at Microsoft that millions of people use.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="manifesto-tag">a11y</span>
-            <div>
-              <h3>Don't bolt accessibility on later</h3>
-              <p>
-                Keyboard, screen reader, and high contrast from the start. I've
-                done the WCAG and ARIA cleanup from Edge to CoreAI.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="manifesto-tag">systems</span>
-            <div>
-              <h3>Other developers are the users</h3>
-              <p>
-                Clear API, predictable behavior, real examples. Get that right
-                and teams adopt. Get it wrong and they build workarounds.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 04 · experience: compact timeline -->
-    <section class="band" id="experience">
-      <div class="wrap">
+    <!-- 03 · experience: timeline; each role expands to its description -->
+    <section class="band band-deep" id="experience">
+      <div class="wrap wrap-timeline">
         <header class="band-head">
           <h2 class="band-title">From game worlds to products and systems.</h2>
         </header>
         <ol class="timeline">
           <li>
             <span class="yr">2025+</span>
-            <div>
-              <span class="role">UX Engineer · Microsoft CoreAI</span>
-              <div class="org2">CoreAI design system · contract</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Software Engineer / UX&nbsp;Engineer&nbsp;·&nbsp;Luminora</span>
+                <span class="org2">AI-powered interactive web apps</span>
+              </summary>
               <p class="desc">
-                CoreAI Design System for Azure Dev portals: Fluent UI theme,
-                Storybook, and MCP. Also vsc-ui-react for Foundry Toolkit, and
-                accessibility.
+                Front-end architecture and prototypes for conversational AI and
+                avatar experiences in Active Mirror, Luminora Forma (an
+                accessible design system with tokens and Storybook serving two
+                apps), and AI-assisted tooling for designers and engineers built
+                with Claude Code, Cursor, and MCP.
               </p>
-            </div>
+            </details>
+          </li>
+          <li>
+            <span class="yr">2025–26</span>
+            <details class="tl-item">
+              <summary>
+                <span class="role">UX Engineer · Microsoft CoreAI</span>
+                <span class="org2">CoreAI design system · contract</span>
+              </summary>
+              <p class="desc">
+                Design system work for Azure Dev portals (Fluent UI theme,
+                Storybook, and MCP), plus vsc-ui-react for the Foundry Toolkit.
+              </p>
+            </details>
           </li>
           <li>
             <span class="yr">2023</span>
-            <div>
-              <span class="role"
-                >Software Engineer · Microsoft C+E CX Studio</span
-              >
-              <div class="org2">Charm UX design system · contract</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Software Engineer · Microsoft C+E CX Studio</span>
+                <span class="org2">Charm UX design system · contract</span>
+              </summary>
               <p class="desc">
-                Core components for Charm UX: @charm-ux/core and @charm-ux/fui,
-                headless Lit components with design-token theming.
+                Core components for @charm-ux/core and @charm-ux/fui: headless
+                Lit components themed through design tokens.
               </p>
-            </div>
+            </details>
           </li>
           <li>
             <span class="yr">2022</span>
-            <div>
-              <span class="role">Independent Software Engineer</span>
-              <div class="org2">Client products, concept → deployment</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Independent Software Engineer</span>
+                <span class="org2">Client products, concept → deployment</span>
+              </summary>
               <p class="desc">
                 Accessible, performant web applications built in direct
                 partnership with clients.
               </p>
-            </div>
+            </details>
           </li>
           <li>
             <span class="yr">2021</span>
-            <div>
-              <span class="role">UX Engineer · Microsoft Web Prototyping</span>
-              <div class="org2">Concept → working software</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">UX Engineer · Microsoft Web Prototyping</span>
+                <span class="org2">Concept → working software</span>
+              </summary>
               <p class="desc">
                 Interactive prototypes for early product decisions. Live builds
                 over static mocks so stakeholders could try the idea.
               </p>
-            </div>
+            </details>
           </li>
           <li>
             <span class="yr">2017</span>
-            <div>
-              <span class="role">UX Engineer · Microsoft Web Platform</span>
-              <div class="org2">FAST · Fluent UI · Edge</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">UX Engineer · Microsoft Web Platform</span>
+                <span class="org2">FAST · Fluent UI · Edge</span>
+              </summary>
               <p class="desc">
                 Core components for Edge, News, and Shopping; accessibility and
                 UI performance initiatives.
               </p>
-            </div>
+            </details>
           </li>
           <li>
             <span class="yr">2012</span>
-            <div>
-              <span class="role">Design Developer · Microsoft Xbox</span>
-              <div class="org2">Xbox Dashboard</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">Design Developer · Microsoft Xbox</span>
+                <span class="org2">Xbox Dashboard</span>
+              </summary>
               <p class="desc">
                 Core UI and prototypes for the Xbox One Dashboard across the
                 2013 launch and the 2015 and 2017 releases.
               </p>
-            </div>
+            </details>
           </li>
           <li>
             <span class="yr">2002</span>
-            <div>
-              <span class="role"
-                >3D Environment Artist · Amaze Entertainment</span
-              >
-              <div class="org2">Cross-platform games</div>
+            <details class="tl-item">
+              <summary>
+                <span class="role">3D Environment Artist · Amaze Entertainment</span>
+                <span class="org2">Cross-platform games</span>
+              </summary>
               <p class="desc">
                 Nine years building detailed 3D worlds and interactive assets.
                 That craft still shapes how I build interfaces.
               </p>
-            </div>
+            </details>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 05 · skills: two-column catalog, not badge soup alone -->
-    <section class="band band-deep" id="skills">
-      <div class="wrap">
+    <!-- 04 · skills: two-column catalog, not badge soup alone -->
+    <section class="band" id="skills">
+      <div class="wrap wrap-narrow">
         <header class="band-head">
           <h2 class="band-title band-title-sm">What I bring to a team.</h2>
         </header>
         <dl class="catalog">
           <div class="catalog-row">
-            <dt>languages</dt>
-            <dd>TypeScript · JavaScript · HTML · CSS</dd>
-          </div>
-          <div class="catalog-row">
-            <dt>frameworks</dt>
-            <dd>React · Next.js · Lit · FAST · Astro · Web Components</dd>
-          </div>
-          <div class="catalog-row">
-            <dt>software</dt>
+            <dt>ux engineering</dt>
             <dd>
-              End-to-end delivery · Schema → UI · PWAs · Content Collections ·
-              Production deploys
+              <span>Interaction engineering</span>{" "}
+              <span>Accessible UI (WCAG / ARIA)</span>{" "}
+              <span>Responsive experiences</span>{" "}
+              <span>Functional prototyping</span> <span>UI performance</span>{" "}
+              <span>Motion &amp; interactions</span>
             </dd>
           </div>
           <div class="catalog-row">
-            <dt>systems</dt>
+            <dt>design engineering</dt>
             <dd>
-              Design systems · Design tokens · Fluent UI · Material UI ·
-              Storybook · Component architecture · MCP
+              <span>Design system architecture</span>{" "}
+              <span>Component APIs</span> <span>Design tokens</span>{" "}
+              <span>Figma / Code Connect</span> <span>Storybook</span>{" "}
+              <span>Fluent UI</span> <span>Design-to-code workflows</span>
             </dd>
           </div>
           <div class="catalog-row">
-            <dt>prototyping</dt>
+            <dt>software engineering</dt>
             <dd>
-              Interactive prototypes · Live builds · Three.js · GSAP · Concept
-              validation
+              <span>TypeScript</span> <span>React</span> <span>Next.js</span>{" "}
+              <span>Astro</span> <span>Lit / Web Components</span>{" "}
+              <span>Application architecture</span>{" "}
+              <span>REST APIs / WebSockets</span> <span>Zustand</span>{" "}
+              <span>Supabase / PostgreSQL</span> <span>PWAs</span>
             </dd>
           </div>
           <div class="catalog-row">
-            <dt>accessibility</dt>
-            <dd>WCAG · WAI-ARIA · High contrast · Performance optimization</dd>
-          </div>
-          <div class="catalog-row">
-            <dt>ai development</dt>
+            <dt>ai &amp; agentic workflows</dt>
             <dd>
-              Cursor · GitHub Copilot · LLM integrations · Prompt engineering
+              <span>Agent-ready design systems</span>{" "}
+              <span>LLM integrations / Gemini</span>{" "}
+              <span>MCP integrations</span>{" "}
+              <span>AI-assisted development</span> <span>Codex</span>{" "}
+              <span>Claude Code</span> <span>Cursor</span>{" "}
+              <span>Agent workflows &amp; guardrails</span>
             </dd>
           </div>
           <div class="catalog-row">
-            <dt>platforms</dt>
+            <dt>testing &amp; quality</dt>
             <dd>
-              Azure DevOps · Google Cloud · Supabase · Postgres · Vercel ·
-              Netlify
+              <span>Vitest</span> <span>Playwright</span>{" "}
+              <span>Testing Library</span> <span>axe-core</span>{" "}
+              <span>Automated accessibility testing</span>{" "}
+              <span>Type safety</span> <span>CI quality gates</span>
+            </dd>
+          </div>
+          <div class="catalog-row">
+            <dt>platform &amp; delivery</dt>
+            <dd>
+              <span>CI/CD</span> <span>GitHub Actions</span>{" "}
+              <span>Google Cloud Run</span> <span>Cloud Build</span>{" "}
+              <span>Azure DevOps</span> <span>Vercel</span>{" "}
+              <span>Netlify</span> <span>Production deployments</span>
             </dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- 05 · how I work: manifesto stack, not equal cards -->
+    <section class="band band-deep" id="approach">
+      <div class="wrap wrap-narrow manifesto-wrap">
+        <header class="band-head manifesto-head">
+          <h2 class="band-title">How I work.</h2>
+        </header>
+        <ol class="manifesto">
+          <li>
+            <span class="manifesto-tag">explore</span>
+            <div>
+              <h3>Prototype to reduce uncertainty.</h3>
+              <p>
+                I make complex ideas tangible through functional prototypes.
+                Working software helps teams explore interactions, validate
+                assumptions, and make better product decisions.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="manifesto-tag">ownership</span>
+            <div>
+              <h3>Think beyond the interface.</h3>
+              <p>
+                From interaction design and application architecture to data
+                integration and deployment, I consider how the entire product
+                works, not just how it looks.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="manifesto-tag">quality</span>
+            <div>
+              <h3>Build quality in from the start.</h3>
+              <p>
+                Accessibility, performance, maintainability, and testing are
+                engineering requirements, not finishing touches. I build with
+                the people using and maintaining the product in mind.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="manifesto-tag">systems</span>
+            <div>
+              <h3>Build systems that multiply a team's impact.</h3>
+              <p>
+                I turn recurring problems into reusable components, shared
+                design systems, developer tooling, and automated workflows that
+                help teams work more effectively.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="manifesto-tag">ai</span>
+            <div>
+              <h3>Accelerate with AI. Engineer with intent.</h3>
+              <p>
+                I combine traditional software engineering with agentic
+                workflows, using clear specifications, architectural boundaries,
+                automated verification, and human judgment to deliver reliable
+                software.
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
