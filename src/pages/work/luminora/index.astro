@@ -1,0 +1,124 @@
+---
+import Base from "../../../layouts/Base.astro";
+import "../../../styles/luminora.css";
+
+// Add `image: { src, alt }` to a study once a cleared screenshot exists in
+// /public/images; the preview renders it above the title.
+const studies: {
+  href: string;
+  title: string;
+  description: string;
+  disciplines: string;
+  image?: { src: string; alt: string };
+}[] = [
+  {
+    href: "/work/luminora/active-mirror",
+    title: "Active Mirror",
+    description:
+      "Building a real-time AI companion experience across desktop and mobile.",
+    disciplines: "UX Engineering · Software Engineering",
+  },
+  {
+    href: "/work/luminora/forma",
+    title: "Forma",
+    description:
+      "Building a shared design system for designers, engineers, and AI agents.",
+    disciplines: "Design Engineering · Developer Experience",
+  },
+];
+---
+
+<Base
+  title="Luminora · Kham Udom"
+  description="Luminora: engineering an AI-native product ecosystem. Case studies on Active Mirror, a real-time AI companion app, and Forma, a design system for designers, engineers, and AI agents."
+>
+  <main id="main">
+    <section class="case-page" id="case-luminora" aria-label="Project: Luminora">
+      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
+        <ch-breadcrumb label="Breadcrumb">
+          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
+          <ch-breadcrumb-item current="page">luminora</ch-breadcrumb-item>
+        </ch-breadcrumb>
+
+        <div class="case-head">
+          <div>
+            <h1 tabindex="-1" class="case-title">Luminora</h1>
+            <p class="lm-subtitle">Engineering an AI-native product ecosystem.</p>
+            <dl class="lm-facts">
+              <div><dt>Role</dt><dd>Software Engineer / UX Engineer</dd></div>
+              <div><dt>Timeline</dt><dd>September 2025 – present</dd></div>
+            </dl>
+          </div>
+          <div class="case-actions">
+            <ch-button class="kh-btn-ghost" href="https://www.luminora.ai/" target="_blank">luminora.ai ↗</ch-button>
+          </div>
+        </div>
+
+        <div class="case-section" style="margin-top: 2rem;">
+          <p>
+            Luminora builds interactive AI companions called Lumies:
+            hand-crafted 3D characters you talk to, who learn how you work and
+            keep your goals moving from one session to the next.
+          </p>
+          <p>
+            My work spans product engineering, technical UX, design systems, and
+            developer experience. I build the app people use, the design system
+            it's built from, and the workflows the team ships with.
+          </p>
+        </div>
+
+        <!-- TODO(kham): swap for an Active Mirror screenshot once one is
+             cleared for public use; this is the company site. -->
+        <div class="shot lm-context-shot">
+          <figure>
+            <div class="media-frame">
+              <img src="/images/luminora.jpg" width="1600" height="1000" alt="Luminora website with the headline A more playful way to win at life and Wendy, a hand-crafted Lumie character, with a chat bubble reading OK yeah this week is a lot" />
+            </div>
+            <figcaption>fig 1. luminora.ai, with Wendy, the first Lumie.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-section">
+          <h2>Case studies</h2>
+          <div class="lm-previews">
+            {studies.map((s) => (
+              <article class="lm-preview">
+                {s.image && (
+                  <div class="lm-preview-media">
+                    <img src={s.image.src} alt={s.image.alt} loading="lazy" />
+                  </div>
+                )}
+                <p class="org"><span>{s.disciplines}</span></p>
+                <h3><a href={s.href}>{s.title}</a></h3>
+                <p class="lede-sm">{s.description}</p>
+                <span class="case-link" aria-hidden="true">Read the case study →</span>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="case-section">
+          <h2>Across the engineering workflow</h2>
+          <p>
+            Around both projects, I build the workflows the team ships with.
+            Claude Code, Codex, and Cursor read one shared set of instructions and
+            issue rules. One verification command (typecheck, lint, tests, and
+            build) is what developers, agents, and pull request checks all run.
+            Design system packages are distributed across repositories
+            automatically, and deploys run through Google Cloud Build to Cloud Run
+            with notices that link each release to its pull request and issues.
+          </p>
+          <p>
+            Agents speed up implementation. Verification and human review stay in
+            place.
+          </p>
+        </div>
+
+        <div class="case-footer-nav">
+          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
