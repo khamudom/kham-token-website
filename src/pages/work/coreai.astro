@@ -1,250 +1,315 @@
 ---
 import Base from "../../layouts/Base.astro";
+
+const article = "https://commandline.microsoft.com/design-product-simplicity-seamless-ux-ui-agentic-ai-azure-developer-services-foundry/";
+const repository = "https://github.com/vuxhub/vsc-ui-react";
+const mergedPullRequests = `${repository}/pulls?q=is%3Apr+is%3Amerged+author%3Akhamudom`;
+const marketplace = "https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio";
+
 ---
 
 <Base
-  title="CoreAI · Kham Udom"
-  description="Two projects on Microsoft CoreAI: the CoreAI Design System for Azure Developer Services portals, and vsc-ui-react for the Foundry Toolkit."
+  title="Microsoft CoreAI · Kham Udom"
+  description="My work on an internal Azure design system and the open-source React components behind the Foundry Toolkit’s VS Code UI."
 >
   <main id="main">
-    <section class="case-page" id="case-coreai" aria-label="Project: CoreAI">
-      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
+    <article class="case-page" aria-labelledby="coreai-title">
+      <div class="wrap coreai-wrap">
         <ch-breadcrumb label="Breadcrumb">
           <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
           <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
           <ch-breadcrumb-item current="page">coreai</ch-breadcrumb-item>
         </ch-breadcrumb>
 
-        <div class="case-head">
+        <header class="case-head">
           <div>
-            <h1 tabindex="-1" class="case-title">CoreAI: design system &amp; toolkit UI</h1>
-            <div class="chips">
-              <ch-badge>Fluent UI</ch-badge><ch-badge>React</ch-badge><ch-badge>Storybook</ch-badge><ch-badge>MCP</ch-badge><ch-badge>Design systems</ch-badge>
-            </div>
+            <h1 id="coreai-title" tabindex="-1" class="case-title">Microsoft CoreAI</h1>
+            <p class="coreai-subtitle">Building design systems for Azure and developer tools for VS Code.</p>
+            <dl class="coreai-facts">
+              <div><dt>Role</dt><dd>UX Engineer</dd></div>
+              <div><dt>Timeline</dt><dd>2025–2026</dd></div>
+              <div><dt>Disciplines</dt><dd>Design Engineering, UX Engineering, Developer Experience</dd></div>
+              <div><dt>Technologies</dt><dd>React, TypeScript, Fluent UI, Storybook, MCP, VS Code</dd></div>
+            </dl>
           </div>
-          <div class="case-actions">
-            <ch-button
-              class="kh-btn-primary"
-              href="https://commandline.microsoft.com/design-product-simplicity-seamless-ux-ui-agentic-ai-azure-developer-services-foundry/"
-              target="_blank">Microsoft article ↗</ch-button
-            >
-            <ch-button class="kh-btn-ghost" href="https://github.com/vuxhub/vsc-ui-react" target="_blank"
-              >vsc-ui-react ↗</ch-button
-            >
-          </div>
-        </div>
+        </header>
 
-        <div class="case-section" style="margin-top: 2rem;">
+        <section class="case-section" aria-labelledby="coreai-context">
+          <h2 id="coreai-context">What teams needed beyond Fluent UI</h2>
           <p>
-            <strong>The team.</strong> CoreAI is Microsoft's organization for AI
-            platforms, developer tools, and services, including Microsoft Foundry
-            and Azure Developer Services. On that team I worked on two related
-            projects: the <strong>CoreAI Design System</strong> for internal Azure
-            Developer Services and related Azure Dev portal apps, and
-            <strong>vsc-ui-react</strong> for the Foundry Toolkit extension.
-            Accessibility is part of both.
+            <strong>Azure portals.</strong> Teams used Fluent UI and still had
+            to design navigation, data grids, and creation flows independently.
+            They needed shared patterns and implementation guidance that
+            developers and coding agents could find and reuse.
           </p>
-        </div>
+          <p>
+            <strong>Foundry Toolkit.</strong> The extension needed reusable
+            controls that followed VS Code’s themes and keyboard conventions.
+          </p>
+        </section>
 
-        <div class="shot">
-          <figure>
-            <div class="media-frame">
-              <img
-                src="/images/foundry.jpg"
-                alt="Microsoft Foundry landing page with the headline The AI app and agent factory"
-                loading="lazy"
-              />
+        <section class="case-section" aria-labelledby="coreai-contribution">
+          <h2 id="coreai-contribution">My contribution</h2>
+          <div class="coreai-pair coreai-ownership">
+            <div>
+              <h3>CoreAI Design System</h3>
+              <p>I contributed to the internal React theme package, accessible component foundations, and Storybook. I worked with Foundry and Azure Developer Services partners on cross-product pattern guidance and helped make usage examples and documentation available to coding agents through MCP.</p>
+              <a target="_blank" rel="noopener" href={`${article}#:~:text=Building%20a%20community%20around%20simplicity`}>Microsoft’s write-up on the team and rollout</a>
             </div>
-            <figcaption>
-              fig 1. Microsoft Foundry, one of the CoreAI product surfaces this work
-              supports.
-            </figcaption>
+            <div>
+              <h3>VS Code Foundry Toolkit</h3>
+              <p>I added Fluent UI v9 wrappers such as Dialog and MessageBar to the public <code>vsc-ui-react</code> library and refined APIs for existing controls such as SearchBox and TabList. I added Storybook examples and tests for new wrappers so toolkit engineers could inspect their behavior in isolation.</p>
+              <a target="_blank" rel="noopener" href={mergedPullRequests}>My 18 merged pull requests</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="coreai-process">
+          <h2 id="coreai-process">A shared design-to-code workflow</h2>
+          <p>
+            The CoreAI Design System extends Fluent UI with a shared React theme
+            and component foundations for Azure portals. For Foundry Toolkit,
+            <code>vsc-ui-react</code> wraps individual Fluent UI components and
+            styles them with VS Code theme tokens.
+          </p>
+          <figure class="coreai-workflow">
+            <ol role="list" aria-label="Shared design-to-code workflow">
+              <li><strong>Define the behavior</strong><span>Figma, interaction states, keyboard behavior</span></li>
+              <li><strong>Implement with Fluent UI</strong><span>React components and theme styles</span></li>
+              <li><strong>Document and verify</strong><span>Storybook examples and interaction checks</span></li>
+              <li><strong>Integrate in products</strong><span>Use the packaged components in product UI</span></li>
+            </ol>
           </figure>
-        </div>
+        </section>
 
-        <div class="case-section">
-          <h2>1. CoreAI Design System</h2>
-          <p>
-            Azure Developer Services and related portals already used Fluent 2 /
-            Fluent UI components, but the products still felt like separate
-            houses built from the same bricks: different navigation, create
-            flows, tables, and detail pages. The CoreAI Design System is the
-            shared layer that gives those portals common foundations without
-            forcing every product to look identical.
-          </p>
-          <!-- TODO(kham): name the specific MCP tools/resources and any
-               adoption facts you can share publicly (mirrors the home card). -->
-          <p>
-            It builds on the Foundry team's design-system work and targets the
-            Azure-facing portals under CoreAI. The delivery model is for people
-            and for agents: a Figma library for designers working in the usual
-            handoff, and an MCP so coding agents and AI-assisted workflows can
-            pull the same getting-started guidance, usage examples, and pattern
-            documentation. I contribute to the React theme package, Storybook,
-            and that MCP. The theme package and MCP are internal; they are not
-            open source.
-          </p>
-          <p>
-            I was part of the cross-team v-team of designers and design
-            engineers from Foundry and Azure Developer Services that continues to
-            formalize high-impact pattern guidance for the system. Microsoft has
-            written about that work in
-            <a
-              href="https://commandline.microsoft.com/design-product-simplicity-seamless-ux-ui-agentic-ai-azure-developer-services-foundry/"
-              target="_blank"
-              rel="noopener">Designing product simplicity for the AI era</a
-            >, which names me among the contributors.
-          </p>
-          <ol class="flow-steps">
-            <li>
-              <span
-                ><strong>Problem.</strong> Shared Fluent components were not enough.
-                Independently built portals still reinvented the same product
-                patterns, which customers experience as complexity.</span
-              >
-            </li>
-            <li>
-              <span
-                ><strong>System.</strong> A CoreAI-wide framework on Fluent: theme,
-                Storybook, Figma library, and MCP, so humans and agents start from
-                the same foundations.</span
-              >
-            </li>
-            <li>
-              <span
-                ><strong>Adoption.</strong> Azure portal teams can install the
-                baseline npm package in a few days when repo access and PR review
-                are available. Public write-up: none of those portals used the
-                package in June 2026; by August more than five had it installed.</span
-              >
-            </li>
-          </ol>
-        </div>
-
-        <div class="case-section">
-          <h2>2. vsc-ui-react for Foundry Toolkit</h2>
-          <p>
-            Separately, I work with the Foundry Toolkit extension team on
-            <a href="https://github.com/vuxhub/vsc-ui-react" target="_blank" rel="noopener"
-              ><code>vsc-ui-react</code></a
-            >, the public VS Code-styled Fluent UI library that ships inside that
-            extension (1.2M+ installs). It wraps Fluent UI v9 with Griffel and
-            <code>--vscode-*</code> theme tokens so the extension picks up the
-            editor's light and dark theme. TypeScript, Vite, Storybook, and a
-            <code>prepublishOnly</code> gate of build, typecheck, lint, and Vitest.
-          </p>
-          <p>
-            My public commits, authored as
-            <a
-              href="https://github.com/vuxhub/vsc-ui-react/commits?author=khamudom"
-              target="_blank"
-              rel="noopener">khamudom</a
-            >, add components on top of Fluent and revise ones already in the set:
-          </p>
-          <ol class="flow-steps">
-            <li>
-              <span
-                ><strong>New wrappers.</strong> Checkbox, Switch, Dialog, Link,
-                SpinButton, Popover, MessageBar, Slider, Badge, Accordion, Divider,
-                Breadcrumb, and Tag. Label was co-authored.</span
-              >
-            </li>
-            <li>
-              <span
-                ><strong>API on components already there.</strong> SearchBox gained
-                outline and transparent appearances. TabList gained a primary
-                appearance, then the accent was limited to the selected tab. Button
-                gained a compact height adjustment.</span
-              >
-            </li>
-          </ol>
-        </div>
-
-        <div class="case-section">
-          <h2>Decisions in vsc-ui-react</h2>
-          <div class="principles" style="margin-top: 1.5rem;">
-            <ch-card>
-              <span class="k">decision.api</span>
-              <h3>The wrapper owns the prop</h3>
-              <p>
-                <code>VscSpinButton</code> types <code>readOnly</code> on its own
-                props, pulls it out of the rest object so it does not land on
-                Fluent's root, and passes it to the input slot. A consumer-supplied
-                input slot is merged with that, so the read-only style and the
-                caller's slot can both apply.
-              </p>
-            </ch-card>
-            <ch-card>
-              <span class="k">decision.focus</span>
-              <h3>Focus trap changes how the example closes</h3>
-              <p>
-                <code>VscPopover</code> builds on Fluent's Popover, with default and
-                brand surfaces from <code>--vscode-*</code> tokens.
-                <code>trapFocus</code> blocks outside-click dismissal, so the
-                Storybook and playground examples are controlled: Cancel and Save
-                call <code>setOpen(false)</code>. Those surfaces get accessible
-                names. Link and TabList commits include <code>:focus-visible</code>
-                treatment, and the primary tab accent stays on the selected tab when
-                it is focused.
-              </p>
-            </ch-card>
-            <ch-card>
-              <span class="k">decision.theme</span>
-              <h3>VS Code tokens, not a forked palette</h3>
-              <p>
-                Surfaces, type, and validation states read the editor's theme
-                variables. The brand popover arrow inherits the surface background,
-                which computes to <code>--vscode-button-background</code>. Motion on
-                the popover surface is disabled in the base styles to match VS Code,
-                and the prop that would turn it back on is a no-op on purpose.
-              </p>
-            </ch-card>
+        <section class="case-section" aria-labelledby="coreai-outcomes">
+          <h2 id="coreai-outcomes">Results and verification</h2>
+          <div class="coreai-pair coreai-ownership">
+            <div>
+              <h3>Azure portal adoption</h3>
+              <p>Microsoft reported that more than five Azure portals had installed the team’s baseline design system package by August 2026, up from zero in June. Teams could install it in a few days when repository access and PR review were available.</p>
+            </div>
+            <div>
+              <h3>Toolkit distribution</h3>
+              <p>Foundry Toolkit uses the public component library. The Visual Studio Marketplace recorded 1.6M+ installs of the full extension when checked in December 2026.</p>
+              <a target="_blank" rel="noopener" href={marketplace}>Foundry Toolkit on Visual Studio Marketplace</a>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="case-section">
-          <h2>Where it ships</h2>
-          <p>
-            The CoreAI Design System ships into Azure Developer Services and
-            related Azure Dev portal apps through the internal npm package,
-            Storybook, Figma library, and MCP. <code>vsc-ui-react</code> ships in
-            the Foundry Toolkit on the Visual Studio Marketplace.
-          </p>
-          <div class="card-links">
-            <a
-              href="https://commandline.microsoft.com/design-product-simplicity-seamless-ux-ui-agentic-ai-azure-developer-services-foundry/"
-              target="_blank"
-              rel="noopener">Microsoft article ↗</a
-            >
-            <a href="https://ai.azure.com/home" target="_blank" rel="noopener"
-              >Microsoft Foundry ↗</a
-            >
-            <a
-              href="https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio"
-              target="_blank"
-              rel="noopener">Foundry Toolkit ↗</a
-            >
-            <a href="https://www.npmjs.com/package/vsc-ui-react" target="_blank" rel="noopener"
-              >npm vsc-ui-react ↗</a
-            >
-          </div>
-        </div>
-
-        <div class="case-section">
-          <h2>What transfers</h2>
-          <p>
-            On CoreAI I help build the design system that keeps related Azure Dev
-            portals coherent, including the theme, Storybook, and MCP path so
-            people and agents use the same foundations. On the Toolkit side I put
-            VS Code theme tokens on Fluent, keep wrapper APIs honest, and ship
-            those components with Storybook and tests.
-          </p>
-        </div>
+        <section class="case-section" aria-labelledby="coreai-technical">
+          <h2 id="coreai-technical">Technical deep dive</h2>
+          <details>
+            <summary>Choosing between Fluent UI and native HTML</summary>
+            <p>
+              For MessageBar, I kept Fluent UI’s announcement and layout behavior.
+              Fluent reflows the message and its actions as the VS Code panel
+              narrows. My wrapper maps the message intent to Fluent’s API and
+              uses editor tokens for its appearance.
+              <a target="_blank" rel="noopener" href={`${repository}/pull/57`}>MessageBar PR #57</a>
+            </p>
+            <p>
+              For Accordion, I used native <code>&lt;details&gt;</code> and
+              <code>&lt;summary&gt;</code> to match VS Code’s disclosure pattern.
+              The browser handles keyboard activation and exposes the expanded
+              state. React callers can set an initial state or control it
+              themselves.
+              <a target="_blank" rel="noopener" href={`${repository}/pull/41`}>Accordion PR #41</a>
+            </p>
+          </details>
+          <details>
+            <summary>Storybook and accessibility</summary>
+            <p>The public stories document states such as trapped focus and read-only inputs.</p>
+            <figure class="coreai-popover">
+              <div class="coreai-pair">
+                {["light", "dark"].flatMap((theme) =>
+                  ["default", "brand"].map((appearance) => (
+                    <div>
+                      <img
+                        src={`/images/coreai-popover-${theme}-${appearance}.webp`}
+                        width="920"
+                        height="620"
+                        loading="lazy"
+                        alt={`The Your apps popover open in its ${appearance} appearance in the VS Code ${theme} theme.`}
+                      />
+                      <span class="coreai-theme-label" aria-hidden="true">VS Code {theme} · {appearance}</span>
+                    </div>
+                  ))
+                )}
+              </div>
+              <figcaption>
+                Default and brand surfaces from the Appearances story in vsc-ui-react’s Storybook.
+                <a target="_blank" rel="noopener" href={`${repository}/pull/60`}>Popover PR #60</a>
+              </figcaption>
+            </figure>
+            <div class="coreai-pair coreai-storybook">
+              <figure>
+                <img src="/images/coreai-spinbutton.webp" width="832" height="138" alt="Default and read-only SpinButton inputs both display 10. The read-only input has muted stepper arrows." loading="lazy" />
+                <figcaption><a target="_blank" rel="noopener" href={`${repository}/pull/58`}>SpinButton input states</a></figcaption>
+              </figure>
+              <figure>
+                <img src="/images/coreai-tablist.webp" width="832" height="104" alt="General is selected in blue while Editor has the keyboard focus outline." loading="lazy" />
+                <figcaption><a target="_blank" rel="noopener" href={`${repository}/pull/66`}>TabList selection and keyboard focus</a></figcaption>
+              </figure>
+            </div>
+          </details>
+          <details>
+            <summary>Pattern guidance through MCP</summary>
+            <p>On the internal design system, Figma supports design handoff and Model Context Protocol (MCP) lets coding agents discover focused guidance, examples, and constraints. Those resources help teams understand when to apply a pattern.</p>
+          </details>
+        </section>
 
         <div class="case-footer-nav">
           <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
         </div>
       </div>
-    </section>
+    </article>
   </main>
 </Base>
+
+<style>
+  .case-page {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .coreai-wrap {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+  .coreai-wrap > .case-section {
+    padding-block: 0;
+  }
+  .coreai-subtitle {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.35;
+    color: var(--muted);
+    margin: 0.4rem 0 0;
+  }
+  .coreai-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    margin: 1.1rem 0 0;
+    font-size: var(--step--1);
+  }
+  .coreai-facts dt,
+  figcaption,
+  .coreai-theme-label {
+    font-family: var(--font-mono);
+    font-size: var(--cap);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .coreai-facts dd {
+    margin: 0;
+  }
+  .coreai-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .case-head + .case-section {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .coreai-popover {
+    margin: 1rem 0 0;
+  }
+  .coreai-workflow {
+    margin: 1.75rem 0 0;
+  }
+  .coreai-popover img,
+  .coreai-storybook img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+  }
+  .coreai-theme-label {
+    display: block;
+    margin: 0.35rem 0 0;
+  }
+  figcaption {
+    margin: 0.75rem 0 0;
+  }
+  .coreai-ownership {
+    gap: clamp(1rem, 4vw, 3rem);
+  }
+  .coreai-ownership h3 {
+    font-size: var(--step-feature);
+    margin: 0 0 0.45rem;
+  }
+  .coreai-ownership p {
+    margin: 0 0 0.45rem;
+  }
+  .coreai-workflow ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.55rem;
+    list-style: none;
+    margin: 0;
+    padding: clamp(0.8rem, 3vw, 1.5rem);
+    background: var(--bg);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+  }
+  .coreai-workflow li {
+    position: relative;
+    padding: 0.7rem 0.8rem;
+    background: var(--surface);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-md);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  .coreai-workflow li + li::before {
+    content: "→";
+    content: "→" / "";
+    position: absolute;
+    top: 0.7rem;
+    left: -1.3rem;
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+  }
+  .coreai-workflow strong,
+  .coreai-workflow span {
+    display: block;
+  }
+  .coreai-workflow span {
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .coreai-storybook {
+    margin-top: 1rem;
+  }
+  .coreai-storybook figure {
+    margin: 0;
+  }
+  details {
+    border-bottom: var(--border-w) solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.85rem 0;
+  }
+  details[open] {
+    padding-bottom: 1rem;
+  }
+  @media (max-width: 760px) {
+    .coreai-workflow ol {
+      grid-template-columns: 1fr;
+    }
+    .coreai-workflow li + li::before {
+      content: "↓";
+      content: "↓" / "";
+      left: 0.8rem;
+      top: -1.5rem;
+    }
+  }
+  @media (max-width: 620px) {
+    .coreai-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
