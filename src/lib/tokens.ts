@@ -128,7 +128,8 @@ function makeCaptionUpdater(tokens: TokenState): () => void {
 
 export function initTokenPanel(): void {
   const pane = byId('token-pane');
-  const toggle = byId<CharmButton>('tokens-toggle');
+  const toggles = document.querySelectorAll<CharmButton>('ch-button[shows="token-pane"]');
+  let opener = byId<CharmButton>('tokens-toggle');
   const hue = byId<HTMLInputElement>('hue');
   const hueOut = byId('hue-out');
   const saturation = byId<HTMLInputElement>('saturation');
@@ -212,15 +213,23 @@ export function initTokenPanel(): void {
 
   applyTokens();
 
-  /* the trigger's `shows` attribute opens the dialog. Charm's documented
-     drawer pattern (ch-dialog position="end"). The dialog handles its own
-     close; we just keep the trigger state in sync. */
-  new MutationObserver(() => {
-    toggle.expanded = pane.hasAttribute('open');
-  }).observe(pane, { attributes: true, attributeFilter: ['open'] });
+  /* Charm opens the drawer through `shows`. Capture the opener before
+     Charm moves focus into the dialog. */
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      if (!pane.hasAttribute('open')) opener = toggle;
+    }, true);
+  });
 
-  /* Trap is active only while the drawer is fully open. During close,
-     browser/Charm focus-restore to #tokens-toggle must not be yanked back. */
+  function syncTriggers(): void {
+    const open = pane.hasAttribute('open');
+    toggles.forEach((toggle) => { toggle.expanded = open; });
+  }
+
+  syncTriggers();
+  new MutationObserver(syncTriggers).observe(pane, { attributes: true, attributeFilter: ['open'] });
+
+  /* Trap is active only while the drawer is fully open. */
   let trapActive = false;
   let closeWithKeyboard = false;
   let keyActivated = false;
@@ -281,9 +290,9 @@ export function initTokenPanel(): void {
     }
     restoreQueued = false;
     if (closeWithKeyboard) {
-      toggle.focus({ preventScroll: true });
-    } else if (document.activeElement === toggle) {
-      toggle.blur();
+      opener.focus({ preventScroll: true });
+    } else if (document.activeElement === opener) {
+      opener.blur();
     }
     closeWithKeyboard = false;
     keyActivated = false;
@@ -340,7 +349,7 @@ export function initTokenPanel(): void {
       if (!(target instanceof Node)) return;
 
       /* Never fight focus returning to the opener. */
-      if (target === toggle || toggle.contains(target)) return;
+      if (target === opener || opener.contains(target)) return;
 
       const inPane =
         target === pane ||
