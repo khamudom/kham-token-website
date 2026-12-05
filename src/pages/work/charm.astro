@@ -1,81 +1,196 @@
 ---
 import Base from "../../layouts/Base.astro";
+import "../../styles/luminora.css";
+
+const charmRepo = "https://github.com/charm-ux/core";
+const charmDocs = "https://charm-ux.github.io/core/";
+const portfolioRepo = "https://github.com/khamudom/kham-token-website";
+const portfolioSource = `${portfolioRepo}/blob/main`;
 ---
 
 <Base
   title="Charm UX · Kham Udom"
-  description="Open-source Lit design system. This portfolio themes @charm-ux/core with design tokens and a custom focus trap for the token drawer."
+  description="My work on Charm UX, an open-source library of accessible Lit Web Components and design token utilities."
 >
   <main id="main">
-    <section class="case-page" id="case-charm" aria-label="Project: Charm UX">
-      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
+    <article class="case-page" id="case-charm" aria-labelledby="charm-title">
+      <div class="wrap charm-wrap">
         <ch-breadcrumb label="Breadcrumb">
           <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
           <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
           <ch-breadcrumb-item current="page">charm</ch-breadcrumb-item>
         </ch-breadcrumb>
 
-        <div class="case-head">
+        <header class="case-head">
           <div>
-            <h1 tabindex="-1" class="case-title">Charm UX</h1>
-            <div class="chips">
-              <ch-badge>Lit</ch-badge><ch-badge>Web Components</ch-badge><ch-badge>Design tokens</ch-badge><ch-badge>TypeScript</ch-badge><ch-badge>Accessibility</ch-badge>
-            </div>
+            <h1 id="charm-title" tabindex="-1" class="case-title">Charm UX</h1>
+            <p class="lm-subtitle">Accessible Web Components for teams building their own design systems.</p>
+            <dl class="lm-facts">
+              <div><dt>Role</dt><dd>UX Engineer / Design Engineer</dd></div>
+              <div><dt>Timeline</dt><dd>2023–present</dd></div>
+              <div><dt>Disciplines</dt><dd>Design Engineering, Frontend Engineering, Accessibility</dd></div>
+              <div><dt>Technologies</dt><dd>Lit, TypeScript, Web Components, CSS, Design Tokens, Storybook</dd></div>
+            </dl>
           </div>
-          <div class="case-actions">
-            <ch-button class="kh-btn-primary" href="https://charm-ux.github.io/core/" target="_blank">Charm site ↗</ch-button>
-            <ch-button class="kh-btn-ghost" href="https://github.com/charm-ux/core" target="_blank">GitHub ↗</ch-button>
-          </div>
-        </div>
+        </header>
 
-        <div class="case-section" style="margin-top: 2rem;">
-          <p><strong>The work.</strong> Charm UX began as an internal Microsoft library and is now public. <a href="https://www.npmjs.com/package/@charm-ux/core" target="_blank" rel="noopener"><code>@charm-ux/core</code></a> is 30+ accessible, headless Lit components. <a href="https://www.npmjs.com/package/@charm-ux/fui" target="_blank" rel="noopener"><code>@charm-ux/fui</code></a> is the Fluent-aligned set on top. I contribute to the core components. I do not maintain the whole library.</p>
-          <p>This portfolio is one consumer. Buttons, cards, badges, breadcrumbs, radios, and the token drawer are <code>ch-*</code> elements registered from <code>@charm-ux/core</code> 0.4.0. The look is a theme override. Component CSS is not forked.</p>
-        </div>
+        <section class="case-section charm-context" aria-labelledby="charm-context">
+          <h2 id="charm-context">Shared controls across apps and frameworks</h2>
+          <p>
+            Teams need familiar button, menu, and dialog behavior across products.
+            Building those controls independently means solving keyboard interaction
+            and accessibility again in each application.
+          </p>
+          <p>
+            Charm UX started inside Microsoft and became open source. Its Lit
+            Web Components give teams a shared implementation with styling hooks
+            for their own design systems.
+          </p>
+        </section>
 
-        <div class="shot">
-          <figure>
-            <div class="media-frame">
-              <img src="/images/charm.jpg" alt="Charm documentation site with Welcome to Charm heading and View components button" loading="lazy" />
-            </div>
-            <figcaption>fig 1. the Charm documentation site.</figcaption>
+        <section class="case-section" aria-labelledby="charm-contribution">
+          <h2 id="charm-contribution">My contribution</h2>
+          <p>
+            I contributed to the core component library as part of the Charm UX
+            team at Microsoft. The library is now available on npm, with public
+            source code and component examples.
+          </p>
+          <ul class="charm-links" role="list">
+            <li><a href={charmRepo} target="_blank" rel="noopener">Charm UX on GitHub</a></li>
+            <li><a href={charmDocs} target="_blank" rel="noopener">Component documentation</a></li>
+            <li><a href="https://www.npmjs.com/package/@charm-ux/core" target="_blank" rel="noopener">@charm-ux/core on npm</a></li>
+          </ul>
+        </section>
+
+        <section class="case-section" aria-labelledby="charm-process">
+          <h2 id="charm-process">How Charm separates behavior and styling</h2>
+          <p>
+            Charm exposes properties, slots, and events through standard HTML
+            elements. For example, the same <code>ch-button</code> tag renders
+            a native button for an action or a link when given an <code>href</code>.
+            A theme can change its appearance through CSS custom properties.
+          </p>
+          <figure class="lm-fig">
+            <ul class="lm-arch lm-layer" role="list" aria-label="Layers of a Charm component">
+              <li><strong>Component API</strong><span>Properties configure the element, and slots accept labels or icons.</span></li>
+              <li><strong>Native behavior</strong><span>Lit renders the control and exposes its state and events.</span></li>
+              <li><strong>Theme tokens</strong><span>CSS custom properties set colors, spacing, and shape.</span></li>
+            </ul>
           </figure>
-        </div>
+        </section>
 
-        <div class="case-section">
-          <h2>Token architecture</h2>
-          <p>The drawer writes three custom properties and one attribute on <code>:root</code>: <code>--accent-h</code>, <code>--accent-s</code>, <code>--radius</code>, and <code>data-theme</code> (<code>light</code>, <code>dark</code>, or <code>contrast</code>). <code>theme.css</code> rebuilds Charm's primary ramp from those variables. A mid step looks like this:</p>
-          <p><code>--color-primary-500: oklch(0.6 calc(0.17 * var(--accent-s) / 100) var(--accent-h));</code></p>
-          <p>Shape tokens are multiples of <code>--radius</code>, including <code>--button-border-radius</code>, <code>--card-border-radius</code>, and <code>--dialog-border-radius</code>. The hero diagram uses the same accent, so the exploded button and the live components recolor together. Values persist in <code>localStorage</code> under <code>kham.tokens</code>. Reset restores hue 270, saturation 0 (a black accent), radius 4, and the light theme.</p>
-          <p>High contrast is a separate contract. <code>data-theme="contrast"</code> sets a fixed turquoise ramp and a 2px border. The drawer disables hue, saturation, and radius while that theme is on, so the sliders cannot paint over the forced palette.</p>
-        </div>
+        <section class="case-section" aria-labelledby="charm-demo">
+          <ch-card class="charm-demo-card">
+            <div class="charm-demo-content">
+              <div>
+                <h2 id="charm-demo">Charm in use</h2>
+                <p>
+                  This Astro portfolio uses Charm components. Change the theme,
+                  accent, or corner radius to see the same controls adopt different
+                  styles. The site saves your preferences in the browser.
+                </p>
+                <a href={portfolioRepo} target="_blank" rel="noopener">Portfolio source on GitHub</a>
+              </div>
+              <ch-button id="charm-token-toggle" class="kh-btn-primary" shows="token-pane">Open token editor</ch-button>
+            </div>
+          </ch-card>
+        </section>
 
-        <div class="case-section">
-          <h2>Focus management</h2>
-          <p>The drawer is a <code>ch-dialog</code> with <code>position="end"</code>. In <code>@charm-ux/core</code> 0.4.0 the dialog's <code>FocusTrapController</code> is commented out, and the inner <code>&lt;dialog&gt;</code> is <code>tabindex="0"</code> while open. Tab stops on that empty shell between the real controls. <code>src/lib/tokens.ts</code> replaces that cycle while the drawer is fully open.</p>
-          <ol class="flow-steps">
-            <li><span><strong>Who is in the trap.</strong> The list is the close button in the shadow root (<code>part="dialog-close-button"</code>), then the light-DOM <code>ch-radio</code> elements, range inputs, and <code>ch-button</code> elements. Disabled, hidden, or zero-size nodes are dropped.</span></li>
-            <li><span><strong>Open.</strong> On <code>dialog-after-show</code>, the inner dialog's tabindex is set to <code>-1</code> and focus moves to the first control in that list.</span></li>
-            <li><span><strong>Tab.</strong> A capture-phase listener on <code>document</code> handles Tab and Shift+Tab. The active element is resolved through open shadow roots, the index wraps, and the event is stopped so focus cannot land on the shell or leave the drawer.</span></li>
-            <li><span><strong>Escape and the close button.</strong> Escape asks Charm to close with source <code>keyboard</code>. Enter or Space on the close button is also a keyboard close: keydown sets a flag, and pointerdown clears it, so a mouse click on the X is not treated as a keyboard close.</span></li>
-            <li><span><strong>Return focus.</strong> The Tokens button is focused only after the inner dialog is no longer <code>:modal</code>. Moving it earlier loses the focus to the top layer, which parks it on the dialog shell. A pointer close blurs the button if focus was left there, so a mouse user does not keep a focus ring.</span></li>
-          </ol>
-          <p>A <code>focusin</code> listener pulls focus back if it leaves the pane. It does not fight focus that is already on the Tokens button, which is what lets the keyboard restore finish.</p>
-        </div>
-
-        <div class="case-section">
-          <h2>What transfers</h2>
-          <p>A headless component set is only as good as the token contract in front of it. I theme Charm by overriding that contract, and I fill the accessibility gap the installed dialog leaves open instead of forking the component.</p>
-          <div class="card-links">
-            <a href="https://www.npmjs.com/package/@charm-ux/core" target="_blank" rel="noopener">npm @charm-ux/core ↗</a>
-            <a href="https://www.npmjs.com/package/@charm-ux/fui" target="_blank" rel="noopener">npm @charm-ux/fui ↗</a>
-          </div>
-        </div>
+        <section class="case-section charm-technical" aria-labelledby="charm-technical">
+          <h2 id="charm-technical">Technical deep dive</h2>
+          <details>
+            <summary>Core components and theme packages</summary>
+            <p>
+              <code>@charm-ux/core</code> supplies the custom elements.
+              <code>@charm-ux/theming</code> provides utilities for generating
+              theme tokens. The Fluent-aligned <code>@charm-ux/fui</code>
+              is published separately.
+            </p>
+            <a href={`${charmRepo}/tree/main/packages/theming`} target="_blank" rel="noopener">Charm theming utilities</a>
+          </details>
+          <details>
+            <summary>Component states in Storybook and tests</summary>
+            <p>
+              Charm documents component states in Storybook alongside browser
+              tests. The dialog examples and tests cover opening, dismissal,
+              keyboard interaction, and focus.
+            </p>
+            <a href={`${charmRepo}/tree/main/packages/core/src/components/dialog`} target="_blank" rel="noopener">Charm dialog stories and tests</a>
+          </details>
+          <details>
+            <summary>How this site handles dialog focus</summary>
+            <p>
+              In Charm 0.4.0, Tab can reach the dialog shell. I adjusted this
+              site’s drawer to cycle through visible controls in the light and
+              shadow DOM. On Escape or a keyboard close, focus returns to the
+              trigger after the native dialog leaves the modal top layer.
+            </p>
+            <ul class="charm-links" role="list">
+              <li><a href={`${portfolioSource}/src/lib/tokens.ts`} target="_blank" rel="noopener">Portfolio drawer code</a></li>
+              <li><a href={`${portfolioSource}/src/styles/theme.css`} target="_blank" rel="noopener">Portfolio theme overrides</a></li>
+            </ul>
+          </details>
+        </section>
 
         <div class="case-footer-nav">
           <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
         </div>
       </div>
-    </section>
+    </article>
   </main>
 </Base>
+
+<style>
+  .case-page {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .charm-wrap {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+  .charm-wrap > .case-section {
+    padding-block: 0;
+  }
+  .charm-context {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .charm-demo-card {
+    display: block;
+    --card-padding: clamp(1.25rem, 4vw, 2rem);
+  }
+  .charm-demo-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+  }
+  .charm-demo-content > div {
+    flex: 1 1 28rem;
+  }
+  .charm-demo-content h2 {
+    border: 0;
+    padding: 0;
+  }
+  .charm-demo-content p {
+    margin-bottom: 0.5rem;
+  }
+  .charm-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .charm-technical details {
+    border-bottom: var(--border-w) solid var(--line);
+  }
+  .charm-technical details[open] {
+    padding-bottom: 1rem;
+  }
+  .charm-technical summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: 0.85rem;
+  }
+</style>
