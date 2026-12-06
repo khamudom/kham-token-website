@@ -8,7 +8,7 @@ The site is built on **[@charm-ux/core](https://github.com/charm-ux/core)**: an 
 
 - **Live token panel**: the "tokens" button opens a `ch-push-pane` with theme (light / dark / high-contrast), accent hue, and corner radius controls. These mutate Charm's token layer at runtime, so the whole page (Charm components included) re-themes live.
 - **Charm theme override**: `src/styles/theme.css` remaps Charm's primary ramp to `oklch(… var(--accent-h))`, the neutral ramp to warm off-white (with dark and high-contrast variants), and shape tokens to a live `--radius` token. No component CSS is forked.
-- **Project pages**: one route per case study under `/work/*` (CoreAI, Charm UX, The Recipe Room, FAST, Edge, Xbox), covering architecture, decisions and tradeoffs, and the project's outbound links.
+- **Project pages**: one route per case study under `/work/*` (CoreAI, Charm UX, The Recipe Room, Microsoft Edge & FAST, Xbox), covering architecture, decisions and tradeoffs, and the project's outbound links.
 - **Accessibility**: skip link, visible focus everywhere, `prefers-reduced-motion` respected, light theme by default with dark and high-contrast editions in the token panel, keyboard-operable panel, semantic landmarks.
 
 ## Stack

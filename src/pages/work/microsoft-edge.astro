@@ -1,209 +1,435 @@
 ---
 import Base from "../../layouts/Base.astro";
+import "../../styles/luminora.css";
+
+const fastRepository = "https://github.com/microsoft/fast";
+const chromiumPatch = "https://github.com/ChromeDevTools/devtools-frontend/commit/2de1869d1c21ce67440e14eb4ecd659580972429";
+const edgeReleaseNotes = "https://learn.microsoft.com/en-us/microsoft-edge/devtools/whats-new/2020/05/devtools";
 ---
 
 <Base
-  title="Microsoft Edge · Kham Udom"
-  description="Web components for Microsoft Edge on FAST: Shopping, News Feed, Vertical Tabs, and DevTools high-contrast accessibility upstreamed to Chromium. A project by Kham Udom."
+  title="Microsoft Edge & FAST · Kham Udom"
+  description="I built reusable Web Components for Microsoft Edge, prototyped Vertical Tabs motion, and improved high-contrast support in FAST, Fluent UI, and Chromium DevTools."
 >
   <main id="main">
-    <section
-      class="case-page"
-      id="case-edge"
-      aria-label="Project: Microsoft Edge"
-    >
-      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
+    <article class="case-page" id="case-edge" aria-labelledby="edge-title">
+      <div class="wrap edge-wrap">
         <ch-breadcrumb label="Breadcrumb">
           <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
           <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">microsoft-edge</ch-breadcrumb-item>
+          <ch-breadcrumb-item current="page">microsoft edge &amp; fast</ch-breadcrumb-item>
         </ch-breadcrumb>
 
-        <div class="case-head">
+        <header class="case-head">
           <div>
-            <h1 tabindex="-1" class="case-title">
-              Microsoft Edge Browser: web components &amp; UX enhancements
-            </h1>
-            <div class="chips">
-              <ch-badge>CSS</ch-badge><ch-badge>FAST</ch-badge><ch-badge
-                >HTML</ch-badge
-              ><ch-badge>JavaScript</ch-badge><ch-badge>React</ch-badge
-              ><ch-badge>TypeScript</ch-badge>
+            <h1 id="edge-title" tabindex="-1" class="case-title">Microsoft Edge &amp; FAST</h1>
+            <p class="lm-subtitle">Building reusable design system components and bringing them into Microsoft Edge.</p>
+            <dl class="lm-facts">
+              <div><dt>Role</dt><dd>UX Engineer</dd></div>
+              <div><dt>Organization</dt><dd>Microsoft Web Platform</dd></div>
+              <div><dt>Timeline</dt><dd>2017–2021 (team tenure)</dd></div>
+              <div><dt>Disciplines</dt><dd>UX Engineering, Design Engineering, Frontend Engineering, Accessibility</dd></div>
+              <div><dt>Technologies</dt><dd>FAST, Fluent UI Web Components, TypeScript, JavaScript, React, HTML, CSS</dd></div>
+            </dl>
+          </div>
+        </header>
+
+        <div class="edge-grid edge-intro">
+          <figure class="shot">
+            <div class="media-frame">
+              <img src="/images/edge-shopping.jpg" width="892" height="908"
+                alt="Microsoft Edge Shopping flyout showing 15 coupons found on a Dell retail page." />
+            </div>
+            <figcaption>The Edge Shopping coupon component in the browser.</figcaption>
+          </figure>
+          <div>
+            <p>
+              At Microsoft, I contributed to FAST, an open-source foundation for
+              building Web Components, and to Fluent UI Web Components, which
+              applied Microsoft’s design language to that foundation. I used those
+              shared foundations to build components for Edge product experiences.
+            </p>
+            <div class="case-actions">
+              <ch-button class="kh-btn-primary" href="https://fast.design/">FAST website</ch-button>
+              <ch-button class="kh-btn-ghost" href={fastRepository}>FAST on GitHub</ch-button>
+              <ch-button class="kh-btn-ghost" href="#edge-results">Contribution records</ch-button>
             </div>
           </div>
         </div>
 
-        <div class="case-section" style="margin-top: 2rem;">
+        <section class="case-section" aria-labelledby="edge-context">
+          <h2 id="edge-context">One component, multiple surfaces</h2>
           <p>
-            <strong>The work.</strong> I built reusable, performant web components
-            for Microsoft Edge using the FAST framework, extending Fluent UI Web Components
-            to support key browser features. Everything here shipped in production
-            inside Edge, and most of it was built for other teams to consume in their
-            own surfaces.
+            Shopping and News Feed had different layouts and content. I worked with
+            designers and engineers to translate each design into working states and
+            package the behavior teams could reuse across their surfaces.
           </p>
-        </div>
-
-        <div class="case-section">
-          <h2>Scope</h2>
-          <ol class="flow-steps">
-            <li>
-              <span
-                ><strong>Edge Shopping.</strong> Developed the coupon, cashback, and
-                shopping-recommendation components, consumed and implemented by partner
-                teams.</span>
-            </li>
-            <li>
-              <span
-                ><strong>News Feed.</strong> Iterated on the article, info-pane-ad,
-                and native-ad components, the main pieces you see on the feed.</span>
-            </li>
-            <li>
-              <span
-                ><strong>Vertical Tabs.</strong> Prototyped motion behaviors for the
-                tab panel's slide-out and slide-in animation.</span>
-            </li>
-            <li>
-              <span
-                ><strong>Developer Tools accessibility.</strong> Made DevTools visually
-                accessible in Windows high contrast (forced-colors) mode, in consultation
-                with the Edge DevTools and Chromium teams.</span>
-            </li>
-          </ol>
-        </div>
-
-        <div class="case-section">
-          <h2>Microsoft Edge Shopping</h2>
           <p>
-            A browser feature that gives online shoppers multiple ways to save
-            money. I built the coupon, cashback, and shopping-recommendation
-            components that power it, designed as reusable pieces that partner
-            teams consume and implement in their own surfaces.
+            Accessibility was part of that shared work. A component’s focus,
+            labels, and state changes had to make sense with a keyboard, a
+            screen reader, and the system palette in Windows high contrast.
           </p>
-          <div class="shot">
-            <figure>
-              <div class="media-frame">
-                <img
-                  src="/images/edge-shopping.jpg"
-                  alt="Edge Shopping flyout on a retail site showing 15 coupons found with promo codes"
-                  loading="lazy"
-                />
+        </section>
+
+        <section class="case-section" aria-labelledby="edge-ownership">
+          <h2 id="edge-ownership">My contribution</h2>
+          <div class="edge-grid">
+            <div>
+              <h3>FAST and Fluent UI Web Components</h3>
+              <p>
+                I implemented and maintained shared components, owned high-contrast
+                work across both libraries, and wrote accessibility guidance for
+                internal partners and open-source contributors. I also built site
+                components for fast.design and mentored interns contributing to it.
+              </p>
+            </div>
+            <div>
+              <h3>Microsoft Edge</h3>
+              <p>
+                I built Shopping components for partner teams to integrate,
+                improved existing News Feed components, and prototyped Vertical
+                Tabs with a motion designer. I worked with Edge DevTools and
+                Chromium engineers on high-contrast fixes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="edge-process">
+          <h2 id="edge-process">From shared components to working product</h2>
+          <figure class="lm-fig">
+            <ol class="edge-workflow" role="list" aria-label="How shared component work reached Edge surfaces">
+              <li><strong>FAST foundations</strong><span>Web Component primitives</span></li>
+              <li><strong>Fluent UI</strong><span>Shared components and patterns</span></li>
+              <li><strong>Edge components</strong><span>Reusable UI for product needs</span></li>
+              <li><strong>Product surfaces</strong><span>Integration by partner teams</span></li>
+            </ol>
+            <figcaption>How shared UI foundations informed the Edge components I worked on.</figcaption>
+          </figure>
+
+          <h3>Edge Shopping</h3>
+          <p>
+            I built coupon, cashback, and recommendation components so
+            partner teams could compose them into their own surfaces.
+            Keeping interaction behavior in the components gave those
+            teams a shared place to pick up fixes.
+          </p>
+
+          <div class="edge-grid edge-feature">
+            <div>
+              <h3>Vertical Tabs</h3>
+              <p>
+                I built a working prototype of the collapsed panel sliding out
+                and back in. The motion designer could try the interaction in a
+                browser context and iterate with me on how it felt.
+              </p>
+            </div>
+            <figure class="shot">
+              <div class="media-frame" id="edge-tabs-media">
+                <img id="edge-tabs-image" src="/images/edge-verticaltabs.jpg"
+                  data-motion-src="/images/edge-verticaltabs.gif"
+                  width="1183" height="808" loading="lazy"
+                  alt="Edge new tab page with the Vertical Tabs rail collapsed on the left." />
               </div>
-              <figcaption>
-                fig 1. the shopping flyout component, live on a retail site.
-              </figcaption>
+              <figcaption>The Vertical Tabs panel expands from the left rail and retracts back into it.</figcaption>
+              <button class="edge-playback" id="edge-tabs-playback" type="button" aria-controls="edge-tabs-media" hidden>
+                Play Vertical Tabs recording
+              </button>
             </figure>
           </div>
-        </div>
 
-        <div class="case-section">
-          <h2>News Feed</h2>
-          <p>
-            Edge ships a customizable news feed on the new tab page. I helped
-            iterate on the article, info-pane-ad, and native-ad components, the
-            primary building blocks of everything you see on the feed.
-          </p>
-          <div class="shot">
-            <figure>
+          <div class="edge-grid edge-evidence">
+            <div>
+              <h3>DevTools in Windows high contrast</h3>
+              <p>
+                I fixed controls and focus states that lost visual cues when
+                Windows applied its system colors. Working with Edge DevTools
+                and Chromium engineers, I landed a patch upstream in the
+                shared DevTools frontend.
+              </p>
+              <figure class="shot">
+                <div class="media-frame">
+                  <img src="/images/edge-highcontrast.jpg" width="1124" height="855" loading="lazy"
+                    alt="The DevTools Elements and Styles panes in a dark Windows high-contrast theme." />
+                </div>
+                <figcaption>DevTools with a Windows contrast theme applied.</figcaption>
+              </figure>
+            </div>
+            <div>
+              <h3>Edge News Feed</h3>
+              <p>
+                I iterated on article cards, info-pane ads, and native ad
+                components. The shared frontend building blocks helped keep
+                the feed consistent across different content and placements.
+              </p>
+              <figure class="shot">
+                <div class="media-frame">
+                  <img src="/images/edge-newsfeed.jpg" width="1200" height="804" loading="lazy"
+                    alt="Edge News Feed showing article cards and advertising placements in a grid." />
+                </div>
+                <figcaption>Article and ad components on the Edge new tab page.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="edge-grid edge-feature">
+            <div>
+              <h3>The FAST website</h3>
+              <p>
+                I built the navigation and section-header components for the
+                public site and mentored interns as they contributed.
+              </p>
+              <a href="https://github.com/microsoft/fast/pull/3164">Responsive navigation pull request</a>
+            </div>
+            <figure class="shot">
               <div class="media-frame">
-                <img
-                  src="/images/edge-newsfeed.jpg"
-                  alt="Edge News Feed showing a grid of article cards, ads, and sports categories"
-                  loading="lazy"
-                />
+                <img src="/images/fast-website.jpg" width="1200" height="630" loading="lazy"
+                  alt="Earlier FAST homepage with its top navigation, wave artwork, and a section about adaptive UI." />
               </div>
-              <figcaption>fig 2. News Feed 1.0.</figcaption>
+              <figcaption>A historical view of fast.design from my portfolio archive.</figcaption>
             </figure>
           </div>
-        </div>
+        </section>
 
-        <div class="case-section">
-          <h2>Vertical Tabs</h2>
-          <p>
-            Vertical Tabs lets users dock their tabs along the side of the
-            browser window. I built a working prototype so the motion designer
-            could iterate directly on the slide-out and slide-in animation of
-            the collapsed tab panel, tuning the real thing instead of an
-            approximation.
-          </p>
-          <div class="shot">
-            <figure>
-              <div class="media-frame">
-                <img
-                  src="/images/edge-verticaltabs.gif"
-                  alt="Microsoft Edge browser with the vertical tabs panel docked on the left side"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption>fig 3. vertical tabs.</figcaption>
-            </figure>
-          </div>
-        </div>
+        <section class="case-section" id="edge-results" aria-labelledby="edge-results-title">
+          <h2 id="edge-results-title">Results and verification</h2>
+          <p>My work reached production in Edge and landed in three public codebases.</p>
+          <ul class="edge-source-list">
+            <li>FAST merged my <a href="https://github.com/microsoft/fast/pull/4894">forced-colors updates</a> and <a href="https://github.com/microsoft/fast/pull/5217">accordion accessibility fix</a>.</li>
+            <li>Fluent UI merged my <a href="https://github.com/microsoft/fluentui/pull/16009">menu-item forced-colors fix</a> and <a href="https://github.com/microsoft/fluentui/pull/20418">high-contrast regression fixes</a>.</li>
+            <li><a href={chromiumPatch}>Chromium DevTools commit 2de1869</a> records my patch for dropdowns, buttons, and links. <a href={edgeReleaseNotes}>Edge 84 release notes</a> document Windows high-contrast support for DevTools.</li>
+          </ul>
+        </section>
 
-        <div class="case-section">
-          <h2>High contrast for Developer Tools</h2>
-          <p>
-            This one reached past Edge into Chromium itself. With forced-colors
-            mode on (Windows high contrast), parts of Developer Tools were
-            visually broken. Working with the Edge DevTools and Chromium teams,
-            I applied forced-colors fixes to each broken element. And because
-            the fixes landed in Chromium, every browser built on it got the
-            benefit.
-          </p>
-          <div class="shot">
-            <figure>
-              <div class="media-frame">
-                <img
-                  src="/images/edge-highcontrast.jpg"
-                  alt="Chromium Developer Tools rendered in the high contrast dark theme with accessible colors"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption>
-                fig 4. DevTools in the high-contrast dark theme.
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="case-section">
-          <h2>Decisions</h2>
-          <div class="principles" style="margin-top: 1.5rem;">
-            <ch-card>
-              <span class="k">decision.api</span>
-              <h3>Components for teams I would not sit with</h3>
-              <p>Shopping's coupon, cashback, and recommendation components were built for partner teams to consume in their own surfaces. The API had to be the documentation.</p>
-            </ch-card>
-            <ch-card>
-              <span class="k">decision.prototype</span>
-              <h3>Motion on the real panel</h3>
-              <p>Vertical Tabs needed a working prototype so the motion designer could tune the collapsed panel's slide-out and slide-in on the interaction itself.</p>
-            </ch-card>
-            <ch-card>
-              <span class="k">decision.platform</span>
-              <h3>The fix belonged in Chromium</h3>
-              <p>With Windows forced colors on, parts of DevTools were visually broken. Working with the Edge DevTools and Chromium teams, I applied the forced-colors fixes on the broken elements. They landed upstream, so every browser built on Chromium got them.</p>
-            </ch-card>
-          </div>
-        </div>
-
-        <div class="case-section">
-          <h2>What transfers</h2>
-          <p>
-            I know what it takes to build components that teams I've never met
-            can pick up and use, because that was the job. When your code ships
-            to a few hundred million people, you learn to care about the
-            unglamorous parts: documentation, edge cases, performance. And when
-            a fix belongs upstream, I put it there. The high contrast work went
-            into Chromium, so it helps every browser built on it.
-          </p>
-        </div>
+        <section class="case-section edge-technical" aria-labelledby="edge-technical-title">
+          <h2 id="edge-technical-title">Technical deep dive</h2>
+          <details>
+            <summary>FAST and Web Component architecture</summary>
+            <p>
+              The Fluent UI Web Components of that period were composed from FAST
+              components. FAST provided standards-based custom elements and a
+              way to compose templates and behaviors. Where a component used
+              Shadow DOM, slots let consumers supply content while the
+              component kept its styles and internal markup scoped.
+            </p>
+            <p><a href="https://learn.microsoft.com/en-us/fluent-ui/web-components/integrations/introduction">Microsoft’s 2021 Fluent UI integration notes</a></p>
+          </details>
+          <details>
+            <summary>Reusable component APIs</summary>
+            <p>
+              For a component another team owns the integration for, I think
+              about what the host needs to supply and what the component should
+              handle. Properties and slots can carry product data and content.
+              Events let the host respond to user actions. Keeping focus,
+              interaction states, and theming with the component helps teams
+              compose it without recreating those details.
+            </p>
+          </details>
+          <details>
+            <summary>Functional prototyping and motion</summary>
+            <p>
+              The Vertical Tabs prototype let us try expansion and collapse in
+              context, including how the rest of the browser looked as the panel
+              moved. The recording shows the interaction. The prototype source
+              was internal to Microsoft.
+            </p>
+          </details>
+          <details>
+            <summary>Accessibility engineering</summary>
+            <p>
+              I tested in Windows high contrast, navigated with the keyboard
+              alone, and checked announcements with VoiceOver, Narrator, and JAWS.
+              I used semantic HTML and the
+              <a href="https://www.w3.org/WAI/ARIA/apg/">ARIA Authoring Practices Guide</a>
+              to check roles, states, and expected keyboard behavior.
+            </p>
+            <p>
+              In <code>@media (forced-colors: active)</code>, system colors
+              can preserve distinctions that disappear when Windows overrides
+              author colors. In the DevTools patch, I used
+              <code>LinkText</code> and <code>HighlightText</code> for link and
+              focused states and added borders to help distinguish controls.
+            </p>
+          </details>
+          <details>
+            <summary>Open-source collaboration and mentoring</summary>
+            <p>
+              I documented high-contrast implementation and verification so
+              internal partners and open-source contributors could apply the
+              same checks to new components. The
+              <a href="https://github.com/microsoft/fast/pull/4178">FAST high-contrast guide</a>
+              walked through alternatives for controls whose appearance depends
+              on author-defined colors.
+            </p>
+          </details>
+        </section>
 
         <div class="case-footer-nav">
-          <ch-button class="kh-btn-ghost" href="/#work"
-            >← Back to all work</ch-button
-          >
+          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
         </div>
       </div>
-    </section>
+    </article>
   </main>
 </Base>
+
+<script>
+  const image = document.querySelector<HTMLImageElement>("#edge-tabs-image");
+  const playback = document.querySelector<HTMLButtonElement>("#edge-tabs-playback");
+  const motionSource = image?.dataset.motionSrc;
+
+  if (image && playback && motionSource) {
+    const stillSource = image.src;
+    const stillAlt = image.alt;
+
+    const showStill = () => {
+      image.src = stillSource;
+      image.alt = stillAlt;
+      playback.textContent = "Play Vertical Tabs recording";
+    };
+
+    playback.hidden = false;
+    playback.addEventListener("click", () => {
+      if (image.src !== stillSource) {
+        showStill();
+        return;
+      }
+
+      image.src = motionSource;
+      image.alt = "Recording of the Vertical Tabs panel sliding out from the left rail and sliding back in.";
+      playback.textContent = "Stop Vertical Tabs recording";
+    });
+
+    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (event) => {
+      if (event.matches && image.src !== stillSource) showStill();
+    });
+  }
+</script>
+
+<style>
+  .case-page {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .edge-wrap {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+  .edge-wrap > .case-section {
+    padding-block: 0;
+  }
+  .edge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 4vw, 3rem);
+  }
+  .edge-intro {
+    align-items: center;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .edge-intro p {
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+  .case-section h3 {
+    font-size: var(--step-feature);
+  }
+  .edge-grid h3 {
+    margin: 0 0 0.45rem;
+  }
+  .edge-grid .shot {
+    margin: 0;
+  }
+  .edge-evidence .shot {
+    margin-top: 1rem;
+  }
+  .edge-feature,
+  .edge-evidence {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .shot img {
+    height: auto;
+  }
+  .lm-fig .edge-workflow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.55rem;
+    padding: clamp(0.8rem, 3vw, 1.5rem);
+    background: var(--bg);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+  }
+  .edge-workflow li {
+    position: relative;
+    padding: 0.7rem 0.8rem;
+    background: var(--surface);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-md);
+  }
+  .edge-workflow li + li::before {
+    content: "→";
+    content: "→" / "";
+    position: absolute;
+    top: 0.7rem;
+    left: -1.3rem;
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+  }
+  .edge-source-list {
+    padding-inline-start: 1.25rem;
+    max-width: var(--measure);
+    color: var(--muted);
+  }
+  .edge-source-list li + li {
+    margin-top: 0.5rem;
+  }
+  .edge-playback {
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    min-height: 2.75rem;
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .edge-playback:hover {
+    border-color: var(--accent-ink);
+  }
+  .edge-technical details {
+    border-bottom: var(--border-w) solid var(--line);
+  }
+  .edge-technical details[open] {
+    padding-bottom: 1rem;
+  }
+  .edge-technical summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.85rem 0;
+  }
+  @media (max-width: 760px) {
+    .lm-fig .edge-workflow {
+      grid-template-columns: 1fr;
+    }
+    .edge-workflow li + li::before {
+      content: "↓";
+      content: "↓" / "";
+      top: -1.5rem;
+      left: 0.8rem;
+    }
+  }
+  @media (min-width: 621px) {
+    .edge-intro .shot {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .edge-intro > div {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  @media (max-width: 620px) {
+    .edge-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
