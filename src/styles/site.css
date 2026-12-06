@@ -1265,10 +1265,6 @@ section:not(.band):not(.horizon) {
   width: 100%;
   display: block;
 }
-/* Edge project: keep product shots closer to the prose measure */
-#case-edge .shot {
-  max-width: min(100%, 36rem);
-}
 .shot iframe {
   width: 100%;
   aspect-ratio: 16 / 9;
