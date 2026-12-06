@@ -57,6 +57,13 @@ a {
 a:hover {
   text-decoration-thickness: 2px;
 }
+a[href][target="_blank"]::after,
+ch-button[href][target="_blank"]:not([disabled])::part(button-control)::after,
+ch-breadcrumb-item[href][target="_blank"]::part(breadcrumb-item-control)::after {
+  content: "\00a0↗";
+  content: "\00a0↗" / " (opens in a new tab)";
+  font-family: system-ui, sans-serif;
+}
 ::selection {
   background: var(--accent);
   color: var(--accent-contrast);

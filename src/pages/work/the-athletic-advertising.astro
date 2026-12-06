@@ -1,0 +1,292 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/luminora.css";
+
+const website = "https://theathleticadvertising.com/";
+const videoOffering = new URL("/advertise/video", website).href;
+const campaigns = new URL("/case-studies", website).href;
+---
+
+<Base
+  title="The Athletic Advertising · Kham Udom"
+  description="I selected Astro and built The Athletic’s production advertising website from Figma compositions and creative assets supplied by the design team."
+>
+  <main id="main">
+    <article class="case-page" aria-labelledby="athletic-title">
+      <div class="wrap athletic-wrap">
+        <ch-breadcrumb label="Breadcrumb">
+          <ch-breadcrumb-item href="/" target="_blank">kham.udom</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/#work" target="_blank">work</ch-breadcrumb-item>
+          <ch-breadcrumb-item current="page">the athletic advertising</ch-breadcrumb-item>
+        </ch-breadcrumb>
+
+        <header class="case-head">
+          <div>
+            <h1 id="athletic-title" tabindex="-1" class="case-title">The Athletic Advertising</h1>
+            <p class="lm-subtitle">Turning Figma designs into a production advertising website with Astro.</p>
+            <dl class="lm-facts">
+              <div><dt>Role</dt><dd>Frontend Software Engineer</dd></div>
+              <div><dt>Engagement</dt><dd>Contract</dd></div>
+              <div><dt>Client</dt><dd>The Athletic</dd></div>
+              <div><dt>Organization</dt><dd>The New York Times Company</dd></div>
+              <div><dt>Timeline</dt><dd>2025–2026 (development and updates)</dd></div>
+              <div><dt>Disciplines</dt><dd>Frontend Engineering, UX Engineering, Design-to-Code, Motion Design</dd></div>
+              <div><dt>Technologies</dt><dd>Astro, TypeScript, CSS, GSAP, Vercel</dd></div>
+              <div><dt>Deliverable</dt><dd>Commercial advertising website</dd></div>
+            </dl>
+          </div>
+          <div class="case-actions">
+            <ch-button class="kh-btn-primary" href={website} target="_blank" rel="noopener">View live website</ch-button>
+          </div>
+        </header>
+
+        <div class="athletic-preview">
+          <figure class="shot">
+            <div class="media-frame">
+              <img src="/images/athletic-home-desktop.webp" width="1440" height="860"
+                alt="The Athletic Advertising homepage on desktop with a horizontal navigation bar, headline, and angled phone artwork." />
+            </div>
+            <figcaption>Desktop home. The headline sits to the left of the artwork below the full navigation.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="media-frame">
+              <img src="/images/athletic-home-mobile.webp" width="390" height="790"
+                alt="The same homepage on mobile with a menu button, tighter crop on the phone, and a wrapped headline." />
+            </div>
+            <figcaption>Mobile home. Navigation collapses and the headline wraps over a tighter crop.</figcaption>
+          </figure>
+        </div>
+
+        <p class="athletic-intro">
+          The Athletic hired me to build a site for its commercial advertising
+          team. Its designers supplied the Figma compositions, photography,
+          and video. I chose the stack, designed the site’s motion, and
+          turned those materials into a production website.
+        </p>
+
+        <section class="case-section" aria-labelledby="athletic-context">
+          <h2 id="athletic-context">A site for prospective advertising partners</h2>
+          <p>
+            The site had to explain The Athletic’s audience, advertising
+            formats, and brand partnerships. Some pages needed to lay out
+            product specifications. Others needed room for campaign footage.
+            I had to preserve the visual hierarchy of the Figma comps while
+            making the layouts work with different content and screen sizes.
+          </p>
+        </section>
+
+        <section class="case-section" aria-labelledby="athletic-ownership">
+          <h2 id="athletic-ownership">My contribution</h2>
+          <div class="athletic-grid">
+            <div>
+              <h3>Technology selection</h3>
+              <p>I chose Astro for a content-led site that needed reusable page sections and browser code for interactions such as menus and carousels.</p>
+            </div>
+            <div>
+              <h3>Figma to frontend</h3>
+              <p>I implemented the supplied typography, spacing, and image compositions, adapting them for smaller screens. I also decided which elements should move and how the animation would introduce the content.</p>
+            </div>
+            <div>
+              <h3>Production delivery</h3>
+              <p>I built the routes, shared page shell, and media sections for advertising offerings and campaign examples, and configured the production build for Vercel.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="athletic-process">
+          <h2 id="athletic-process">From Figma to production</h2>
+          <figure class="lm-fig">
+            <ol class="lm-pipeline athletic-workflow" role="list" aria-label="Design-to-production workflow">
+              <li><strong>Design team</strong><span>Figma compositions, visual direction, photography, and video</span></li>
+              <li><strong>My frontend work</strong><span>Astro architecture, responsive components, motion design, and media integration</span></li>
+              <li><strong>Production website</strong><span>Responsive pages for advertising formats and campaign stories</span></li>
+            </ol>
+          </figure>
+
+          <h3>Content collections and reusable sections</h3>
+          <p>
+            Advertising offerings share a route template that reads from an
+            Astro content collection and selects section components for each
+            offering. Campaign stories use their own collection and shared
+            detail layout. That let me compose pages around their content
+            while keeping navigation and page structure consistent.
+          </p>
+          <p><a href={campaigns} target="_blank" rel="noopener">Browse the published campaign stories</a></p>
+
+          <h3>Designing the motion</h3>
+          <p>
+            I chose GSAP to choreograph how the homepage content appeared.
+            The hero artwork fades in, the headline slides into place, and
+            subsequent sections reveal as visitors scroll. I designed that
+            sequence as part of translating the static compositions into a
+            working page.
+          </p>
+
+          <div class="athletic-media">
+            <div>
+              <h3>Showing video in context</h3>
+              <p>
+                The Video offering uses phone frames for some examples and
+                inline clips for others. In Presenting Sponsorships, the copy
+                and widescreen clip stack on narrow screens and sit side by
+                side at desktop widths.
+              </p>
+              <p><a href={videoOffering} target="_blank" rel="noopener">See the live Video offering</a></p>
+            </div>
+            <figure class="shot">
+              <div class="media-frame">
+                <img src="/images/athletic-video-offering.webp" width="1305" height="354" loading="lazy"
+                  alt="Presenting Sponsorships section of the live Video offering, with explanatory text beside a widescreen clip." />
+              </div>
+              <figcaption>Presenting Sponsorships pairs the offering description with supplied footage.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="athletic-results">
+          <h2 id="athletic-results">What shipped</h2>
+          <p>
+            I delivered a live advertising website where prospective partners
+            can explore formats, see campaign examples, and contact the
+            commercial team. The shared page structures also supported later
+            updates to offerings such as audio, newsletters, and events.
+          </p>
+          <p><a href={website} target="_blank" rel="noopener">Explore The Athletic Advertising website</a></p>
+        </section>
+
+        <section class="case-section athletic-technical" aria-labelledby="athletic-technical">
+          <h2 id="athletic-technical">Technical deep dive</h2>
+          <details>
+            <summary>Astro rendering and deployment</summary>
+            <p>
+              Astro renders the page HTML on the server. The app uses the
+              Vercel adapter, and the build runs Astro’s type check before
+              producing the deployment output. Interaction scripts handle
+              behaviors such as navigation, carousels, and GSAP motion.
+            </p>
+          </details>
+          <details>
+            <summary>Page composition</summary>
+            <p>
+              A shared layout holds the navigation, main content, and footer.
+              Offering entries define their section order, and the route maps
+              those sections to Astro components. Campaign pages reuse a
+              media-and-description layout with variations for different
+              types of creative.
+            </p>
+          </details>
+          <details>
+            <summary>Responsive frontend</summary>
+            <p>
+              I used mobile-first CSS with tablet and desktop breakpoints.
+              On the homepage, the headline scale, spacing, and image
+              framing change across breakpoints. The header also switches
+              between a compact disclosure menu and an expanded
+              desktop navigation.
+            </p>
+          </details>
+          <details>
+            <summary>Media sizing and playback</summary>
+            <p>
+              The homepage uses a still image for the hero and a separate
+              muted, inline reel. The gallery component sets dimensions for
+              its media, lazy-loads still images, and uses metadata preload
+              for its video clips.
+            </p>
+          </details>
+          <details>
+            <summary>Accessibility and loading priorities</summary>
+            <p>
+              The site uses labeled navigation landmarks, keyboard-operable
+              disclosure controls, and labeled carousel buttons. The header
+              disables its transitions for reduced motion. The hero image is
+              prioritized for loading, while supporting gallery imagery is
+              deferred until it approaches the viewport.
+            </p>
+          </details>
+        </section>
+
+        <div class="case-footer-nav">
+          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+        </div>
+      </div>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .case-page {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .athletic-wrap {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+  .athletic-wrap > .case-section {
+    padding-block: 0;
+  }
+  .athletic-preview,
+  .athletic-media,
+  .athletic-grid {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+  .athletic-preview {
+    grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr);
+    align-items: start;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .athletic-intro {
+    color: var(--muted);
+    max-width: var(--measure);
+    margin-top: 1.5rem;
+  }
+  .athletic-media {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .athletic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .case-section h3 {
+    font-size: var(--step-feature);
+  }
+  .athletic-grid h3,
+  .athletic-media h3,
+  .athletic-preview .shot,
+  .athletic-media .shot {
+    margin-top: 0;
+  }
+  .shot img {
+    height: auto;
+  }
+  .athletic-workflow li {
+    padding: 0.7rem 0.8rem;
+    background: var(--surface);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-md);
+  }
+  .athletic-technical details {
+    border-bottom: var(--border-w) solid var(--line);
+  }
+  .athletic-technical details[open] {
+    padding-bottom: 1rem;
+  }
+  .athletic-technical summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.85rem 0;
+  }
+  @media (max-width: 620px) {
+    .athletic-preview,
+    .athletic-media,
+    .athletic-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .athletic-preview .shot:last-child {
+      width: min(65%, 14rem);
+      justify-self: center;
+    }
+  }
+</style>
