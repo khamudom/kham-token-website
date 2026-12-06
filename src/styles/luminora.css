@@ -124,7 +124,10 @@
   justify-content: space-between;
 }
 .lm-pager .case-link {
-  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
 }
 
 /* ---- figure shell for the HTML diagrams ---- */
