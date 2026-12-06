@@ -12,6 +12,7 @@ export function initVideoFacades(): void {
         frame.allowFullscreen = true;
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         btn.replaceWith(frame);
+        frame.focus();
       });
     });
 }

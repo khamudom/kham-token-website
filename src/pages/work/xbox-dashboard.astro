@@ -1,87 +1,456 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Base from "../../layouts/Base.astro";
+import "../../styles/luminora.css";
+
+const release2013 = "https://news.xbox.com/en-us/2013/11/22/xbox-one-launch-blog/";
+const release2015 = "https://news.xbox.com/en-us/2015/11/12/new-xbox-one-experience-begins-today/";
+const release2017 = "https://news.xbox.com/en-us/2017/10/16/fall-update-xbox-one-2017/";
+const video2017 = "https://www.youtube.com/watch?v=s946FOBDmDk";
 ---
-<Base title="Xbox One Dashboard · Kham Udom" description="UI development and prototyping for the Xbox One Dashboard across the 2013, 2015, and 2017 releases, in XAML and MVVM. A project by Kham Udom.">
+
+<Base
+  title="Xbox One Dashboard · Kham Udom"
+  description="I built production XAML interfaces and functional prototypes for the Xbox One Dashboard across the 2013 launch and major updates in 2015 and 2017."
+>
   <main id="main">
+    <article class="case-page" id="case-xbox-dashboard" aria-labelledby="xbox-title">
+      <div class="wrap xbox-wrap">
+        <ch-breadcrumb label="Breadcrumb">
+          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
+          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
+          <ch-breadcrumb-item current="page">xbox dashboard</ch-breadcrumb-item>
+        </ch-breadcrumb>
 
-<section class="case-page" id="case-xbox-dashboard" aria-label="Project: Xbox One Dashboard">
-    <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
-      <ch-breadcrumb label="Breadcrumb">
-        <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-        <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-        <ch-breadcrumb-item current="page">xbox-dashboard</ch-breadcrumb-item>
-      </ch-breadcrumb>
-
-      <div class="case-head">
-        <div>
-          <h1 tabindex="-1" class="case-title">Xbox One Dashboard: UI development &amp; prototyping across multiple releases</h1>
-          <div class="chips">
-            <ch-badge>XAML</ch-badge><ch-badge>XAML data binding</ch-badge><ch-badge>MVVM</ch-badge><ch-badge>Compass</ch-badge><ch-badge>10-ft experience</ch-badge>
+        <header class="case-head">
+          <div>
+            <h1 id="xbox-title" tabindex="-1" class="case-title">Xbox One Dashboard</h1>
+            <p class="lm-subtitle">Bridging design and engineering through functional prototypes and production UI.</p>
+            <dl class="lm-facts">
+              <div><dt>Role</dt><dd>Design Developer</dd></div>
+              <div><dt>Organization</dt><dd>Microsoft Xbox</dd></div>
+              <div><dt>Timeline</dt><dd>2012–2017 (team tenure)</dd></div>
+              <div><dt>Platform</dt><dd>Xbox One</dd></div>
+              <div><dt>Disciplines</dt><dd>UX Engineering, Design Engineering, UI Development, Functional Prototyping</dd></div>
+              <div><dt>Technologies</dt><dd>XAML, XAML data binding, MVVM, Compass</dd></div>
+            </dl>
           </div>
+        </header>
+
+        <div class="xbox-hero">
+          <figure class="shot" id="xbox-home">
+            <div class="media-frame">
+              <img src="/images/xbox-2015-home.jpg" width="1072" height="610"
+                alt="2015 Xbox One Home with the Halo 5 tile in focus, dashboard tabs above, and featured content on the right." />
+            </div>
+            <figcaption>Home in the 2015 Xbox One Dashboard update.</figcaption>
+          </figure>
+          <p>
+            I built production interfaces in XAML and created working prototypes
+            for the Xbox One Dashboard across its 2013 launch and major updates
+            in 2015 and 2017. By putting designs into the product early, I gave
+            designers a chance to try them with a controller while we could
+            still change how they worked.
+          </p>
+        </div>
+
+        <section class="case-section" aria-labelledby="xbox-context">
+          <h2 id="xbox-context">Designing for the couch</h2>
+          <p>
+            At television distance, text had to stay legible and the focused
+            tile had to be easy to spot. A press on the D-pad needed to move
+            focus predictably between tiles, rows, and panels, even when the
+            screen mixed content of different sizes.
+          </p>
+          <p>
+            A layout could look right in a mockup and still feel awkward on
+            the console. Working in the product let us see how navigation,
+            layout, and responsiveness held up together on Xbox One hardware.
+          </p>
+        </section>
+
+        <section class="case-section" aria-labelledby="xbox-ownership">
+          <h2 id="xbox-ownership">My contribution</h2>
+          <div class="xbox-grid">
+            <div>
+              <h3>Production UI</h3>
+              <p>
+                I built XAML layouts, visual states, and interactions for Home,
+                Community, Store, and OneGuide. I also developed and maintained
+                Collection and Detail pages for games and apps, refining layout,
+                visual hierarchy, and controller behavior across those views.
+              </p>
+            </div>
+            <div>
+              <h3>Design and engineering collaboration</h3>
+              <p>
+                The designer brought concepts and visual direction. I worked
+                through them in XAML with the designer while my engineering
+                partner developed the underlying feature logic. We connected
+                the view to application state through data binding in MVVM.
+              </p>
+            </div>
+            <div>
+              <h3>Functional prototypes</h3>
+              <p>
+                I built exploratory prototypes to try alternative layouts,
+                controller paths, and behaviors with designers and engineers.
+                Working code let us check whether an idea felt right and was
+                feasible before deciding whether to build it for production.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="xbox-process">
+          <h2 id="xbox-process">How we iterated in the product</h2>
+          <figure class="lm-fig">
+            <div class="xbox-workflow">
+              <ul class="xbox-roles" role="list" aria-label="Collaboration roles">
+                <li><strong>Designer</strong><span>Concepts, visual direction, and review in Xbox</span></li>
+                <li><strong>UX engineering (my role)</strong><span>XAML views, visual states, controller behavior, and prototypes</span></li>
+                <li><strong>Software engineer</strong><span>Application logic, functionality, data, and state</span></li>
+              </ul>
+              <ol class="xbox-steps" role="list" aria-label="Design and integration steps">
+                <li>Design concept</li>
+                <li>Working XAML</li>
+                <li>Review in Xbox</li>
+                <li>Refine design and interaction</li>
+                <li>Integrate for production</li>
+              </ol>
+              <p class="xbox-feedback"><span aria-hidden="true">↶</span> Feedback from the Xbox review went back into the design and XAML.</p>
+            </div>
+            <figcaption>I worked directly with both partners. We shared feature refinement, issue resolution, and production integration.</figcaption>
+          </figure>
+
+          <div class="xbox-example">
+            <h3>Building for the 10-foot experience</h3>
+            <p>
+              Trying a view on Xbox let us see whether focus was easy to follow
+              between rows and panels, whether dense screens stayed readable
+              from the couch, and how quickly the UI responded to controller
+              input on the console.
+            </p>
+          </div>
+
+          <div class="xbox-example">
+            <h3>Three releases, changing UI requirements</h3>
+            <ol class="xbox-releases" role="list">
+              <li>
+                <h4><a href={release2013}>2013 · Xbox One launch</a></h4>
+                <p>The launch UI used tiles to organize pinned items, games, apps, and media across Home and Store.</p>
+                <div class="xbox-grid xbox-pair">
+                  <figure class="shot">
+                    <div class="media-frame">
+                      <img src="/images/xbox-2013-dashboard.jpg" width="1200" height="327" loading="lazy"
+                        alt="Wide view of the launch dashboard with pinned tiles on the left, Home in the center, and Store on the right." />
+                    </div>
+                    <figcaption>Pins, Home, and Store on the launch dashboard.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <div class="media-frame">
+                      <img src="/images/xbox-2013-store.jpg" width="1200" height="400" loading="lazy"
+                        alt="Launch Store with a featured game in focus, followed by categories and additional game tiles." />
+                    </div>
+                    <figcaption>The launch Store arranged featured and browse content in a horizontal layout.</figcaption>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <h4><a href={release2015}>2015 · New Xbox One Experience</a></h4>
+                <p>I built UI across the redesigned <a href="#xbox-home">Home</a>, Community, Store, and OneGuide panels. Their shared navigation had to accommodate very different content.</p>
+                <div class="xbox-grid">
+                  <figure class="shot">
+                    <div class="media-frame">
+                      <img src="/images/xbox-2015-community.jpg" width="1070" height="610" loading="lazy"
+                        alt="Community panel with player activity on the left and a column of Xbox updates on the right." />
+                    </div>
+                    <figcaption>Community combined an activity feed with trending content.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <div class="media-frame">
+                      <img src="/images/xbox-2015-store.jpg" width="1070" height="610" loading="lazy"
+                        alt="Xbox Store featuring Halo 5 above a row of games and a highlighted Browse all games button." />
+                    </div>
+                    <figcaption>Store paired featured games with browse and search controls.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <div class="media-frame">
+                      <img src="/images/xbox-2015-oneguide.jpg" width="1072" height="610" loading="lazy"
+                        alt="OneGuide with featured programs, a live TV list, and shortcuts to movies, shows, and apps." />
+                    </div>
+                    <figcaption>OneGuide brought together live TV, on-demand media, and app channels.</figcaption>
+                  </figure>
+                </div>
+              </li>
+              <li>
+                <h4><a href={release2017}>2017 · Fall Update</a></h4>
+                <div class="xbox-grid xbox-pair xbox-release-video">
+                  <p>The dashboard evolved toward a more customizable Home, with blocks players could add or reorder. The Xbox walkthrough gives a controller-level view of the shipped update.</p>
+                  <figure class="shot">
+                    <button type="button" class="video-facade" data-video="s946FOBDmDk" aria-label="Play official Xbox walkthrough of the October 2017 Dashboard update">
+                      <img src="https://i.ytimg.com/vi/s946FOBDmDk/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" />
+                      <span class="vf-play" aria-hidden="true">▶</span>
+                    </button>
+                    <figcaption>Official Xbox footage of the team’s release. <a href={video2017}>Watch on YouTube</a>.</figcaption>
+                  </figure>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="xbox-example">
+            <h3>Collection and Detail pages</h3>
+            <p>
+              On Collection, I worked on the interface players used to browse,
+              sort, and filter games and apps. On Detail, I worked on presenting
+              information and actions for an individual title. One view made a
+              library easy to scan. The other gave a single title room for its
+              actions, bundle contents, and related media.
+            </p>
+            <div class="xbox-grid xbox-pair">
+              <figure class="shot">
+                <div class="media-frame">
+                  <img src="/images/xbox-collection.jpg" width="1200" height="939" loading="lazy"
+                    alt="Games and apps collection with category navigation, sorting and storage filters, and a grid of game covers." />
+                </div>
+                <figcaption>Collection view with library controls above the grid.</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="media-frame">
+                  <img src="/images/xbox-detail.jpg" width="770" height="947" loading="lazy"
+                    alt="Rise of the Tomb Raider Deluxe Edition detail page showing product actions, bundle contents, and screenshots." />
+                </div>
+                <figcaption>Detail view for a game and its bundle.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="xbox-results">
+          <h2 id="xbox-results">Results and verification</h2>
+          <div class="xbox-grid xbox-pair">
+            <div>
+              <h3>Production engineering</h3>
+              <p>My XAML work reached the dashboard across three releases and extended into the interfaces players used to browse games and apps.</p>
+            </div>
+            <div>
+              <h3>Design collaboration</h3>
+              <p>Designers could review working views earlier, and exploratory prototypes let the team try new behaviors on the console before deciding what to develop.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section xbox-technical" aria-labelledby="xbox-technical">
+          <h2 id="xbox-technical">Technical deep dive</h2>
+          <details>
+            <summary>XAML UI development</summary>
+            <p>
+              XAML gave me a declarative way to implement the composition and
+              visual hierarchy of the native views. Layout markup described how
+              elements fit together, and XAML styles, templates, and visual
+              states provided ways to share appearance and express changes
+              such as focus.
+            </p>
+          </details>
+          <details>
+            <summary>MVVM and data binding</summary>
+            <p>
+              I used XAML to define the view and data binding to connect it to
+              the state exposed by the view model. That gave me room to refine
+              layout and visual behavior while the software developer worked on
+              application logic. We coordinated when a view needed new state or
+              had to respond to a user action.
+            </p>
+          </details>
+          <details>
+            <summary>Controller focus and TV legibility</summary>
+            <p>
+              I built for directional input and a screen viewed from across the
+              room. A focus state needs to be visible at that distance, and
+              moving from a dense tile grid to a neighboring control needs to
+              feel predictable. The path from a collection to a detail view
+              and back also needs to preserve a player’s sense of place.
+            </p>
+          </details>
+          <details>
+            <summary>Functional prototypes</summary>
+            <p>
+              A working prototype put focus movement and UI states in the same
+              environment as the product. The designer could try the behavior
+              with a controller and we could revise it while the feature was
+              still taking shape. Recordings of the original internal
+              prototypes are unavailable in this portfolio.
+            </p>
+          </details>
+          <details>
+            <summary>Console performance and Compass</summary>
+            <p>
+              I used internal Xbox tooling, including Compass, during UI
+              development. On fixed console hardware, the interface needed to
+              stay responsive while it presented dense content and handled
+              repeated controller input. Evaluating the interface on Xbox was
+              part of refining how the screens felt in use.
+            </p>
+          </details>
+        </section>
+
+        <div class="case-footer-nav">
+          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
         </div>
       </div>
-
-      <div class="case-section" style="margin-top: 2rem;">
-        <p><strong>The work.</strong> I helped shape the Xbox One Dashboard across its 2013 launch and the major 2015 and 2017 releases. The work was high-performance UI development and prototyping in XAML and MVVM, for an interface millions of players used every day from the couch.</p>
-      </div>
-
-      <div class="case-section">
-        <h2>Scope</h2>
-        <ol class="flow-steps">
-          <li><span><strong>Core dashboard panels.</strong> Built core UI components for the <strong>Home</strong>, <strong>Community</strong>, <strong>Store</strong>, and <strong>One Guide</strong> panels of the dashboard.</span></li>
-          <li><span><strong>Collection &amp; Detail pages.</strong> Developed and maintained the Collection and Detail pages for games and apps, improving content discoverability and UX.</span></li>
-          <li><span><strong>Interactive prototypes.</strong> Created prototypes to validate design ideas, influence future updates, and accelerate production workflows.</span></li>
-          <li><span><strong>Architecture.</strong> Applied XAML data binding and followed the MVVM pattern for scalable, maintainable front-end development.</span></li>
-          <li><span><strong>Performance for the living room.</strong> Used internal Xbox tools like Compass to build performant UIs optimized for TV screen environments.</span></li>
-        </ol>
-      </div>
-
-      <div class="case-section">
-        <h2>2013 Dashboard release</h2>
-        <p>The launch dashboard for a brand-new console generation: pins, Home, and Store, with a tile system balancing games, apps, and media.</p>
-        <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-2013-dashboard.jpg" alt="Initial release of the Xbox One Dashboard showing pinned tiles, Home, and Store" loading="lazy" /></div><figcaption>fig 1. initial release of the Xbox One Dashboard.</figcaption></figure></div>
-        <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-2013-store.jpg" alt="Initial release of the Xbox One game store with featured, new releases, and top games rails" loading="lazy" /></div><figcaption>fig 2. initial release of the game store.</figcaption></figure></div>
-      </div>
-
-      <div class="case-section">
-        <h2>2015 Dashboard update</h2>
-        <p>A major redesign of the dashboard's core panels. I built UI across all four surfaces:</p>
-        <div class="shot-grid">
-          <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-2015-home.jpg" alt="2015 Dashboard Home panel featuring Halo 5 Guardians" loading="lazy" /></div><figcaption>fig 3. Dashboard Home panel.</figcaption></figure></div>
-          <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-2015-community.jpg" alt="2015 Dashboard Community panel with activity feed and achievements" loading="lazy" /></div><figcaption>fig 4. Dashboard Community panel.</figcaption></figure></div>
-          <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-2015-oneguide.jpg" alt="2015 Dashboard One Guide panel with live TV, movies, shows, and app channels" loading="lazy" /></div><figcaption>fig 5. Dashboard One Guide panel.</figcaption></figure></div>
-          <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-2015-store.jpg" alt="2015 Dashboard Store panel with featured and top-rated games" loading="lazy" /></div><figcaption>fig 6. Dashboard Store panel.</figcaption></figure></div>
-        </div>
-      </div>
-
-      <div class="case-section">
-        <h2>2017 Dashboard release</h2>
-        <p>The October 2017 update brought a lighter, content-forward home with blocks for what you're playing, following, and watching.</p>
-        <div class="shot"><figure><button type="button" class="video-facade" data-video="s946FOBDmDk" aria-label="Play the official video of the October 2017 Xbox Dashboard update">
-              <img src="https://i.ytimg.com/vi/s946FOBDmDk/maxresdefault.jpg" alt="" loading="lazy" />
-              <span class="vf-play" aria-hidden="true">▶</span>
-            </button><figcaption>fig 7. the official video of the 2017 Dashboard update. <a href="https://www.youtube.com/watch?v=s946FOBDmDk" target="_blank" rel="noopener">watch on YouTube ↗</a></figcaption></figure></div>
-      </div>
-
-      <div class="case-section">
-        <h2>Collection and Detail pages</h2>
-        <p>Beyond the dashboard itself, I worked on the Collection and Detail pages for games and apps, the library views where players sort, filter, and manage everything they own.</p>
-        <div class="shot-grid">
-          <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-collection.jpg" alt="Games and apps collection page with sorting, filtering, and storage summary" loading="lazy" /></div><figcaption>fig 8. Collection page.</figcaption></figure></div>
-          <div class="shot"><figure><div class="media-frame"><img src="/images/xbox-detail.jpg" alt="Game detail page for Rise of the Tomb Raider Deluxe Edition with bundle contents" loading="lazy" /></div><figcaption>fig 9. Games detail page.</figcaption></figure></div>
-        </div>
-      </div>
-
-      <div class="case-section">
-        <h2>What transfers</h2>
-        <p>On a console there is no mouse. Every screen I built was navigated with a controller, so focus management became muscle memory long before I ever read a WCAG checklist. Shipping the same codebase through three console releases also taught me to build components that survive a redesign. And I'm used to hard limits: fixed hardware, and type that has to stay legible from the couch.</p>
-      </div>
-
-      <div class="case-footer-nav">
-        <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
-      </div>
-    </div>
-  </section>
-
+    </article>
   </main>
 </Base>
+
+<style>
+  .case-page {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .xbox-wrap {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+  .xbox-wrap > .case-section {
+    padding-block: 0;
+  }
+  .xbox-hero,
+  .xbox-grid {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+  .xbox-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .xbox-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .xbox-hero {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .xbox-hero p {
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+  .xbox-hero .shot,
+  .xbox-grid .shot,
+  .xbox-grid h3 {
+    margin-top: 0;
+  }
+  .case-section h3 {
+    font-size: var(--step-feature);
+  }
+  .shot .media-frame img {
+    height: auto;
+  }
+  .xbox-workflow {
+    padding: clamp(0.8rem, 3vw, 1.5rem);
+    background: var(--bg);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+  }
+  .lm-fig .xbox-roles,
+  .lm-fig .xbox-steps {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .lm-fig .xbox-roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lm-fig .xbox-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 1rem;
+  }
+  .xbox-roles li,
+  .xbox-steps li {
+    position: relative;
+    padding: 0.7rem 0.8rem;
+    background: var(--surface);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-md);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  .xbox-roles li + li::before,
+  .xbox-steps li + li::before {
+    content: "→";
+    content: "→" / "";
+    position: absolute;
+    top: 0.7rem;
+    left: -1.25rem;
+    color: var(--accent-ink);
+  }
+  .xbox-roles li + li::before {
+    content: "↔";
+    content: "↔" / "";
+  }
+  .xbox-feedback {
+    margin: 0.75rem 0 0;
+    font-size: var(--step--1);
+  }
+  .xbox-feedback span {
+    display: inline;
+    color: var(--accent-ink);
+  }
+  .xbox-releases {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: clamp(1rem, 3vw, 1.5rem);
+    border-inline-start: var(--border-w) solid var(--line);
+  }
+  .xbox-releases h4 {
+    font-size: var(--step-0);
+    margin: 0 0 0.4rem;
+  }
+  .xbox-releases li + li {
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .xbox-release-video {
+    align-items: start;
+  }
+  #xbox-home {
+    scroll-margin-top: 5rem;
+  }
+  .xbox-technical details {
+    border-bottom: var(--border-w) solid var(--line);
+  }
+  .xbox-technical details[open] {
+    padding-bottom: 1rem;
+  }
+  .xbox-technical summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.85rem 0;
+  }
+  @media (max-width: 860px) {
+    .lm-fig .xbox-steps {
+      grid-template-columns: 1fr;
+    }
+    .xbox-steps li + li::before {
+      content: "↓";
+      content: "↓" / "";
+      left: 0.8rem;
+      top: -1.5rem;
+    }
+  }
+  @media (max-width: 620px) {
+    .xbox-hero,
+    .xbox-grid,
+    .lm-fig .xbox-roles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .xbox-roles li + li::before {
+      content: "↕";
+      content: "↕" / "";
+      left: 0.8rem;
+      top: -1.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .video-facade .vf-play {
+      transition: none;
+      scale: 1;
+    }
+  }
+</style>
