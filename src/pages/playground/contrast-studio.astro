@@ -1,0 +1,466 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  colorRoles, contrastResults, displayRatio, paletteDeclarations, presets,
+} from "../../lib/contrast-studio";
+
+const title = "Contrast Studio";
+const description = "Edit a color palette, see it applied to a sample interface, and check which text pairs meet WCAG contrast thresholds.";
+const initial = presets[0].colors;
+const results = contrastResults(initial);
+---
+
+<Base title={`${title} · Kham Udom`} description={description}>
+  <main id="main" class="studio wrap" tabindex="-1" data-contrast-studio>
+    <header class="studio-intro">
+      <a class="studio-back" href="/playground"><span aria-hidden="true">←</span> Playground</a>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+    </header>
+
+    <div class="studio-workspace">
+      <fieldset class="studio-controls" data-palette-controls disabled>
+        <legend>Palette</legend>
+        <div class="studio-presets" role="group" aria-label="Palette presets">
+          {presets.map(({ name }, index) => (
+            <button type="button" data-preset aria-pressed={index === 0 ? "true" : "false"}>{name}</button>
+          ))}
+        </div>
+        <div class="studio-colors">
+          {colorRoles.map(([role, label]) => (
+            <div class="studio-color">
+              <label for={`hex-${role}`}>{label}</label>
+              <div class="studio-color-editors">
+                <input
+                  type="color"
+                  id={`picker-${role}`}
+                  aria-label={`${label} color picker`}
+                  value={initial[role]}
+                />
+                <input
+                  type="text"
+                  id={`hex-${role}`}
+                  value={initial[role]}
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="7"
+                  aria-describedby={`error-${role}`}
+                />
+              </div>
+              <small id={`error-${role}`} hidden>Use a six-digit hex color.</small>
+            </div>
+          ))}
+        </div>
+        <p class="studio-help" data-edit-help>The default palette is shown. Editing requires JavaScript.</p>
+      </fieldset>
+
+      <div class="studio-composition">
+        <section class="band studio-preview" aria-labelledby="studio-preview-title">
+          <h2 id="studio-preview-title">Interface preview</h2>
+          <div class="studio-specimen" data-preview style={paletteDeclarations(initial).join("")}>
+            <div class="specimen-header">
+              <span>Workspace</span>
+              <span>3 notes</span>
+            </div>
+            <div class="specimen-surface">
+              <div class="specimen-copy">
+                <h3>Project notes</h3>
+                <p>Drafts, decisions, and next steps in one place.</p>
+              </div>
+              <div class="specimen-footer">
+                <p>Edited just now</p>
+                <span class="specimen-action">New note</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band studio-results" aria-labelledby="studio-results-title">
+          <div class="studio-results-head">
+            <h2 id="studio-results-title">Text contrast</h2>
+            <p id="studio-thresholds">AA requires 4.5:1 for normal text and 3:1 for large text. AAA here uses the 7:1 threshold for normal text. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG text contrast</a></p>
+          </div>
+          <table aria-labelledby="studio-results-title" aria-describedby="studio-thresholds">
+            <thead>
+              <tr><th scope="col">Color pair</th><th scope="col">Ratio</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              {results.map(({ label, ratio, grade, passes }) => (
+                <tr data-result>
+                  <th scope="row">{label}</th>
+                  <td data-ratio>{displayRatio(ratio)}</td>
+                  <td><span data-grade data-pass={String(passes)}>{grade}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div class="studio-export">
+            <div class="studio-export-actions">
+              <button type="button" data-copy-link disabled>Copy palette link</button>
+              <button type="button" data-copy-css disabled>Copy CSS variables</button>
+            </div>
+            <p class="studio-status" data-status role="status"></p>
+            <div class="studio-share" data-share-fallback hidden>
+              <label for="studio-share-url">Palette link</label>
+              <input id="studio-share-url" data-share-url type="url" readonly />
+            </div>
+            <details>
+              <summary>View CSS variables</summary>
+              <pre><code data-css>{`:root {\n  ${paletteDeclarations(initial).join("\n  ")}\n}`}</code></pre>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../../scripts/contrast-studio";
+</script>
+
+<style>
+  .studio {
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .studio-intro {
+    padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
+    border-bottom: var(--border-w) solid var(--line);
+  }
+
+  .studio-intro h1 {
+    margin: 1rem 0 0;
+    font-size: var(--step-4);
+  }
+
+  .studio-intro .lede {
+    margin-top: 0.8rem;
+    max-width: 58ch;
+  }
+
+  .studio-back {
+    font: var(--step--1) var(--font-mono);
+  }
+
+  .studio-workspace {
+    display: grid;
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2.15fr);
+    align-items: start;
+    column-gap: clamp(1.5rem, 5vw, 4rem);
+    margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  .studio-controls {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  legend,
+  .studio h2 {
+    padding: 0;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .studio-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .studio button {
+    min-height: 44px;
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.85rem;
+    color: var(--ink);
+    background: var(--surface);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .studio button:enabled {
+    cursor: pointer;
+  }
+
+  .studio button:enabled:hover {
+    border-color: var(--accent);
+  }
+
+  .studio button[aria-pressed="true"] {
+    color: var(--accent-contrast);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .studio button:disabled {
+    color: var(--muted);
+  }
+
+  .studio-colors {
+    display: grid;
+  }
+
+  .studio-color {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    border-block-start: var(--border-w) solid var(--line);
+    padding-block: 0.6rem;
+    font-size: var(--step--1);
+  }
+
+  .studio-color:last-child {
+    border-block-end: var(--border-w) solid var(--line);
+  }
+
+  .studio-color label {
+    font-weight: 600;
+  }
+
+  .studio-color-editors {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .studio input {
+    min-height: 44px;
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .studio input[type="color"] {
+    flex: 0 0 44px;
+    width: 44px;
+    padding: 0.22rem;
+  }
+
+  .studio input[type="color"]:enabled {
+    cursor: pointer;
+  }
+
+  .studio input[type="text"],
+  .studio input[type="url"] {
+    font: var(--step--1) var(--font-mono);
+    padding: 0.35rem 0.5rem;
+  }
+
+  .studio input[type="text"] {
+    width: calc(7ch + 1rem + 2 * var(--border-w));
+    min-width: 0;
+  }
+
+  .studio input[aria-invalid="true"] {
+    border-color: var(--ink);
+  }
+
+  .studio-color small {
+    grid-column: 1 / -1;
+    color: var(--ink);
+  }
+
+  .studio-preview,
+  .studio-results {
+    padding: 0;
+  }
+
+  .studio-specimen {
+    padding: clamp(1rem, 4vw, 2.5rem);
+    color: var(--palette-text);
+    background: var(--palette-canvas);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .specimen-header,
+  .specimen-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+
+  .specimen-header {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    margin-bottom: 0.9rem;
+  }
+
+  .specimen-header span:last-child,
+  .specimen-footer p {
+    color: var(--palette-muted);
+  }
+
+  .specimen-surface {
+    background: var(--palette-surface);
+    padding: clamp(1.15rem, 4vw, 2.5rem);
+  }
+
+  .specimen-copy h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 5vw, 3.5rem);
+    line-height: 1.02;
+    margin: 0;
+    text-wrap: initial;
+  }
+
+  .specimen-copy p {
+    margin: 0.6rem 0 0;
+  }
+
+  .specimen-footer {
+    border-top: 1px solid color-mix(in srgb, var(--palette-text) 16%, transparent);
+    margin-top: clamp(1rem, 3vw, 2rem);
+    padding-top: 0.9rem;
+    font-size: var(--step--1);
+  }
+
+  .specimen-footer p {
+    margin: 0;
+  }
+
+  .specimen-action {
+    color: var(--palette-on-accent);
+    background: var(--palette-accent);
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    font-weight: 650;
+  }
+
+  .studio-results {
+    margin-top: 2rem;
+  }
+
+  .studio-results-head p,
+  .studio-help,
+  .studio-status {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .studio-results-head p {
+    margin-bottom: 0.9rem;
+  }
+
+  .studio table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--step--1);
+  }
+
+  .studio th,
+  .studio td {
+    border-block-end: var(--border-w) solid var(--line);
+    padding: 0.55rem 0.7rem;
+  }
+
+  .studio thead {
+    background: var(--surface-2);
+  }
+
+  .studio tbody th {
+    font-weight: 500;
+  }
+
+  .studio td[data-ratio] {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  [data-grade] {
+    font-weight: 600;
+  }
+
+  [data-grade][data-pass="false"] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .studio-export {
+    margin-top: 1.25rem;
+  }
+
+  .studio-export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .studio-status {
+    margin: 0.45rem 0;
+    min-height: 1.7em;
+  }
+
+  .studio-share {
+    margin-bottom: 1rem;
+  }
+
+  .studio-share input {
+    display: block;
+    width: 100%;
+  }
+
+  .studio details {
+    border-block: var(--border-w) solid var(--line);
+  }
+
+  .studio summary {
+    display: list-item;
+    cursor: pointer;
+    padding-block: 0.7rem;
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .studio pre {
+    overflow: auto;
+    margin: 0 0 1rem;
+    padding: 1rem;
+    background: var(--surface-2);
+    font: var(--step--1) / 1.6 var(--font-mono);
+  }
+
+  @media (max-width: 760px) {
+    .studio-workspace {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    .studio-colors {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1rem;
+    }
+
+    .studio-color:nth-last-child(2) {
+      border-block-end: var(--border-w) solid var(--line);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .studio-color {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .studio th,
+    .studio td {
+      padding-inline: 0.35rem;
+    }
+  }
+</style>

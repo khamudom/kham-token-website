@@ -1,0 +1,93 @@
+---
+interface Props {
+  buttonStory: string;
+  typographyStory: string;
+}
+const { buttonStory, typographyStory } = Astro.props;
+
+const swatches = [
+  { name: "Canvas", role: "--fm-color-surface-canvas", palette: "canvas", value: "#f6f5fb" },
+  { name: "Primary action", role: "--fm-color-action-primary", palette: "lime", value: "#bdf26a" },
+  { name: "Destructive action", role: "--fm-color-action-destructive", palette: "red", value: "#ff2e59" },
+  { name: "Primary ink", role: "--fm-color-text-primary", palette: "neutral", value: "#0e0b1f" },
+];
+const sizes = [["XS", 32], ["SM", 40], ["MD", 44], ["LG", 56], ["XL", 96], ["Wide", 52]];
+const variants = ["Primary", "Default", "Outline", "Glass", "Destructive"];
+---
+
+<section class="case-section forma-section" id="foundations" aria-labelledby="foundations-title">
+  <h2 id="foundations-title">Visual foundations</h2>
+  <p>
+    Primitive tokens store palette values and scales. Components use semantic roles, so a palette value
+    can serve a named purpose and change by theme while the component keeps the same contract.
+  </p>
+  <ul class="forma-swatches" role="list">
+    {swatches.map(({ name, role, palette, value }) => (
+      <li>
+        <div class="forma-swatch" style={{ "--specimen-fill": value }} aria-hidden="true"></div>
+        <strong>{name}</strong>
+        <code>{role}</code>
+        <code>--fm-palette-{palette} · {value}</code>
+      </li>
+    ))}
+  </ul>
+  <p class="forma-note">Selected Light theme roles and the palette values they reference.</p>
+  <div class="forma-foundations-grid">
+    <figure class="lm-fig forma-figure">
+      <img src="/images/forma/typography.webp" width="1260" height="1228" alt="Forma’s Storybook type specimen steps from Display Large and Display Medium down through headline, title, body, and label sizes." loading="lazy" decoding="async" />
+      <figcaption>Bricolage Grotesque for display and Inter for body. <a href={typographyStory}>Explore the type scale in Storybook</a>.</figcaption>
+    </figure>
+    <div class="forma-foundation-notes">
+      <div>
+        <h3>Spacing and shape</h3>
+        <div class="forma-measurements" aria-hidden="true">
+          {[8, 16, 24].map((size) => <div><i style={{ width: size + "px" }}></i>{size} px</div>)}
+        </div>
+        <p>Examples from the spacing scale: 8, 16, and 24 px. The small, medium, and large radius tokens are 8, 14, and 16 px.</p>
+      </div>
+      <div>
+        <h3>Surfaces and elevation</h3>
+        <div class="forma-surface" aria-hidden="true"><i></i><i></i></div>
+        <p>Canvas supports a white base surface and a translucent elevated role in Light. The panel shadow adds depth where needed.</p>
+      </div>
+      <div>
+        <h3>Icons and focus</h3>
+        <p>The HUD pairs symbols with text labels and uses icon buttons for panel actions. Focus is a separate visual role, with an outline, offset, and halo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section forma-section" id="button" aria-labelledby="button-title">
+  <h2 id="button-title">Button, from anatomy to state</h2>
+  <p>
+    The medium Button starts at a 44 px minimum height, with an 8 px corner radius,
+    22 px inline padding, and a 16 px semibold label. Variant controls fill, ink, and border
+    while size controls the geometry.
+  </p>
+  <figure class="forma-button-sheet">
+    <div class="forma-button-variants">
+      {variants.map((variant) => (
+        <div>
+          <i class:list={["forma-button-sample", `sample-${variant.toLowerCase()}`]} aria-hidden="true">{variant}</i>
+          <span>{variant}</span>
+        </div>
+      ))}
+    </div>
+    <div class="forma-button-states">
+      <div><i class="forma-button-sample sample-primary" aria-hidden="true">Continue</i><span>Rest / Hover</span></div>
+      <div><i class="forma-button-sample sample-primary sample-focus" aria-hidden="true">Continue</i><span>Keyboard focus</span></div>
+      <div><button class="forma-button-sample sample-primary sample-disabled" type="button" disabled>Continue</button><span>Disabled</span></div>
+    </div>
+    <figcaption>Static HTML specimens of the Light theme’s Button tokens.</figcaption>
+  </figure>
+  <dl class="forma-size-scale">
+    {sizes.map(([name, height]) => <div><dt>{name}</dt><dd>{height} px</dd></div>)}
+  </dl>
+  <p>
+    Button renders a native <code>&lt;button&gt;</code>. Hover preserves its fill, keyboard focus
+    adds an outline and halo, and press briefly scales the enabled control. Native <code>disabled</code>
+    prevents activation and dims it visually. Pending work uses a separate status or progress
+    component. <a href={buttonStory}>Try the real Button and its controls in Storybook</a>.
+  </p>
+</section>

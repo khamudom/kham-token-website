@@ -1,0 +1,73 @@
+---
+interface Props {
+  current: string;
+  parent?: { label: string; href: string };
+}
+
+const { current, parent } = Astro.props;
+const items = [
+  { label: "kham.udom", href: "/" },
+  { label: "work", href: "/portfolio/design" },
+  ...(parent ? [parent] : []),
+];
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol role="list">
+    {items.map(({ label, href }) => (
+      <li>
+        <a href={href}>{label}</a>
+        <span class="separator" aria-hidden="true"></span>
+      </li>
+    ))}
+    <li><span aria-current="page">{current}</span></li>
+  </ol>
+</nav>
+
+<style>
+  /* Match Azeret Mono’s advance so items wrap at the same point before it loads. */
+  @font-face {
+    font-family: "Breadcrumb Mono Fallback";
+    src: local("Courier New"), local("Liberation Mono");
+    size-adjust: 108.3%;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: "Azeret Mono", "Breadcrumb Mono Fallback", ui-monospace, monospace;
+    font-size: var(--step--1);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  a,
+  [aria-current] {
+    display: block;
+    padding: 7px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .separator {
+    display: block;
+    flex: none;
+    width: 0.32rem;
+    height: 0.32rem;
+    margin-inline: 0.1rem 0.38rem;
+    border-top: 1px solid var(--muted);
+    border-right: 1px solid var(--muted);
+    rotate: 45deg;
+  }
+</style>

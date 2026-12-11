@@ -1,150 +1,127 @@
 ---
+import { responsiveSrcset } from "../../lib/responsive-images";
 import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
 import "../../styles/luminora.css";
 
 const repository = "https://github.com/khamudom/the-recipe-room";
 const source = `${repository}/blob/92b1cd85cf7ecaab41bef4451b71da0da46eb875`;
 const cookbook = "https://www.thereciperoom.net/";
+
+const mobileFlow = [
+  {
+    title: "Choose the recipe photo",
+    description: "Select one or more images. The importer previews them before you start analysis.",
+    image: "import",
+    alt: "A mobile preview of the sample recipe card for Lemon & Herb White Beans above the Analyze Recipe button.",
+  },
+  {
+    title: "Review the editable draft",
+    description: "The form opens with the extracted fields filled in. Here, I corrected the amount of salt before saving.",
+    image: "draft",
+    alt: "The recipe draft shows editable ingredient fields, including a corrected quantity of 1/2 teaspoon of sea salt.",
+  },
+  {
+    title: "Open the saved recipe",
+    description: "Save Recipe stores the reviewed version and takes you to its dedicated recipe page.",
+    image: "saved",
+    alt: "The saved Lemon & Herb White Beans detail page showing the attached card, 5 minutes of prep, 10 minutes of cooking, and 2 servings.",
+  },
+];
 ---
 
 <Base
   title="The Recipe Room · Kham Udom"
   description="I designed and built a full-stack digital cookbook with photo-to-recipe import, editable drafts, and a streaming cooking assistant."
 >
-  <main id="main">
+  <main id="main" tabindex="-1">
     <article class="case-page" aria-labelledby="recipe-title">
       <div class="wrap recipe-wrap">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">the recipe room</ch-breadcrumb-item>
-        </ch-breadcrumb>
+        <Breadcrumb current="the recipe room" />
 
-        <header class="case-head">
-          <div>
-            <h1 id="recipe-title" tabindex="-1" class="case-title">The Recipe Room</h1>
-            <p class="lm-subtitle">A searchable cookbook with photo import and a streaming cooking assistant.</p>
-            <dl class="lm-facts">
-              <div><dt>Role</dt><dd>Full-Stack Software Engineer / UX Engineer</dd></div>
-              <div><dt>Project</dt><dd>Independent</dd></div>
-              <div><dt>Timeline</dt><dd>June 2025–present</dd></div>
-              <div><dt>Disciplines</dt><dd>Software Engineering, UX Engineering, Applied AI</dd></div>
-              <div><dt>Stack</dt><dd>Next.js, React, TypeScript, Supabase, PostgreSQL, OpenAI</dd></div>
-            </dl>
-          </div>
-          <div class="case-actions">
-            <ch-button class="kh-btn-primary" href={cookbook} target="_blank">Open cookbook</ch-button>
-            <ch-button class="kh-btn-ghost" href={repository} target="_blank">View source on GitHub</ch-button>
-          </div>
+        <header class="recipe-header">
+          <h1 id="recipe-title">The Recipe Room</h1>
+          <p class="lm-subtitle">From a recipe photo to a cookbook you can search.</p>
+          <p class="recipe-intro">
+            I designed and built The Recipe Room to bring recipes from cookbook pages,
+            handwritten cards, and scattered notes into one place. On a phone, you can
+            choose a photo, review the extracted recipe in an editable form, and save it
+            to your collection.
+          </p>
+          <dl class="lm-facts">
+            <div><dt>Role</dt><dd>Independent product designer and full-stack engineer</dd></div>
+            <div><dt>Timeline</dt><dd>June 2025–present</dd></div>
+            <div><dt>Stack</dt><dd>Next.js, React, TypeScript, Supabase, PostgreSQL, GPT‑4o</dd></div>
+          </dl>
         </header>
 
-        <p class="recipe-intro">
-          I designed and shipped The Recipe Room to organize recipes I’d collected
-          from websites, cookbooks, and handwritten notes. I built the interface,
-          database, and AI workflows and deployed the application myself.
-        </p>
-
-        <div class="shot recipe-hero">
-          <figure>
-            <div class="media-frame">
-              <img
-                src="/images/recipe-room-cookbook.webp"
-                width="1320"
-                height="830"
-                alt="The live desktop cookbook with Add Recipe, a search field, and three illustrated featured recipe cards."
-              />
-            </div>
-            <figcaption>The public cookbook on desktop.</figcaption>
-          </figure>
-        </div>
-
-        <section class="case-section" aria-labelledby="recipe-context">
-          <h2 id="recipe-context">Getting recipes out of my camera roll</h2>
+        <section class="case-section recipe-flow" aria-labelledby="recipe-photo">
+          <h2 id="recipe-photo">From photo to saved recipe</h2>
+          <p class="recipe-demo-note">Mobile captures from the running app with a sample recipe and local test services.</p>
+          <ol class="recipe-journey" role="list">
+            {mobileFlow.map(({ title, description, image, alt }) => (
+              <li>
+                <h3>{title}</h3>
+                <div class="shot recipe-mobile-shot">
+                  <figure>
+                    <div class="media-frame">
+                      <img
+                        src={`/images/recipe-room/${image}.webp`}
+                        width="780"
+                        height="1688"
+                        alt={alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </figure>
+                </div>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
           <p>
-            A recipe I wanted to make again could be in a bookmark, a screenshot,
-            or a photo of a cookbook page. I wanted one place to search, and a
-            way to add a recipe without typing out every ingredient and step.
+            A recipe can span several photos. The server extracts each image separately,
+            merges usable results, and removes repeated ingredients and instructions.
+            The draft gives the cook a chance to check quantities and regroup ingredients
+            or steps before deciding what goes into the collection.
           </p>
         </section>
 
-        <section class="case-section" aria-labelledby="recipe-contribution">
-          <h2 id="recipe-contribution">What I built</h2>
-          <dl class="recipe-ownership">
-            <div>
-              <dt>Frontend and UX</dt>
-              <dd>I used reusable React components, CSS Modules, and design tokens to bring a printed cookbook’s visual style to browsing, search, and editing on desktop and mobile.</dd>
+        <section class="case-section" aria-labelledby="recipe-browsing">
+          <h2 id="recipe-browsing">A cookbook for finding it again</h2>
+          <div class="recipe-cookbook">
+            <div class="shot recipe-desktop-shot">
+              <figure>
+                <div class="media-frame">
+                  <img
+                    src="/images/recipe-room-cookbook.webp"
+                    srcset={responsiveSrcset("/images/recipe-room-cookbook.webp")}
+                    sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1180px) 57vw, 650px"
+                    width="1320"
+                    height="830"
+                    alt="The live desktop cookbook has a burgundy header, a recipe search field, and three featured recipe cards with food photography."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>The public cookbook on desktop.</figcaption>
+              </figure>
             </div>
             <div>
-              <dt>Backend and data</dt>
-              <dd>I modeled recipes and their ingredient and instruction groups in PostgreSQL. Supabase handles sessions and recipe data, and Next.js Route Handlers handle file uploads and AI calls.</dd>
+              <p>
+                I used serif headings, burgundy accents, and ruled recipe cards to evoke a
+                printed cookbook. Search sits above the featured collection so a cook can
+                look up a name or ingredient and use categories to browse. The same visual
+                hierarchy carries into the mobile recipe detail and editor.
+              </p>
+              <p>
+                Inside a recipe, ingredients and instructions can be grouped by preparation,
+                such as a sauce or filling. That gives a saved recipe a structure you can
+                follow while cooking.
+              </p>
+              <a href={cookbook} target="_blank" rel="noopener">Browse the live cookbook</a>
             </div>
-            <div>
-              <dt>Applied AI</dt>
-              <dd>I built a GPT‑4o photo import that fills an editable recipe form, and a cooking assistant that displays replies as they arrive.</dd>
-            </div>
-          </dl>
-        </section>
-
-        <section class="case-section" aria-labelledby="recipe-photo">
-          <h2 id="recipe-photo">From photo to recipe</h2>
-          <p>
-            Cookbook pages can split ingredients and steps across photos.
-            I analyze each image separately and merge usable results, removing
-            repeated ingredients and instructions before filling in the form.
-            The user can correct quantities and edit the steps before saving the recipe.
-          </p>
-          <figure class="lm-fig">
-            <ol class="lm-pipeline" role="list" aria-label="Photo import workflow">
-              <li>
-                <p class="lm-stage">Capture</p>
-                <ul class="lm-nodes" role="list">
-                  <li><strong>Choose recipe photos</strong><span>Preview one or more images, then start analysis.</span></li>
-                </ul>
-              </li>
-              <li>
-                <p class="lm-stage">Extract</p>
-                <ul class="lm-nodes" role="list">
-                  <li><strong>Build a draft on the server</strong><span>A Next.js handler calls GPT‑4o, parses JSON, and checks for a title, ingredients, and instructions.</span></li>
-                </ul>
-              </li>
-              <li>
-                <p class="lm-stage">Review and save</p>
-                <ul class="lm-nodes" role="list">
-                  <li><strong>Edit the populated form</strong><span>Review the draft, then save the recipe to the collection in Supabase.</span></li>
-                </ul>
-              </li>
-            </ol>
-          </figure>
-        </section>
-
-        <section class="case-section recipe-feature" aria-labelledby="recipe-browsing">
-          <div>
-            <h2 id="recipe-browsing">A cookbook I can use on my phone</h2>
-            <p>
-              Search starts with a recipe name, ingredient, or category. Cards
-              surface prep time, cook time, and servings before opening a detail
-              page. The editor uses groups for ingredients and steps, so a recipe
-              can keep its sauce or filling separate.
-            </p>
-            <p>
-              The home route preloads featured recipes on the server. TanStack
-              Query reuses that data in the browser and refreshes the collection
-              after a successful save. Search shows loading, empty, and error states.
-            </p>
-          </div>
-          <div class="shot recipe-preview">
-            <figure>
-              <div class="media-frame">
-                <img
-                  src="/images/recipe-room-mobile-detail.webp"
-                  width="780"
-                  height="1640"
-                  loading="lazy"
-                  alt="Mobile recipe detail for Vietnamese Lemongrass Pork Chops, with a back control, dish photo, and recipe description."
-                />
-              </div>
-              <figcaption>Public recipe detail on mobile.</figcaption>
-            </figure>
           </div>
         </section>
 
@@ -166,6 +143,7 @@ const cookbook = "https://www.thereciperoom.net/";
                   width="450"
                   height="491"
                   loading="lazy"
+                  decoding="async"
                   alt="Chef Gusto chat showing a question about keeping basil fresh and the completed reply."
                 />
               </div>
@@ -198,14 +176,6 @@ const cookbook = "https://www.thereciperoom.net/";
             </div>
             <figcaption>Recipe data can go directly to Supabase. The browser calls server routes for AI and file uploads.</figcaption>
           </figure>
-        </section>
-
-        <section class="case-section" aria-labelledby="recipe-results">
-          <h2 id="recipe-results">What shipped</h2>
-          <p>
-            I shipped a public cookbook with browsing, search, and Chef Gusto.
-            The live app also serves a manifest for standalone installation.
-          </p>
         </section>
 
         <section class="case-section recipe-technical" aria-labelledby="recipe-technical">
@@ -287,7 +257,9 @@ const cookbook = "https://www.thereciperoom.net/";
         </section>
 
         <div class="case-footer-nav">
-          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+          <ch-button class="kh-btn-primary" href={cookbook} target="_blank">Open cookbook</ch-button>
+          <ch-button class="kh-btn-ghost" href={repository} target="_blank">View source on GitHub</ch-button>
+          <ch-button class="kh-btn-ghost" href="/portfolio/design">← Back to all work</ch-button>
         </div>
       </div>
     </article>
@@ -298,57 +270,108 @@ const cookbook = "https://www.thereciperoom.net/";
   .case-page {
     padding-block: clamp(2rem, 5vw, 3.5rem);
   }
+
   .recipe-wrap {
-    padding-block: clamp(2.5rem, 6vw, 4rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
     overflow-wrap: anywhere;
   }
-  .recipe-wrap > .case-section {
-    padding-block: 0;
+
+  .recipe-header {
+    margin-block: clamp(2rem, 5vw, 3.5rem) 0;
   }
+
+  .recipe-header h1 {
+    font-size: var(--step-4);
+    margin: 0;
+  }
+
   .recipe-intro {
     max-width: var(--measure);
-    margin: 1.5rem 0 0;
+    margin: 1.25rem 0 0;
     color: var(--muted);
   }
-  .recipe-hero img,
+
+  .recipe-wrap > .case-section {
+    padding-block: 0;
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .recipe-wrap > .case-section h2 {
+    font-size: var(--step-3);
+  }
+
+  .recipe-flow .recipe-demo-note {
+    margin-bottom: 1.5rem;
+    font-size: var(--step--1);
+  }
+
+  .recipe-journey {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .recipe-journey h3 {
+    margin: 0 0 0.65rem;
+    font-size: var(--step-1);
+  }
+
+  .recipe-journey li > p {
+    margin: 0.65rem 0 0;
+  }
+
+  .recipe-mobile-shot,
+  .recipe-desktop-shot,
+  .recipe-preview {
+    margin: 0;
+  }
+
+  .recipe-mobile-shot .media-frame,
+  .recipe-desktop-shot .media-frame {
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--border-radius-md);
+  }
+
+  .recipe-mobile-shot img,
+  .recipe-desktop-shot img,
   .recipe-preview img {
     height: auto;
   }
-  .recipe-ownership {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 3vw, 2rem);
-    margin: 0;
-  }
-  .recipe-ownership dt {
-    font-size: var(--step-feature);
-    font-weight: 600;
-  }
-  .recipe-ownership dd {
-    margin: 0.45rem 0 0;
-    color: var(--muted);
-  }
+
+  .recipe-cookbook,
   .recipe-feature {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
     gap: clamp(1rem, 4vw, 3rem);
     align-items: start;
   }
+
   .recipe-preview {
     max-width: 19rem;
-    margin: 0;
   }
+
   .recipe-technical details {
     border-bottom: var(--border-w) solid var(--line);
   }
+
   .recipe-technical details[open] {
     padding-bottom: 1rem;
   }
+
   .recipe-technical summary {
     cursor: pointer;
     font-weight: 600;
     padding-block: 0.85rem;
   }
+
+  .recipe-technical summary:hover {
+    text-decoration: underline;
+  }
+
   .recipe-links {
     display: flex;
     flex-wrap: wrap;
@@ -357,10 +380,26 @@ const cookbook = "https://www.thereciperoom.net/";
     margin: 0;
     padding: 0;
   }
-  @media (max-width: 680px) {
-    .recipe-feature,
-    .recipe-ownership {
+
+  .case-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  @media (max-width: 700px) {
+    .recipe-journey,
+    .recipe-cookbook,
+    .recipe-feature {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recipe-journey {
+      gap: 2rem;
+    }
+
+    .recipe-mobile-shot {
+      max-width: 24rem;
     }
   }
 </style>

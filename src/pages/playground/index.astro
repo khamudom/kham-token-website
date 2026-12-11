@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import CollectionIntro from "../../components/CollectionIntro.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { experiments, experimentTopics } from "../../data/playground";
+
+const title = "Playground";
+const description = "A space for exploring ideas through design and code. Experiments in interaction, visual storytelling, creative technology, design systems, and the future of digital experiences.";
+---
+
+<Base title={`${title} · Kham Udom`} description={description}>
+  <main id="main" tabindex="-1">
+    <CollectionIntro title={title} description={description} />
+
+    <div class="wrap playground-content">
+      <section class="band experiments" aria-labelledby="experiments-title">
+        <h2 class="band-title" id="experiments-title">Experiments</h2>
+        {experiments.length === 0 ? (
+          <p class="lede-sm">No experiments are published yet. I’ll share working prototypes and visual studies here as they’re ready to explore.</p>
+        ) : (
+          <ul class="experiment-list" role="list">
+            {experiments.map(({ title, href, topic, summary }) => (
+              <li>
+                <p class="cap">{topic}</p>
+                <h3><a href={href}>{title}</a></h3>
+                <p class="lede-sm">{summary}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section class="band topics" aria-labelledby="topics-title">
+        <h2 class="band-title" id="topics-title">Areas of exploration</h2>
+        <dl>
+          {Object.entries(experimentTopics).map(([topic, summary]) => (
+            <div>
+              <dt>{topic}</dt>
+              <dd>{summary}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>
+
+<style>
+  .playground-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    border-block-start: var(--border-w) solid var(--line);
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .experiments,
+  .topics {
+    padding: 0;
+  }
+
+  .band-title {
+    margin-bottom: 1.25rem;
+  }
+
+  dl,
+  .experiment-list {
+    margin: 0;
+    padding: 0;
+  }
+
+  .experiment-list {
+    list-style: none;
+  }
+
+  dl > div,
+  .experiment-list li {
+    padding-block: 1rem;
+    border-block-start: var(--border-w) solid var(--line);
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 0.35rem 1.25rem;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd,
+  .experiment-list .cap {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .playground-content {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 460px) {
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

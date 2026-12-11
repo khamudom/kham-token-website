@@ -1,5 +1,7 @@
 ---
+import { responsiveSrcset } from "../../lib/responsive-images";
 import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
 import "../../styles/luminora.css";
 
 const release2013 = "https://news.xbox.com/en-us/2013/11/22/xbox-one-launch-blog/";
@@ -12,14 +14,10 @@ const video2017 = "https://www.youtube.com/watch?v=s946FOBDmDk";
   title="Xbox One Dashboard · Kham Udom"
   description="I built production XAML interfaces and functional prototypes for the Xbox One Dashboard across the 2013 launch and major updates in 2015 and 2017."
 >
-  <main id="main">
+  <main id="main" tabindex="-1">
     <article class="case-page" id="case-xbox-dashboard" aria-labelledby="xbox-title">
       <div class="wrap xbox-wrap">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">xbox dashboard</ch-breadcrumb-item>
-        </ch-breadcrumb>
+        <Breadcrumb current="xbox dashboard" />
 
         <header class="case-head">
           <div>
@@ -39,7 +37,7 @@ const video2017 = "https://www.youtube.com/watch?v=s946FOBDmDk";
         <div class="xbox-hero">
           <figure class="shot" id="xbox-home">
             <div class="media-frame">
-              <img src="/images/xbox-2015-home.jpg" width="1072" height="610"
+              <img src="/images/xbox-2015-home.jpg" srcset={responsiveSrcset("/images/xbox-2015-home.jpg")} sizes="(max-width: 620px) calc(100vw - 2.5rem), (max-width: 1180px) 48vw, 560px" width="1072" height="610"
                 alt="2015 Xbox One Home with the Halo 5 tile in focus, dashboard tabs above, and featured content on the right." />
             </div>
             <figcaption>Home in the 2015 Xbox One Dashboard update.</figcaption>
@@ -300,7 +298,7 @@ const video2017 = "https://www.youtube.com/watch?v=s946FOBDmDk";
         </section>
 
         <div class="case-footer-nav">
-          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+          <ch-button class="kh-btn-ghost" href="/portfolio/design">← Back to all work</ch-button>
         </div>
       </div>
     </article>

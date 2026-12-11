@@ -1,5 +1,7 @@
 ---
+import { responsiveSrcset } from "../../../lib/responsive-images";
 import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
 import "../../../styles/luminora.css";
 
 // Add `image: { src, alt }` to a study once a cleared screenshot exists in
@@ -15,7 +17,7 @@ const studies: {
     href: "/work/luminora/active-mirror",
     title: "Active Mirror",
     description:
-      "Building a real-time AI companion experience across desktop and mobile.",
+      "Prototyping the conversation composer and engineering voice feedback, startup, and cross-device customization.",
     disciplines: "UX Engineering · Software Engineering",
   },
   {
@@ -32,14 +34,10 @@ const studies: {
   title="Luminora · Kham Udom"
   description="Luminora: engineering an AI-native product ecosystem. Case studies on Active Mirror, a real-time AI companion app, and Forma, a design system for designers, engineers, and AI agents."
 >
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="case-page" id="case-luminora" aria-label="Project: Luminora">
       <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">luminora</ch-breadcrumb-item>
-        </ch-breadcrumb>
+        <Breadcrumb current="luminora" />
 
         <div class="case-head">
           <div>
@@ -73,7 +71,7 @@ const studies: {
         <div class="shot lm-context-shot">
           <figure>
             <div class="media-frame">
-              <img src="/images/luminora.jpg" width="1600" height="1000" alt="Luminora website with the headline A more playful way to win at life and Wendy, a hand-crafted Lumie character, with a chat bubble reading OK yeah this week is a lot" />
+              <img src="/images/luminora.jpg" srcset={responsiveSrcset("/images/luminora.jpg")} sizes="(max-width: 640px) calc(100vw - 2.5rem), 608px" width="1600" height="1000" alt="Luminora website with the headline A more playful way to win at life and Wendy, a hand-crafted Lumie character, with a chat bubble reading OK yeah this week is a lot" />
             </div>
             <figcaption>fig 1. luminora.ai, with Wendy, the first Lumie.</figcaption>
           </figure>
@@ -116,7 +114,7 @@ const studies: {
         </div>
 
         <div class="case-footer-nav">
-          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+          <ch-button class="kh-btn-ghost" href="/portfolio/design">← Back to all work</ch-button>
         </div>
       </div>
     </section>

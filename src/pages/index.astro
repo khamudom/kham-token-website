@@ -1,13 +1,17 @@
 ---
+import { projects } from "../data/projects";
+import { responsiveSrcset } from "../lib/responsive-images";
 import Base from "../layouts/Base.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+
+const recipeRoom = projects.recipeRoom;
 ---
 
 <Base
   title="Kham Udom"
   description="Design engineer and UX engineer. Kham Udom builds design systems and tools for designers, developers, and AI agents, prototypes ideas, and ships products from schema to UI. This site runs on Charm UX, an open-source design system he contributes to."
 >
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- 01 · key visual: claim + hover-expand anatomy -->
     <section class="horizon" id="top" aria-label="Introduction">
       <div class="wrap horizon-inner">
@@ -54,7 +58,7 @@ import SiteFooter from "../components/SiteFooter.astro";
       </div>
     </section>
 
-    <!-- 02 · work: three featured projects + compact index -->
+    <!-- 02 · selected work -->
     <section class="band" id="work">
       <div class="wrap">
         <header class="band-head">
@@ -65,19 +69,17 @@ import SiteFooter from "../components/SiteFooter.astro";
           <article class="feature-band">
             <div class="feature-band-copy">
               <p class="org">
-                <span>Luminora · AI · software</span>
+                <span>Design systems · conversational UX</span>
                 <span>2025-present</span>
               </p>
               <h3>Luminora</h3>
-              <!-- TODO(kham): swap the cover for an Active Mirror screenshot
-                   once you have one you're happy to share publicly. -->
               <p class="lede-sm">
-                Luminora makes Lumies, hand-crafted AI squadmates that help you
-                win at life. Active Mirror is the working app where your Lumie
-                gets to know you and keeps your tasks moving. I work on its UX,
-                front end, and prototypes.
+                I created the Forma design system and built a working conversation
+                composer prototype for Active Mirror. I also implemented parts of
+                the app’s front end, including microphone feedback and customization
+                across devices.
               </p>
-              <a href="/work/luminora" class="case-link">
+              <a href="/work/luminora" class="case-link" aria-label="View project: Luminora">
                 View project →
               </a>
             </div>
@@ -85,8 +87,12 @@ import SiteFooter from "../components/SiteFooter.astro";
               <img
                 class="product-cover"
                 src="/images/luminora.jpg"
+                srcset={responsiveSrcset("/images/luminora.jpg")}
+                sizes="(max-width: 900px) calc(100vw - 2.5rem), (max-width: 1180px) 48vw, 570px"
+                width="1600" height="1000"
+                fetchpriority="high"
                 alt="Luminora website with the headline A more playful way to win at life and Wendy, a hand-crafted Lumie character"
-                loading="lazy"
+                loading="eager" decoding="async"
               />
             </div>
           </article>
@@ -94,148 +100,40 @@ import SiteFooter from "../components/SiteFooter.astro";
           <article class="feature-band feature-band-flip">
             <div class="feature-band-copy">
               <p class="org">
-                <span>Microsoft CoreAI · systems · AI tools</span>
-                <span>2025-2026</span>
+                <span>Product design · full-stack engineering</span>
+                <span>2025-present</span>
               </p>
-              <h3>CoreAI</h3>
-              <!-- TODO(kham): name the specific MCP tools/resources (the case
-                   study says it serves getting-started guidance, usage
-                   examples, and pattern docs) and any adoption facts you can
-                   share publicly. Mirror on /work/coreai. -->
+              <h3>{recipeRoom.title}</h3>
               <p class="lede-sm">
-                I contributed to the React theme, Storybook, and MCP guidance
-                for Azure Developer Services portals. For Foundry Toolkit in VS
-                Code, I built components for the public vsc-ui-react library.
+                I designed and built a digital cookbook that turns a recipe photo
+                into an editable draft you can save and search. I built the mobile
+                import flow, desktop cookbook, and the backend for recipe extraction
+                and storage.
               </p>
-              <a href="/work/coreai" class="case-link">
+              <a href={recipeRoom.href} class="case-link" aria-label="View project: The Recipe Room">
                 View project →
               </a>
             </div>
-            <div class="feature-band-media">
-              <img
-                class="product-cover"
-                src="/images/foundry.jpg"
-                alt="Microsoft Foundry landing page with the headline The AI app and agent factory"
-                loading="lazy"
-              />
-            </div>
+            {recipeRoom.image && (
+              <div class="feature-band-media">
+                <img
+                  class="product-cover"
+                  src={recipeRoom.image.src}
+                  srcset={responsiveSrcset(recipeRoom.image.src)}
+                  sizes="(max-width: 900px) calc(100vw - 2.5rem), (max-width: 1180px) 48vw, 570px"
+                  width={recipeRoom.image.width}
+                  height={recipeRoom.image.height}
+                  alt={recipeRoom.image.alt}
+                  loading="lazy" decoding="async"
+                />
+              </div>
+            )}
           </article>
         </div>
 
-        <h3 class="index-title">More work</h3>
-        <ul class="work-index">
-          <li class="work-row">
-            <img
-              class="work-thumb"
-              src="/images/charm.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <div class="work-row-body">
-              <p class="org">
-                <span>open source · systems</span>
-                <span>2023-present</span>
-              </p>
-              <h4>Charm UX</h4>
-              <p>
-                An open-source design system of 30+ accessible, headless Lit web
-                components. I contribute to the core components, and this site
-                runs on them.
-              </p>
-              <a href="/work/charm" class="case-link">
-                View project →
-              </a>
-            </div>
-          </li>
-          <li class="work-row">
-            <img
-              class="work-thumb"
-              src="/images/recipe-room.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <div class="work-row-body">
-              <p class="org">
-                <span>independent · software</span>
-                <span>2025-present</span>
-              </p>
-              <h4>The Recipe Room</h4>
-              <p>
-                A full product from Postgres schema to live PWA, with GPT-4o
-                vision recipe extraction and a chef assistant.
-              </p>
-              <a href="/work/the-recipe-room" class="case-link">
-                View project →
-              </a>
-            </div>
-          </li>
-          <li class="work-row">
-            <img
-              class="work-thumb"
-              src="/images/athletic.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <div class="work-row-body">
-              <p class="org">
-                <span>Contract · Frontend Engineering</span>
-                <span>2025–2026</span>
-              </p>
-              <h4>The Athletic Advertising</h4>
-              <p>
-                Commercial advertising website for The Athletic, built in Astro
-                from Figma designs and supplied creative assets.
-              </p>
-              <a href="/work/the-athletic-advertising" class="case-link" target="_blank" rel="noopener">
-                View project
-              </a>
-            </div>
-          </li>
-          <li class="work-row">
-            <img
-              class="work-thumb"
-              src="/images/edge-shopping.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <div class="work-row-body">
-              <p class="org">
-                <span>Microsoft Web Platform · open source &amp; product</span>
-                <span>2017-2021</span>
-              </p>
-              <h4>Microsoft Edge &amp; FAST</h4>
-              <p>
-                Building accessible Web Components, shared design system
-                foundations, and production experiences for Microsoft Edge.
-              </p>
-              <a href="/work/microsoft-edge" class="case-link">
-                View project →
-              </a>
-            </div>
-          </li>
-          <li class="work-row">
-            <img
-              class="work-thumb"
-              src="/images/xbox.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <div class="work-row-body">
-              <p class="org">
-                <span>Microsoft Xbox · software</span>
-                <span>2012-2017</span>
-              </p>
-              <h4>Xbox One Dashboard</h4>
-              <p>
-                Core UI and prototypes for Home, Community, Store, and One Guide
-                across three console releases.
-              </p>
-              <a href="/work/xbox-dashboard" class="case-link">
-                View project →
-              </a>
-            </div>
-          </li>
-        </ul>
+        <p class="work-collection-link">
+          <a href="/portfolio/design">View all work <span aria-hidden="true">→</span></a>
+        </p>
       </div>
     </section>
 
@@ -401,6 +299,7 @@ import SiteFooter from "../components/SiteFooter.astro";
               <span>MCP integrations</span>{" "}
               <span>AI-assisted development</span> <span>Codex</span>{" "}
               <span>Claude Code</span> <span>Cursor</span>{" "}
+              <span>Antigravity</span>{" "}
               <span>Agent workflows &amp; guardrails</span>
             </dd>
           </div>
