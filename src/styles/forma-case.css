@@ -1,0 +1,358 @@
+/* Portfolio layout. Forma references are confined to the static specimens. */
+.forma-case .forma-wrap {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
+}
+
+.forma-case .forma-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 5vw, 4rem);
+  align-items: center;
+  margin-block: clamp(2rem, 5vw, 4.5rem) 2.5rem;
+}
+
+.forma-hero h1 {
+  font-size: var(--step-4);
+  margin: 0;
+}
+
+.forma-hero .lm-subtitle {
+  max-width: 30ch;
+  margin-top: 0.65rem;
+}
+
+.forma-hero .forma-intro {
+  color: var(--muted);
+  margin: 1.5rem 0;
+  max-width: 44ch;
+}
+
+.forma-case .forma-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  padding-top: 1rem;
+  border-top: var(--border-w) solid var(--line);
+}
+
+.forma-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem clamp(0.75rem, 2.5vw, 1.75rem);
+  padding-block: 0.55rem;
+  border-block: var(--border-w) solid var(--line);
+}
+
+.forma-jump a {
+  padding-block: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.forma-case section.case-section.forma-section {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-block: 0;
+}
+
+.forma-case .forma-section h2 {
+  padding-top: 1rem;
+  font-size: var(--step-3);
+  margin-bottom: 0.75rem;
+}
+
+.forma-section .forma-note {
+  margin-top: 0.85rem;
+  font-size: var(--step--1);
+}
+
+.forma-case .forma-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.forma-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--border-radius-md);
+}
+
+.forma-image-link {
+  display: block;
+}
+
+.forma-foundations-grid,
+.forma-figma-grid,
+.forma-ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  margin-block: 1.75rem 0;
+}
+
+.forma-foundations-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+.forma-foundation-notes > div {
+  border-top: var(--border-w) solid var(--line);
+  padding-block: 0.9rem;
+}
+
+.forma-foundation-notes h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--step-1);
+}
+
+.forma-foundation-notes p {
+  margin-bottom: 0;
+}
+
+.forma-figma-grid p {
+  margin-top: 1.1rem;
+}
+
+.forma-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin-top: 1.5rem;
+}
+
+.forma-patterns,
+.forma-packages {
+  margin: 0;
+}
+
+.forma-patterns > div,
+.forma-packages > div {
+  border-block-start: var(--border-w) solid var(--line);
+  padding-block: 0.65rem;
+}
+
+.forma-patterns dt {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.forma-patterns dd,
+.forma-packages dd {
+  color: var(--muted);
+  margin: 0;
+}
+
+.forma-deep-dives {
+  margin-top: 1.5rem;
+  border-block-end: var(--border-w) solid var(--line);
+}
+
+.forma-deep-dives details {
+  border-block-start: var(--border-w) solid var(--line);
+}
+
+.forma-deep-dives summary {
+  cursor: pointer;
+  padding: 1rem 0.35rem;
+  font-weight: 600;
+}
+
+.forma-deep-dives summary:hover {
+  text-decoration: underline;
+}
+
+.forma-deep-dives p {
+  margin-inline: 0.35rem;
+}
+
+.forma-packages {
+  max-width: var(--measure);
+  margin: 0.35rem 0.35rem 0.75rem;
+}
+
+.forma-swatches,
+.forma-size-scale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+
+.forma-swatch {
+  height: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: 0.6rem;
+  background: var(--specimen-fill);
+  border: var(--border-w) solid var(--line);
+}
+
+.forma-swatches code {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--cap);
+  overflow-wrap: anywhere;
+}
+
+.forma-measurements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-block: 0.65rem;
+  color: var(--muted);
+  font: var(--step--1) var(--font-mono);
+}
+
+.forma-measurements > div {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.forma-measurements i {
+  display: block;
+  height: 0.5rem;
+  background: var(--accent);
+}
+
+.forma-surface {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 12rem;
+  padding: 0.8rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #dedbe7;
+  background: #f6f5fb;
+}
+
+.forma-surface i {
+  width: 3.5rem;
+  height: 2.1rem;
+  border: 1px solid rgb(14 11 31 / 12%);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.forma-surface i + i {
+  /* Light theme's elevated alias and panel shadow at the default glass alpha. */
+  background: rgb(255 255 255 / 43.4%);
+  border-radius: 14px;
+  box-shadow: 0 28px 70px rgb(14 11 31 / 6.4%), 0 3px 10px rgb(14 11 31 / 2.4%);
+}
+
+.forma-button-sheet {
+  margin: 1.5rem 0 0;
+  border: var(--border-w) solid var(--line);
+}
+
+.forma-button-variants,
+.forma-button-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: #f6f5fb;
+  color: #0e0b1f;
+}
+
+.forma-button-states {
+  border-top: 1px solid rgb(14 11 31 / 12%);
+}
+
+.forma-button-variants > div,
+.forma-button-states > div {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.6rem;
+  font-size: var(--step--1);
+}
+
+.forma-button-sheet figcaption {
+  padding: 0.7rem 1rem;
+  color: var(--muted);
+  font: var(--cap) / 1.5 var(--font-mono);
+}
+
+/* Selected medium Button values from Forma's Light theme and Button CSS. */
+.forma-button-sample {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 22px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  font: 600 16px / 1.25 "Inter", system-ui, sans-serif;
+}
+
+.forma-button-sample.sample-primary { background: #bdf26a; }
+.forma-button-sample.sample-default { background: #0e0b1f; color: #fff; }
+.forma-button-sample.sample-outline { border-color: #0e0b1f; }
+.forma-button-sample.sample-glass { background: rgb(255 255 255 / 43.4%); border-color: rgb(255 255 255 / 95%); }
+.forma-button-sample.sample-destructive { background: #ff2e59; }
+
+.forma-button-sample.sample-focus {
+  outline: 2px solid #0b0b0f;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #bdf26a;
+}
+
+.forma-button-sample.sample-disabled {
+  appearance: none;
+  color: #0e0b1f;
+  opacity: 0.5;
+}
+
+.forma-size-scale {
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.forma-size-scale div {
+  padding: 0.55rem 0;
+  border-block: var(--border-w) solid var(--line);
+}
+
+.forma-size-scale dt {
+  font-family: var(--font-mono);
+  font-size: var(--cap);
+}
+
+.forma-size-scale dd {
+  font-size: var(--step--1);
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .forma-case .forma-hero,
+  .forma-figma-grid,
+  .forma-foundations-grid,
+  .forma-ai-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-hero .forma-figure,
+  .forma-foundations-grid .forma-figure {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .forma-theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-theme-grid figure {
+    max-width: 25rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .forma-case .forma-facts {
+    grid-template-columns: 1fr;
+  }
+}

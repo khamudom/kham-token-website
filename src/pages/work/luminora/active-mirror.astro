@@ -1,173 +1,337 @@
 ---
+import { responsiveSrcset } from "../../../lib/responsive-images";
 import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
 import "../../../styles/luminora.css";
+
+const composerStory = "https://luminora-app.github.io/Luminora-Forma/?path=/story/patterns-chat-composer--active-mirror-style";
+const voiceStates = [
+  { title: "Opening", text: "The control lights while the recognizer starts." },
+  { title: "Listening", text: "The recognizer reports that it is listening. The control stays lit." },
+  { title: "Stopped", text: "The mic or call control turns off when the recognizer stops or fails." },
+  { title: "Retry", text: "The next press can restart listening from the same mode." },
+];
 ---
 
 <Base
   title="Active Mirror · Luminora · Kham Udom"
-  description="Active Mirror case study: building a real-time AI companion experience across desktop and mobile, including cross-device state sync with revision-based conflict handling."
+  description="I built conversational UX and functional prototypes for Luminora Active Mirror, including the Forma composer, voice feedback, startup, and cross-device customization."
 >
-  <main id="main">
-    <section class="case-page" id="case-active-mirror" aria-label="Case study: Active Mirror">
-      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/work/luminora">luminora</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">active mirror</ch-breadcrumb-item>
-        </ch-breadcrumb>
+  <main id="main" tabindex="-1">
+    <article class="case-page" aria-labelledby="active-mirror-title">
+      <div class="wrap active-mirror-wrap">
+        <Breadcrumb current="active mirror" parent={{ label: "luminora", href: "/work/luminora" }} />
 
-        <div class="case-head">
-          <div>
-            <h1 tabindex="-1" class="case-title">Active Mirror</h1>
-            <p class="lm-subtitle">Building an AI-native interactive experience.</p>
-            <dl class="lm-facts">
-              <div><dt>Disciplines</dt><dd>UX engineering · Software engineering</dd></div>
-              <div><dt>Stack</dt><dd>React, TypeScript, Zustand, React Three Fiber, WebSockets, Supabase</dd></div>
-            </dl>
+        <header class="active-mirror-head">
+          <h1 id="active-mirror-title">Luminora Active Mirror</h1>
+          <p class="lm-subtitle">Prototyping how people type, talk, and take turns with a 3D companion.</p>
+          <p class="active-mirror-intro">
+            Active Mirror pairs a conversational interface with a real-time 3D Lumie. I built
+            parts of the conversation UI, including a working composer prototype and its Forma
+            implementation in the app. I also built startup and sign-in flows, an update prompt,
+            and cross-device customization sync. The character, voice engine, and AI service are
+            team work.
+          </p>
+          <dl class="lm-facts">
+            <div><dt>Role</dt><dd>Software Engineer / UX Engineer</dd></div>
+            <div><dt>Work</dt><dd>Functional prototypes, conversation UI, production engineering</dd></div>
+            <div><dt>Stack</dt><dd>React, TypeScript, Forma, Zustand, React Three Fiber</dd></div>
+          </dl>
+        </header>
+
+        <section class="case-section" aria-labelledby="mirror-composer">
+          <h2 id="mirror-composer">A working composer prototype</h2>
+          <p>
+            I built a working chat dock in Forma Storybook to try the arrangement of the
+            message field, input tools, and voice controls. A keyboard user can tab to the
+            message field, see focus around the dock, type a message, and press Enter.
+            The story clears the draft and keeps focus in the field.
+          </p>
+          <figure class="shot mirror-composer-shot">
+            <div class="media-frame">
+              <img
+                src="/images/active-mirror/composer.webp"
+                width="1824"
+                height="310"
+                alt="The public Storybook composer with sample text, a keyboard focus outline, and controls for history, voice input, and audio."
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption>
+              The public Active Mirror–style composer prototype with sample text.
+              <a href={composerStory}>Try the composer in Storybook</a>.
+            </figcaption>
+          </figure>
+          <div class="mirror-notes">
+            <div>
+              <h3>Building it into the app</h3>
+              <p>
+                I migrated Active Mirror’s composer and tools to Forma primitives. The app owns
+                the behavior behind the controls, including how a submitted message is sent and
+                how focus returns to the input. I also implemented a desktop and tablet tool row
+                and a compact tools menu for phones in an earlier layout pass.
+              </p>
+            </div>
+            <div>
+              <h3>Prototyping entry into the scene</h3>
+              <p>
+                In an earlier guest-entry prototype, I warmed the scene and guest interface
+                behind a splash screen. Pressing Enter revealed the ready scene. In later
+                startup work I separated first-time sign-in from returning sessions that
+                could start preloading immediately.
+              </p>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="case-section" style="margin-top: 2rem;">
-          <h2>Overview and my role</h2>
+        <section class="case-section" aria-labelledby="mirror-voice">
+          <h2 id="mirror-voice">Make it clear when the mic is listening</h2>
           <p>
-            Active Mirror is the app where your Lumie lives: a 3D character you
-            talk to, who keeps your tasks and goals moving. It runs in the
-            browser, installs as a progressive web app, and is used on phones as
-            much as on desktops.
+            The mic and call buttons could stay lit after a silence timeout because their
+            pressed state followed the selected mode. I tied that feedback to the
+            recognizer’s state. The control now distinguishes a mic that is opening
+            from a session that has already stopped.
           </p>
+          <ol class="mirror-states" role="list" aria-label="Voice control feedback from opening through retry">
+            {voiceStates.map(({ title, text }) => (
+              <li>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
           <p>
-            It's a team codebase. I own the surfaces where people first meet the
-            product (startup, sign-in, updates, and the conversation layout), and
-            I built the cross-device data path for player customization end to
-            end. I often start with a functional prototype inside the real app,
-            so interaction ideas are tested against real data and real latency.
+            The same state drives the controls’ accessible pressed state. I added tests for
+            mic and call behavior through startup, silence, failure, and retry.
           </p>
-          <!-- TODO(kham): hero screenshot of Active Mirror (desktop, Wendy on
-               stage with a conversation in progress). See the asset list. -->
-        </div>
+        </section>
 
-        <div class="case-section">
-          <h2>Three apps in one browser tab</h2>
-          <p>
-            One tab has to work as a conventional web app, a chat client for a
-            streaming AI service, and a real-time 3D scene rendered on WebGPU with
-            a WebGL 2 fallback. All three compete for the same first load, the
-            same main thread, and the same small screen.
-          </p>
-        </div>
+        <section class="case-section" aria-labelledby="mirror-ownership">
+          <h2 id="mirror-ownership">My work within the team’s experience</h2>
+          <div class="mirror-ownership">
+            <dl class="mirror-credit">
+              <div>
+                <dt>My implementation</dt>
+                <dd>Composer prototyping and Forma integration, mic and call feedback, startup and sign-in behavior, update prompts, and customization sync.</dd>
+              </div>
+              <div>
+                <dt>Team work</dt>
+                <dd>
+                  The Luminora team built the broader mobile experience, stage and speech-bubble
+                  interactions, streaming voice engine, and AI service. The team’s character
+                  artists and animators created the character and its motion.
+                </dd>
+              </div>
+            </dl>
+            <figure class="shot">
+              <div class="media-frame">
+                <img src="/images/luminora.jpg" srcset={responsiveSrcset("/images/luminora.jpg")} sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1180px) 45vw, 530px" width="1600" height="1000" loading="lazy" decoding="async"
+                  alt="The public Luminora website introducing Wendy, with the headline A more playful way to win at life." />
+              </div>
+              <figcaption>Wendy on Luminora’s public website. Character and artwork by the Luminora team.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <div class="case-section">
-          <h2>Load, update, and talk only when it helps the user</h2>
+        <section class="case-section" aria-labelledby="mirror-customization">
+          <h2 id="mirror-customization">Picking up where you left off</h2>
           <p>
-            Startup does only what each moment needs. Signed-out visitors get a
-            sign-in splash and download no 3D assets. Returning visitors see
-            progress from the first paint while the scene preloads underneath,
-            and the 3D runtime loads as its own chunk, kept out of the entry
-            bundle.
+            I built cross-device sync for the applied Lumie look and the player’s saved
+            themes. A device can be offline or holding older data. Each save carries a
+            revision, so a stale device can reload and replay pending changes against
+            the current record. The app keeps unsent edits in an account-scoped cache.
           </p>
           <p>
-            Updates wait their turn. I switched the service worker from silent
-            updates to a prompt that appears only after sign-in, so a new release
-            never reloads someone partway through onboarding.
-          </p>
-          <p>
-            I moved chat onto the AI service's authenticated WebSocket, and in
-            Luminora's companion chat app I hardened the same connection:
-            reconnecting on token refresh with backoff, discarding stale sockets,
-            and restoring the conversation after a drop. Speech bubbles follow
-            the character so text stays readable over a moving scene, and
-            layouts were tuned for touch.
+            Revision checks also preserve useful changes from both devices. For example,
+            a rename can be replayed without discarding a separate palette edit.
+            Older device-only themes import when the player chooses to bring them over.
           </p>
 
           <figure class="lm-fig">
             <div class="lm-arch">
-              <p class="lm-legend">Labels show my involvement: <b>built</b> means I built or own it, <b>contributed</b> means I built parts of it, <b>team</b> means other engineers own it.</p>
-              <ul class="lm-layer" aria-label="Clients">
-                <li><strong>Desktop browser</strong><span>same app, same account</span></li>
-                <li><strong>Phone, installed PWA</strong><span>same app, same account</span></li>
-              </ul>
-              <ul class="lm-layer lm-layer-app" aria-label="Active Mirror client application">
-                <li><strong>Active Mirror</strong><span>React · TypeScript · Zustand · React Three Fiber</span><span class="lm-own">contributed</span></li>
-                <li><strong>Startup, sign-in, updates</strong><span>splash · auth entry · update prompt</span><span class="lm-own">built</span></li>
-                <li><strong>Customization sync</strong><span>revisioned saves · lifecycle refresh</span><span class="lm-own">built</span></li>
+              <ul class="lm-layer lm-layer-app" role="list" aria-label="Client responsibilities">
+                <li><strong>Conversation UI</strong><span>Composer and voice feedback. My implementation within a shared client.</span></li>
+                <li><strong>Character and stage</strong><span>Real-time 3D rendering and character behavior. Team work.</span></li>
               </ul>
               <div class="lm-split">
                 <div>
-                  <p class="lm-link">WebSocket · signed-in session</p>
-                  <ul class="lm-layer" aria-label="AI services">
-                    <li><strong>Aelora orchestration</strong><span>persona, memory, tools</span><span class="lm-own">team</span></li>
-                    <li><strong>Google Gemini</strong><span>model calls from Aelora</span><span class="lm-own">team</span></li>
+                  <p class="lm-link">Conversation over WebSocket</p>
+                  <ul class="lm-layer" role="list" aria-label="Conversation service">
+                    <li><strong>Aelora</strong><span>Streaming replies, voice, and dialogue orchestration. Team work.</span></li>
                   </ul>
                 </div>
                 <div>
-                  <p class="lm-link">HTTPS · signed-in session</p>
-                  <ul class="lm-layer" aria-label="Supabase services">
-                    <li><strong>Supabase Auth</strong><span>one session for both paths</span><span class="lm-own">team</span></li>
-                    <li><strong>Edge Functions</strong><span>customization save and load</span><span class="lm-own">contributed</span></li>
-                    <li><strong>PostgreSQL</strong><span>row-level security</span><span class="lm-own">contributed</span></li>
+                  <p class="lm-link">Signed-in persistence</p>
+                  <ul class="lm-layer" role="list" aria-label="Account customization">
+                    <li><strong>Supabase</strong><span>Applied appearance and saved themes. I built the revisioned sync paths.</span></li>
                   </ul>
                 </div>
               </div>
             </div>
-            <figcaption>fig 1. Simplified architecture. The client holds no service secrets; both paths authenticate with the user's session.</figcaption>
+            <figcaption>Conversation and appearance have separate data paths in the shared application.</figcaption>
           </figure>
-        </div>
+        </section>
 
-        <div class="case-section">
-          <h2>Deep dive: customization that follows you across devices</h2>
-          <p>
-            <strong>The problem.</strong> Players dress and recolor their Lumie,
-            and those choices lived in browser storage. Moving them to the account
-            exposed the harder problem: two devices can edit the same record, a
-            phone left open holds stale state, and a naive save either overwrites
-            newer work or reports a conflict that isn't real.
-          </p>
-          <p>
-            <strong>The approach.</strong> Each save carries a revision number,
-            so a device holding older data can't overwrite a newer edit. Local
-            edits are batched and kept in an account-scoped cache until they land.
-            When the app returns to the foreground or reconnects, it reloads the
-            latest look, then retries its own pending edits against that revision.
-          </p>
-          <p>
-            I chose revisions over last-write-wins because here the latest write
-            is often a stale tab waking up. A revision check turns that case into
-            a reload and retry instead of silent data loss.
-          </p>
-          <p>
-            Two details mattered. The saved format changed while older clients
-            were still in use, so records upgrade on their next successful save
-            rather than through a bulk migration. And startup had been writing
-            default colors into player records, which created false conflicts.
-            Keeping defaults out of saved data removed them.
-          </p>
-          <!-- TODO(kham): short screen recording: change a look on desktop,
-               bring the phone app to the foreground, watch it update. -->
-        </div>
-
-        <div class="case-section">
-          <h2>Results and verification</h2>
-          <p>
-            The work shipped as a series of small pull requests, each safe to
-            release on its own. The theme-sync change reports 126 passing targeted
-            tests, a clean typecheck and lint, and local PostgreSQL checks of
-            access rules and concurrent saves. Earlier changes tested the server
-            function against both data formats, authentication, stale saves, and
-            the revision race.
-          </p>
-          <p>
-            Everything is merged. Rollout requires database and server-function
-            deploys ahead of the app, and I haven't verified production
-            deployment, so I don't claim it here.
-          </p>
-        </div>
+        <section class="case-section mirror-technical" aria-labelledby="mirror-engineering">
+          <h2 id="mirror-engineering">Engineering details</h2>
+          <details>
+            <summary>Startup and updates</summary>
+            <p>
+              In my startup changes, cold sign-in waited for a session before scene preload.
+              Returning sessions could display progress from the first paint. I changed the
+              service-worker update flow to offer an update after sign-in and startup,
+              so a waiting release would leave the active session in place until the
+              player chose to reload.
+            </p>
+          </details>
+          <details>
+            <summary>Real-time UI and the design system</summary>
+            <p>
+              The React client shares one browser tab with a real-time 3D scene and
+              streaming conversation transport. The team’s renderer uses WebGPU with
+              a WebGL 2 fallback. Active Mirror imports Forma’s published packages
+              for shared UI and keeps its product-specific controls and transport in the app.
+              <a href="/work/luminora/forma">Read the Forma design system case study</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Save conflicts, offline edits, and rollout</summary>
+            <p>
+              An older tab can wake up with stale appearance data. A revision check
+              turns that case into a refetch and retry. Tests cover stale revisions,
+              edits made while offline, account changes, and a rename overlapping a palette
+              change. The sync work merged in the application repository. Production
+              rollout requires the corresponding backend deployment.
+            </p>
+          </details>
+        </section>
 
         <div class="case-footer-nav lm-pager">
           <ch-button class="kh-btn-ghost" href="/work/luminora">← Luminora overview</ch-button>
-          <a class="case-link" href="/work/luminora/forma">Next case study: Forma →</a>
+          <a class="case-link" href="/portfolio/design">Design portfolio →</a>
         </div>
       </div>
-    </section>
+    </article>
   </main>
 </Base>
+
+<style>
+  .active-mirror-wrap {
+    padding-block: clamp(2rem, 5vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+
+  .active-mirror-head {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .active-mirror-head h1 {
+    font-size: var(--step-4);
+    margin: 0;
+  }
+
+  .active-mirror-intro {
+    max-width: var(--measure);
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+  }
+
+  .active-mirror-wrap > .case-section {
+    padding-block: 0;
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .active-mirror-wrap > .case-section h2 {
+    font-size: var(--step-3);
+  }
+
+  .mirror-composer-shot img,
+  .mirror-ownership .shot img {
+    height: auto;
+  }
+
+  .mirror-notes,
+  .mirror-ownership {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem clamp(1.5rem, 4vw, 3rem);
+    margin-top: 1.5rem;
+  }
+
+  .mirror-notes > div,
+  .mirror-states li,
+  .mirror-credit > div {
+    border-block-start: var(--border-w) solid var(--line);
+    padding-block: 0.85rem;
+  }
+
+  .mirror-notes h3,
+  .mirror-states h3 {
+    margin: 0 0 0.35rem;
+    font-size: var(--step-1);
+  }
+
+  .mirror-notes p,
+  .mirror-states p {
+    margin: 0;
+  }
+
+  .mirror-states {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem clamp(0.8rem, 3vw, 1.75rem);
+    list-style: none;
+    margin: 1.25rem 0 0.85rem;
+    padding: 0;
+  }
+
+  .mirror-credit,
+  .mirror-ownership .shot {
+    margin: 0;
+  }
+
+  .mirror-credit dt {
+    font-weight: 600;
+  }
+
+  .mirror-credit dd {
+    color: var(--muted);
+    margin: 0.35rem 0 0;
+  }
+
+  .mirror-technical details {
+    border-bottom: var(--border-w) solid var(--line);
+  }
+
+  .mirror-technical details[open] {
+    padding-bottom: 1rem;
+  }
+
+  .mirror-technical summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: 0.85rem;
+  }
+
+  .mirror-technical summary:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 720px) {
+    .mirror-notes,
+    .mirror-ownership {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mirror-states {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 380px) {
+    .mirror-states {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

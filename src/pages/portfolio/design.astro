@@ -1,0 +1,214 @@
+---
+import { responsiveSrcset } from "../../lib/responsive-images";
+import Base from "../../layouts/Base.astro";
+import CollectionIntro from "../../components/CollectionIntro.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { projects } from "../../data/projects";
+
+const title = "Design, Engineering & Creative Technology";
+const description = "A selection of my work exploring digital experiences, interaction design, design systems, and creative technology. I work at the intersection of design and engineering, turning ideas into functional products and building systems that help teams create better experiences.";
+const featured = [projects.athletic, projects.forma, projects.recipeRoom, projects.activeMirror];
+const additional = [projects.coreAI, projects.charm, projects.edgeAndFast, projects.xbox];
+---
+
+<Base title={`${title} · Kham Udom`} description={description}>
+  <style slot="head" is:inline>
+    @media (prefers-reduced-motion: no-preference) {
+      #main {
+        --portfolio-entrance-duration: 440ms;
+      }
+
+      #main > .collection-intro,
+      #main [data-entrance] {
+        animation: portfolio-rise-in var(--portfolio-entrance-duration) cubic-bezier(0.35, 0, 0.2, 1) backwards;
+        animation-delay: calc(var(--entrance-step, 0) * var(--portfolio-entrance-duration));
+      }
+
+      #main [data-entrance]:is(:focus-within, :target, :has(:target)) {
+        animation: none;
+      }
+
+      @keyframes portfolio-rise-in {
+        from {
+          opacity: 0;
+          transform: translateY(2.25rem);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+  </style>
+  <main id="main" tabindex="-1">
+    <CollectionIntro title={title} description={description} label="Design portfolio" />
+
+    <section class="band collection-work" aria-labelledby="featured-title">
+      <div class="wrap">
+        <h2 class="band-title" id="featured-title" data-entrance style="--entrance-step: 1">Featured case studies</h2>
+        {featured.map(({ title, href, disciplines, summary, image }, index) => (
+          <article
+            class:list={["feature-band", { "feature-band-flip": index === 2, "text-feature": !image }]}
+            data-entrance
+            style={`--entrance-step: ${index + 2}`}
+          >
+            <div class="feature-band-copy">
+              <h3>{title}</h3>
+              <p class="cap project-disciplines">{disciplines.join(" · ")}</p>
+              <p class="lede-sm project-summary">{summary}</p>
+              <a class="project-link" href={href}>
+                Read about {title} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            {image ? (
+              <figure class="project-figure">
+                <div class="feature-band-media">
+                  <img
+                    src={image.src}
+                    srcset={responsiveSrcset(image.src)}
+                    sizes="(max-width: 900px) calc(100vw - 2.5rem), (max-width: 1180px) 48vw, 570px"
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </div>
+                {image.caption && <figcaption>{image.caption}</figcaption>}
+              </figure>
+            ) : null}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="band additional-work"
+      aria-labelledby="additional-title"
+      data-entrance
+      style={`--entrance-step: ${featured.length + 2}`}
+    >
+      <div class="wrap">
+        <h2 class="band-title" id="additional-title">More professional work</h2>
+        <ul class="additional-index" role="list">
+          {additional.map(({ title, href, summary }) => (
+            <li>
+              <a href={href}>{title} <span aria-hidden="true">→</span></a>
+              <p class="lede-sm">{summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>
+
+<style>
+  .collection-work,
+  .additional-work {
+    padding-block: 0 clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .band-title {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .feature-band {
+    align-items: start;
+    border-block-start: var(--border-w) solid var(--line);
+    padding-block: clamp(1.75rem, 5vw, 3rem);
+  }
+
+  .feature-band:last-child {
+    border-block-end: var(--border-w) solid var(--line);
+  }
+
+  .feature-band h3 {
+    font-size: var(--step-3);
+  }
+
+  .project-disciplines,
+  figcaption {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .project-disciplines {
+    max-width: 46ch;
+  }
+
+  .project-link {
+    font-size: var(--step--1);
+    align-self: start;
+  }
+
+  @media (min-width: 901px) {
+    .feature-band-flip .project-figure {
+      order: -1;
+    }
+
+    .text-feature .feature-band-copy {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      column-gap: inherit;
+    }
+
+    .text-feature .project-summary {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .text-feature .project-link {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  .project-figure {
+    margin: 0;
+  }
+
+  .feature-band-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 0.55rem;
+    font-size: var(--step--1);
+  }
+
+  .additional-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 5vw, 4rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .additional-index li {
+    border-block-start: var(--border-w) solid var(--line);
+    padding-block: 1.25rem;
+  }
+
+  .additional-index p {
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .feature-band {
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .additional-index {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

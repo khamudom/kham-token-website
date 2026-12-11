@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
 
 const article = "https://commandline.microsoft.com/design-product-simplicity-seamless-ux-ui-agentic-ai-azure-developer-services-foundry/";
 const repository = "https://github.com/vuxhub/vsc-ui-react";
@@ -12,14 +13,10 @@ const marketplace = "https://marketplace.visualstudio.com/items?itemName=ms-wind
   title="Microsoft CoreAI · Kham Udom"
   description="My work on an internal Azure design system and the open-source React components behind the Foundry Toolkit’s VS Code UI."
 >
-  <main id="main">
+  <main id="main" tabindex="-1">
     <article class="case-page" aria-labelledby="coreai-title">
       <div class="wrap coreai-wrap">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">coreai</ch-breadcrumb-item>
-        </ch-breadcrumb>
+        <Breadcrumb current="coreai" />
 
         <header class="case-head">
           <div>
@@ -160,7 +157,7 @@ const marketplace = "https://marketplace.visualstudio.com/items?itemName=ms-wind
         </section>
 
         <div class="case-footer-nav">
-          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+          <ch-button class="kh-btn-ghost" href="/portfolio/design">← Back to all work</ch-button>
         </div>
       </div>
     </article>

@@ -82,14 +82,10 @@ function trapFocusables(pane: HTMLElement): HTMLElement[] {
   if (closeBtn) list.push(closeBtn);
 
   pane
-    .querySelectorAll<HTMLElement>('ch-radio, input[type="range"], ch-button, button, a[href]')
+    .querySelectorAll<HTMLElement>('ch-radio[tabindex="0"], input[type="range"], ch-button, button, a[href]')
     .forEach((el) => list.push(el));
 
   return list.filter(isVisibleFocusable);
-}
-
-function focusTrapTarget(el: HTMLElement): void {
-  el.focus({ preventScroll: true });
 }
 
 function makeCaptionUpdater(tokens: TokenState): () => void {
@@ -229,7 +225,7 @@ export function initTokenPanel(): void {
   syncTriggers();
   new MutationObserver(syncTriggers).observe(pane, { attributes: true, attributeFilter: ['open'] });
 
-  /* Trap is active only while the drawer is fully open. */
+  /* Start trapping focus as soon as the native dialog opens. */
   let trapActive = false;
   let closeWithKeyboard = false;
   let keyActivated = false;
@@ -263,10 +259,10 @@ export function initTokenPanel(): void {
     demoteDialogShell();
     trapActive = true;
     const first = trapFocusables(pane)[0];
-    if (first) focusTrapTarget(first);
+    if (first) first.focus();
   }
 
-  pane.addEventListener('dialog-after-show', () => {
+  pane.addEventListener('dialog-show', () => {
     syncThemeRadios();
     activateFocusTrap();
   });
@@ -328,7 +324,7 @@ export function initTokenPanel(): void {
       let index = focusables.findIndex(
         (el) => el === active || el.contains(active) || !!el.shadowRoot?.contains(active),
       );
-      if (index < 0) index = 0;
+      if (index < 0) index = event.shiftKey ? 0 : -1;
 
       const next = event.shiftKey
         ? focusables[(index - 1 + focusables.length) % focusables.length]!
@@ -336,7 +332,7 @@ export function initTokenPanel(): void {
 
       event.preventDefault();
       event.stopPropagation();
-      focusTrapTarget(next);
+      next.focus();
     },
     true,
   );
@@ -361,13 +357,13 @@ export function initTokenPanel(): void {
           (target.localName === 'dialog' || target.part?.contains('dialog-base'))
         ) {
           const first = trapFocusables(pane)[0];
-          if (first) focusTrapTarget(first);
+          if (first) first.focus();
         }
         return;
       }
 
       const fallback = trapFocusables(pane)[0];
-      if (fallback) focusTrapTarget(fallback);
+      if (fallback) fallback.focus();
     },
     true,
   );

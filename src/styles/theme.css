@@ -347,7 +347,3 @@ ch-badge {
   font-family: var(--font-mono);
   font-size: var(--cap-sm);
 }
-ch-breadcrumb {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-}

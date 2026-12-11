@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
 import "../../styles/luminora.css";
 
 const charmRepo = "https://github.com/charm-ux/core";
@@ -12,14 +13,10 @@ const portfolioSource = `${portfolioRepo}/blob/main`;
   title="Charm UX · Kham Udom"
   description="My work on Charm UX, an open-source library of accessible Lit Web Components and design token utilities."
 >
-  <main id="main">
+  <main id="main" tabindex="-1">
     <article class="case-page" id="case-charm" aria-labelledby="charm-title">
       <div class="wrap charm-wrap">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">charm</ch-breadcrumb-item>
-        </ch-breadcrumb>
+        <Breadcrumb current="charm" />
 
         <header class="case-head">
           <div>
@@ -133,12 +130,16 @@ const portfolioSource = `${portfolioRepo}/blob/main`;
         </section>
 
         <div class="case-footer-nav">
-          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+          <ch-button class="kh-btn-ghost" href="/portfolio/design">← Back to all work</ch-button>
         </div>
       </div>
     </article>
   </main>
 </Base>
+
+<script>
+  import "@charm-ux/core/dist/components/card/index.js";
+</script>
 
 <style>
   .case-page {
@@ -153,6 +154,16 @@ const portfolioSource = `${portfolioRepo}/blob/main`;
   }
   .charm-context {
     margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  @media (min-width: 75rem) {
+    .charm-wrap .case-head > div {
+      width: 100%;
+    }
+
+    .charm-wrap .lm-facts {
+      justify-content: space-between;
+      column-gap: 0.75rem;
+    }
   }
   .charm-demo-card {
     display: block;

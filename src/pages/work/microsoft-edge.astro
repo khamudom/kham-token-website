@@ -1,5 +1,7 @@
 ---
+import { responsiveSrcset } from "../../lib/responsive-images";
 import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
 import "../../styles/luminora.css";
 
 const fastRepository = "https://github.com/microsoft/fast";
@@ -11,14 +13,10 @@ const edgeReleaseNotes = "https://learn.microsoft.com/en-us/microsoft-edge/devto
   title="Microsoft Edge & FAST · Kham Udom"
   description="I built reusable Web Components for Microsoft Edge, prototyped Vertical Tabs motion, and improved high-contrast support in FAST, Fluent UI, and Chromium DevTools."
 >
-  <main id="main">
+  <main id="main" tabindex="-1">
     <article class="case-page" id="case-edge" aria-labelledby="edge-title">
       <div class="wrap edge-wrap">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">microsoft edge &amp; fast</ch-breadcrumb-item>
-        </ch-breadcrumb>
+        <Breadcrumb current="microsoft edge & fast" />
 
         <header class="case-head">
           <div>
@@ -37,7 +35,7 @@ const edgeReleaseNotes = "https://learn.microsoft.com/en-us/microsoft-edge/devto
         <div class="edge-grid edge-intro">
           <figure class="shot">
             <div class="media-frame">
-              <img src="/images/edge-shopping.jpg" width="892" height="908"
+              <img src="/images/edge-shopping.jpg" srcset={responsiveSrcset("/images/edge-shopping.jpg")} sizes="(max-width: 620px) calc(100vw - 2.5rem), (max-width: 1180px) 45vw, 535px" width="892" height="908"
                 alt="Microsoft Edge Shopping flyout showing 15 coupons found on a Dell retail page." />
             </div>
             <figcaption>The Edge Shopping coupon component in the browser.</figcaption>
@@ -265,7 +263,7 @@ const edgeReleaseNotes = "https://learn.microsoft.com/en-us/microsoft-edge/devto
         </section>
 
         <div class="case-footer-nav">
-          <ch-button class="kh-btn-ghost" href="/#work">← Back to all work</ch-button>
+          <ch-button class="kh-btn-ghost" href="/portfolio/design">← Back to all work</ch-button>
         </div>
       </div>
     </article>

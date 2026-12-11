@@ -1,167 +1,253 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import FormaSpecimens from "../../../components/FormaSpecimens.astro";
 import "../../../styles/luminora.css";
+import "../../../styles/forma-case.css";
+
+const storybook = "https://luminora-app.github.io/Luminora-Forma/";
+const story = (id: string) => `${storybook}?path=/story/${id}`;
+const themes = [
+  { name: "Light", image: "light", detail: "Pale canvas with dark text and a red speech bubble." },
+  { name: "Dark", image: "dark", detail: "Near-black canvas with light text and the same red speech bubble." },
+  { name: "Contrast", image: "contrast", detail: "White canvas with dark ink and stronger outlines." },
+];
+const packages = [
+  ["@luminora/forma-tokens", "Theme CSS, typed token names, and machine-readable metadata."],
+  ["@luminora/forma", "Foundational React components, including Button, Progress, Card, and HudPanel."],
+  ["@luminora/forma-ai", "Conversation and agent components, plus presentational state helpers."],
+];
 ---
 
 <Base
-  title="Forma · Luminora · Kham Udom"
-  description="Forma case study: a design system for humans and AI agents, with canonical tokens, accessible React components, Storybook, and Figma interoperability."
+  title="Luminora Forma · Design System · Kham Udom"
+  description="How I built Luminora Forma to share visual foundations, accessible React components, and AI interaction patterns across Storybook, Figma, and production software."
 >
-  <main id="main">
-    <section class="case-page" id="case-forma" aria-label="Case study: Forma">
-      <div class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4rem);">
-        <ch-breadcrumb label="Breadcrumb">
-          <ch-breadcrumb-item href="/">kham.udom</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/#work">work</ch-breadcrumb-item>
-          <ch-breadcrumb-item href="/work/luminora">luminora</ch-breadcrumb-item>
-          <ch-breadcrumb-item current="page">forma</ch-breadcrumb-item>
-        </ch-breadcrumb>
+  <main id="main" tabindex="-1" class="forma-case">
+    <div class="wrap forma-wrap">
+      <Breadcrumb current="forma" parent={{ label: "luminora", href: "/work/luminora" }} />
 
-        <div class="case-head">
+      <header class="forma-hero">
+        <div>
+          <h1>Luminora Forma</h1>
+          <p class="lm-subtitle">A shared design system for designers, engineers, and AI agents.</p>
+          <p class="forma-intro">
+            Luminora’s web apps grew with their own tokens and UI primitives. I started Forma
+            to give the team one visual and interaction language, from the way an action is
+            styled to the way an AI response is announced.
+          </p>
+          <dl class="lm-facts forma-facts">
+            <div><dt>Role</dt><dd>Creator and primary author</dd></div>
+            <div><dt>Disciplines</dt><dd>Design systems, UX engineering, accessibility, developer experience</dd></div>
+            <div><dt>Tools</dt><dd>React, TypeScript, Storybook, Figma, MCP</dd></div>
+            <div><dt>Status</dt><dd>Published React packages, Figma sandbox in review</dd></div>
+          </dl>
+        </div>
+        <figure class="lm-fig forma-figure">
+          <img src="/images/forma/hud.webp" width="1136" height="992" alt="Forma’s Quests panel layers progress cards behind a handwritten Lumie speech bubble, with a lime primary suggestion and two dark secondary suggestions." fetchpriority="high" />
+          <figcaption>A Storybook demonstration of the Lumie HUD, with sample quests and suggested replies.</figcaption>
+        </figure>
+      </header>
+
+      <nav class="forma-jump" aria-label="On this page">
+        <a href="#foundations">Foundations</a>
+        <a href="#button">Button</a>
+        <a href="#themes">Themes</a>
+        <a href="#figma">Figma</a>
+        <a href="#conversation">AI patterns</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#engineering">Engineering</a>
+      </nav>
+
+      <FormaSpecimens buttonStory={story("foundations-button--default")} typographyStory={story("tokens-typography--default")} />
+
+      <section class="case-section forma-section" id="themes" aria-labelledby="themes-title">
+        <h2 id="themes-title">One conversation, three themes</h2>
+        <p>
+          Light and Dark change the canvas, ink, and surface treatments while the speech red
+          stays recognizable. Contrast switches to opaque surfaces, removes shadows and glass
+          filters, and raises the focus outline from 2 px to 3 px.
+        </p>
+        <div class="forma-theme-grid">
+          {themes.map(({ name, image, detail }) => (
+            <figure class="lm-fig forma-figure">
+              <img src={`/images/forma/conversation-${image}.webp`} width="800" height="536" alt={detail} loading="lazy" decoding="async" />
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="forma-note">
+          The same Storybook story supplies all three renders. Its example combines Lumie
+          speech, quest progress, and icon controls. <a href={story("conversation-conversation--default")}>Try the conversation and switch themes in Storybook</a>.
+        </p>
+        <p>
+          Native controls carry keyboard behavior. Forma adds a visible outline and halo and
+          responds to the operating system’s reduced-motion preference. Storybook also offers a
+          reduced-motion switch for reviewing near-zero transitions and suppressed loops.
+        </p>
+      </section>
+
+      <section class="case-section forma-section" id="figma" aria-labelledby="figma-title">
+        <h2 id="figma-title">From token roles to editable Figma components</h2>
+        <p>
+          I built a deterministic projection from Forma’s canonical tokens to Figma variable
+          collections and aliases. The token tool previews changes, validates the plan, and
+          requires human approval of the plan and target before applying it. The production
+          library is excluded by default.
+        </p>
+        <div class="forma-figma-grid">
           <div>
-            <h1 tabindex="-1" class="case-title">Forma</h1>
-            <p class="lm-subtitle">A design system for humans and AI agents.</p>
-            <dl class="lm-facts">
-              <div><dt>Role</dt><dd>Creator and primary author</dd></div>
-              <div><dt>Disciplines</dt><dd>Design engineering · Developer experience</dd></div>
-              <div><dt>Stack</dt><dd>Design tokens, React, TypeScript, Storybook, Figma, MCP</dd></div>
-            </dl>
+            <figure class="lm-fig forma-figure">
+              <img src="/images/forma/figma-modes.webp" width="688" height="221" alt="Figma sandbox frame comparing the surface/base variable in Light, Dark, and Contrast modes." loading="lazy" decoding="async" />
+              <figcaption>Native variable modes in the interoperability sandbox.</figcaption>
+            </figure>
+            <p>
+              The sandbox proof exercised sync, update, and restore across 12 collections,
+              159 variables, and 130 native alias assignments. The final plan reported zero
+              mutations or conflicts.
+            </p>
+            <p>
+              The sandbox Button starter lays out Variant, Size, and Disabled combinations.
+              A separate Button Code Connect mapping maps those Figma properties to React props.
+              The authoring guide documents a workflow for reviewing components and assembling
+              reusable patterns from instances.
+            </p>
           </div>
-        </div>
-
-        <div class="case-section" style="margin-top: 2rem;">
-          <h2>Why I created Forma</h2>
-          <p>
-            Before Forma, each Luminora web app kept its own tokens and
-            primitives, partly from my own earlier work. Three kinds of consumers
-            were about to depend on one system: designers in Figma, engineers in
-            React, and AI coding agents, which copy whatever pattern is closest to
-            hand. I started Forma to give all three one source of truth.
-          </p>
-          <!-- TODO(kham): Storybook screenshot, conversation components in
-               light, dark, and contrast. See the asset list. -->
-        </div>
-
-        <div class="case-section">
-          <h2>One system, three kinds of reader</h2>
-          <p>
-            A design system usually serves people who can ask questions. Agents
-            can't. Rules that live in someone's head get ignored, and every
-            generated change adds drift. Forma had to be explicit enough for a
-            machine to follow and still pleasant for designers and engineers to
-            use.
-          </p>
-        </div>
-
-        <div class="case-section">
-          <h2>Everything derives from the tokens</h2>
-          <p>
-            One canonical token file is the only thing people edit. A generator
-            produces the light, dark, and high-contrast themes, a typed catalog,
-            machine-readable metadata, and Figma variables. Builds fail if any
-            output is stale, so there is never a second catalog to reconcile.
-          </p>
-
-          <figure class="lm-fig">
-            <ol class="lm-pipeline" aria-label="How Forma's outputs derive from one token source">
-              <li>
-                <p class="lm-stage">source</p>
-                <ul class="lm-nodes">
-                  <li><strong>Canonical tokens</strong><span>the only file people edit</span></li>
-                </ul>
-              </li>
-              <li>
-                <p class="lm-stage">generated</p>
-                <ul class="lm-nodes">
-                  <li><strong>Themes</strong><span>light · dark · high contrast</span></li>
-                  <li><strong>Typed catalog</strong><span>TypeScript token names</span></li>
-                  <li><strong>Token metadata</strong><span>intent, usage rules, contrast pairings</span></li>
-                  <li><strong>Figma variables</strong><span>collections and aliases</span></li>
-                </ul>
-              </li>
-              <li>
-                <p class="lm-stage">consumed by</p>
-                <ul class="lm-nodes">
-                  <li><strong>Designers</strong><span>Figma variables · native components · Code Connect</span></li>
-                  <li><strong>Engineers</strong><span>React packages · Storybook</span></li>
-                  <li><strong>AI agents</strong><span>metadata · consumer contract · Storybook MCP</span></li>
-                  <li><strong>Apps</strong><span>Active Mirror, through packaged releases</span></li>
-                </ul>
-              </li>
-            </ol>
-            <figcaption>fig 1. Designers, engineers, and agents read the same source. Everything to the right of the tokens is generated or derived.</figcaption>
+          <figure class="lm-fig forma-figure">
+            <a class="forma-image-link" href="/images/forma/figma-button.webp">
+              <img src="/images/forma/figma-button.webp" width="1392" height="1248" alt="Open the full-size Figma Button starter matrix, with six size columns and enabled and disabled rows for five visual variants." loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Designer Starter frame from the Figma sandbox. Select the image to inspect it at full size.</figcaption>
           </figure>
-
-          <p style="margin-top: 1.75rem;">
-            Components have typed props and callbacks and no knowledge of the
-            backend, so they're testable in isolation and portable between apps.
-            A dedicated package covers the states AI products tend to improvise:
-            streaming, thinking, tool execution, agent status, errors, and action
-            approval. Each has its own accessibility rules, such as throttled
-            streaming announcements and errors that alert without moving focus.
-          </p>
-          <p>
-            Agents get the same rules in a form they can parse: token metadata
-            with intent and required contrast pairings, a portable consumer
-            contract, and Storybook's MCP server for querying components. The
-            metadata enforces nothing on its own; tooling and instructions have to
-            apply it.
-          </p>
         </div>
+        <p class="forma-note">
+          The sandbox demonstrates the workflow. Library publication and pattern review are
+          separate steps. CSS effects such as live backdrop filters and motion require review
+          in the browser.
+        </p>
+      </section>
 
-        <div class="case-section">
-          <h2>Deep dive: Figma and code from the same source</h2>
-          <p>
-            Code Connect links Forma's Figma components to their React
-            implementations, so designers and engineers see the same component
-            API. For variables, a deterministic projection turns the tokens into
-            Figma collections. A sync tool plans each change, validates the plan,
-            and writes through the official Figma MCP server only after a person
-            approves both the plan and the target file. The production library is
-            refused by default.
-          </p>
-          <p>
-            I ran it end to end in a disposable sandbox file: 12 collections, 159
-            variables, and 130 native aliases, then a controlled update and
-            restore that ended with nothing left to change. Those figures describe
-            the sandbox, not production adoption.
-          </p>
-          <p>
-            The same approach extends to components. A designer quickstart, an
-            authoring contract, and an agent skill let an agent build native Figma
-            components from Forma through MCP. A ten-variant Button set built in
-            the sandbox had its variable bindings read back to confirm them. It's
-            a starting point awaiting design review, and choosing a production
-            library strategy comes next.
-          </p>
-          <!-- TODO(kham): Figma screenshots: the variable collections panel and
-               the sandbox Button component set. -->
+      <section class="case-section forma-section" id="conversation" aria-labelledby="conversation-title">
+        <h2 id="conversation-title">Make AI activity legible</h2>
+        <p>
+          The HUD above pairs a spoken line with suggested replies, while the quest content
+          stays in view. The AI package also covers stages that need their own feedback,
+          from streaming a reply to asking permission for an action.
+        </p>
+        <div class="forma-ai-grid">
+          <figure class="lm-fig forma-figure">
+            <img src="/images/forma/action-approval.webp" width="1360" height="514" alt="A sample action asks to send Ada a note about Thursday and offers Approve and Not now." loading="lazy" decoding="async" />
+            <figcaption>ActionApproval in Storybook with simulated data. <a href={story("conversation-actionapproval--default")}>Open the approval demo</a>.</figcaption>
+          </figure>
+          <dl class="forma-patterns">
+            <div><dt>StreamingText</dt><dd>Displays the reply as it arrives and throttles polite screen-reader announcements.</dd></div>
+            <div><dt>ToolExecutionProgress</dt><dd>Gives background work a visible label and announces changes through a polite live region.</dd></div>
+            <div><dt>ActionApproval</dt><dd>Explains the proposed action and exposes separate approve and dismiss callbacks.</dd></div>
+            <div><dt>AIErrorState</dt><dd>Announces errors through an alert and provides retry or dismiss actions without taking focus.</dd></div>
+          </dl>
         </div>
+      </section>
 
-        <div class="case-section">
-          <h2>Results and verification</h2>
-          <p>
-            Every change runs typecheck, lint with accessibility rules, unit tests
-            with Testing Library, and Playwright suites that open Storybook stories
-            in all three themes, measure rendered contrast against WCAG AA, and
-            run axe-core. A consumer check installs the packaged libraries into a
-            throwaway app to catch packaging mistakes. When the foundations landed,
-            119 unit, 40 accessibility, and 21 browser token tests passed.
-            Automated checks aren't a conformance audit, and I don't present them
-            as one.
-          </p>
-          <p>
-            Forma reaches Active Mirror as packaged releases. A merge to main
-            builds the libraries and opens a pull request on the app, and an
-            engineer reviews and merges it.
-          </p>
-        </div>
+      <section class="case-section forma-section" id="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">One source for designers, engineers, and agents</h2>
+        <p>
+          I implemented the shared token source, component packages, and tooling around them.
+          Earlier Luminora product UI informed the work. The shared system gives designers,
+          engineers, and agents a place to check the same roles and component contracts.
+        </p>
+        <figure class="lm-fig">
+          <ol class="lm-pipeline" role="list" aria-label="Forma’s workflow from source tokens to its consumers">
+            <li>
+              <p class="lm-stage">Source</p>
+              <ul class="lm-nodes" role="list">
+                <li><strong>Canonical tokens</strong><span>Color roles, type, layout, focus, and motion in one authored file.</span></li>
+              </ul>
+            </li>
+            <li>
+              <p class="lm-stage">Generated and built</p>
+              <ul class="lm-nodes" role="list">
+                <li><strong>Figma projection</strong><span>Collections and aliases applied through a reviewed sync.</span></li>
+                <li><strong>React and Storybook</strong><span>Typed components use generated CSS and are documented in the catalog.</span></li>
+                <li><strong>Metadata and packages</strong><span>Token intent, contrast pairings, and npm release artifacts.</span></li>
+              </ul>
+            </li>
+            <li>
+              <p class="lm-stage">Consumers</p>
+              <ul class="lm-nodes" role="list">
+                <li><strong>Designers</strong><span>Variable modes and editable sandbox components.</span></li>
+                <li><strong>Engineers and apps</strong><span>Storybook examples and npm imports. Active Mirror uses packaged Forma.</span></li>
+                <li><strong>AI agents</strong><span>Consumer guide, authoring skills, and Storybook MCP documentation.</span></li>
+              </ul>
+            </li>
+          </ol>
+          <figcaption>The token generator supplies the outputs. Review gates govern Figma changes and package publication.</figcaption>
+        </figure>
+      </section>
 
-        <div class="case-footer-nav lm-pager">
-          <ch-button class="kh-btn-ghost" href="/work/luminora">← Luminora overview</ch-button>
-          <a class="case-link" href="/work/luminora/active-mirror">Next case study: Active Mirror →</a>
+      <section class="case-section forma-section" id="engineering" aria-labelledby="engineering-title">
+        <h2 id="engineering-title">Engineering the system</h2>
+        <p>
+          Props and callbacks keep the components independent of the product backend.
+          The packages instead share tokens, interaction contracts, and accessibility behavior.
+        </p>
+        <div class="forma-deep-dives">
+          <details>
+            <summary>Packages, tokens, and component APIs</summary>
+            <dl class="forma-packages">
+              {packages.map(([name, role]) => <div><dt><code>{name}</code></dt><dd>{role}</dd></div>)}
+            </dl>
+            <p>
+              Vite builds ESM modules and the build emits TypeScript declarations. Component CSS
+              Modules read semantic custom properties. Imports use package entry points, with
+              React and React DOM as peers. Freshness checks catch stale generated CSS,
+              metadata, and Figma projections.
+            </p>
+          </details>
+          <details>
+            <summary>Figma interoperability and AI guidance</summary>
+            <p>
+              Token sync computes a diff and checks its target before writes. The sandbox
+              verification read back variable identities, modes, and aliases after a controlled
+              update and restore. Native component authoring is a separate, reviewable workflow.
+            </p>
+            <p>
+              The consumer guide and Storybook MCP give agents examples and usage constraints.
+              Token metadata describes required contrast pairings. Tests and review enforce the
+              requirements in rendered components.
+            </p>
+          </details>
+          <details>
+            <summary>Accessibility checks and release verification</summary>
+            <p>
+              CI runs type checking, linting, unit tests, Storybook builds, and Chromium
+              checks using Playwright and axe. Browser tests exercise declared contrast pairings
+              and save focus screenshots for the destructive Button. A separate fixture installs
+              the packed outputs into a fresh Vite app to verify the package entry points.
+              These checks cover specified components and token pairings.
+            </p>
+            <p>
+              Changesets prepares the version updates. A reviewed GitHub Actions release
+              publishes the three packages through npm Trusted Publishing and verifies registry
+              integrity and anonymous installation before recording the release.
+            </p>
+          </details>
         </div>
+      </section>
+
+      <section class="case-section forma-section" id="product" aria-labelledby="product-title">
+        <h2 id="product-title">In use in Active Mirror</h2>
+        <p>
+          The Active Mirror checkout pins the three published Forma packages at 0.1.0.
+          It imports Forma’s theme and layers app CSS on top during the migration.
+          <a href="/work/luminora/active-mirror">Read the Active Mirror case study</a> for the
+          conversation layout and product engineering behind that experience.
+        </p>
+      </section>
+
+      <div class="case-footer-nav lm-pager">
+        <ch-button class="kh-btn-ghost" href="/work/luminora">← Luminora overview</ch-button>
+        <a class="case-link" href="/portfolio/design">Design portfolio →</a>
       </div>
-    </section>
+    </div>
   </main>
 </Base>
