@@ -963,6 +963,8 @@ footer.site {
 /* dialog-body's overflow:auto clips Charm's outer focus ring.
    Scroll the wrapper instead; keep body visible for ring paint. */
 #token-pane::part(dialog-wrapper) {
+  /* Centering pushes the heading above the scroll origin on short screens. */
+  justify-content: flex-start;
   overflow: auto;
 }
 #token-pane::part(dialog-body) {
