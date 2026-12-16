@@ -6,10 +6,10 @@ interface Props {
 const { buttonStory, typographyStory } = Astro.props;
 
 const swatches = [
-  { name: "Canvas", role: "--fm-color-surface-canvas", palette: "canvas", value: "#f6f5fb" },
-  { name: "Primary action", role: "--fm-color-action-primary", palette: "lime", value: "#bdf26a" },
+  { name: "Canvas", role: "--fm-color-surface-canvas", palette: "canvas", value: "#f7f7f4" },
+  { name: "Primary action", role: "--fm-color-action-primary", palette: "orchid", value: "#de5aa8" },
   { name: "Destructive action", role: "--fm-color-action-destructive", palette: "red", value: "#ff2e59" },
-  { name: "Primary ink", role: "--fm-color-text-primary", palette: "neutral", value: "#0e0b1f" },
+  { name: "Primary ink", role: "--fm-color-text-primary", palette: "neutral", value: "#0e0e0e" },
 ];
 const sizes = [["XS", 32], ["SM", 40], ["MD", 44], ["LG", 56], ["XL", 96], ["Wide", 52]];
 const variants = ["Primary", "Default", "Outline", "Glass", "Destructive"];
@@ -18,8 +18,9 @@ const variants = ["Primary", "Default", "Outline", "Glass", "Destructive"];
 <section class="case-section forma-section" id="foundations" aria-labelledby="foundations-title">
   <h2 id="foundations-title">Visual foundations</h2>
   <p>
-    Primitive tokens store palette values and scales. Components use semantic roles, so a palette value
-    can serve a named purpose and change by theme while the component keeps the same contract.
+    The prototype used orchid where Forma used lime. I changed the primary action, focus halo,
+    and success roles together. Buttons, switches, and sliders picked up the new color through
+    those shared roles.
   </p>
   <ul class="forma-swatches" role="list">
     {swatches.map(({ name, role, palette, value }) => (
@@ -34,8 +35,8 @@ const variants = ["Primary", "Default", "Outline", "Glass", "Destructive"];
   <p class="forma-note">Selected Light theme roles and the palette values they reference.</p>
   <div class="forma-foundations-grid">
     <figure class="lm-fig forma-figure">
-      <img src="/images/forma/typography.webp" width="1260" height="1228" alt="Forma’s Storybook type specimen steps from Display Large and Display Medium down through headline, title, body, and label sizes." loading="lazy" decoding="async" />
-      <figcaption>Bricolage Grotesque for display and Inter for body. <a href={typographyStory}>Explore the type scale in Storybook</a>.</figcaption>
+      <img src="/images/forma/typography.webp" width="1160" height="1448" alt="Forma’s Storybook type specimen steps from Display Large and Display Medium to headline, speech, proposal, and title sizes." loading="lazy" decoding="async" />
+      <figcaption>Comfortaa for display, Open Sans for body text, and Clear Doodle for speech. <a href={typographyStory}>Explore the type scale in Storybook</a>.</figcaption>
     </figure>
     <div class="forma-foundation-notes">
       <div>
