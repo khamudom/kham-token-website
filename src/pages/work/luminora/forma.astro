@@ -10,12 +10,12 @@ const story = (id: string) => `${storybook}?path=/story/${id}`;
 const themes = [
   { name: "Light", image: "light", detail: "Pale canvas with dark text and a red speech bubble." },
   { name: "Dark", image: "dark", detail: "Near-black canvas with light text and the same red speech bubble." },
-  { name: "Contrast", image: "contrast", detail: "White canvas with dark ink and stronger outlines." },
+  { name: "Contrast", image: "contrast", detail: "Black canvas, lavender speech bubble, white field outline, and yellow count badge." },
 ];
 const packages = [
   ["@luminora/forma-tokens", "Theme CSS, typed token names, and machine-readable metadata."],
   ["@luminora/forma", "Foundational React components, including Button, Progress, Card, and HudPanel."],
-  ["@luminora/forma-ai", "Conversation and agent components, plus presentational state helpers."],
+  ["@luminora/forma-ai", "Liquid HUD, conversation, chat messages, reactions, and quest components."],
 ];
 ---
 
@@ -32,9 +32,10 @@ const packages = [
           <h1>Luminora Forma</h1>
           <p class="lm-subtitle">A shared design system for designers, engineers, and AI agents.</p>
           <p class="forma-intro">
-            Luminora’s web apps grew with their own tokens and UI primitives. I started Forma
-            to give the team one visual and interaction language, from the way an action is
-            styled to the way an AI response is announced.
+            I used the component inventory in the Luminora Product Design artifact to bring
+            Forma in line with the prototype. I mapped its colors and type to shared tokens,
+            built the missing controls, and assembled them into the Liquid HUD so the team
+            could try each interaction in Storybook.
           </p>
           <dl class="lm-facts forma-facts">
             <div><dt>Role</dt><dd>Creator and primary author</dd></div>
@@ -44,8 +45,8 @@ const packages = [
           </dl>
         </div>
         <figure class="lm-fig forma-figure">
-          <img src="/images/forma/hud.webp" width="1136" height="992" alt="Forma’s Quests panel layers progress cards behind a handwritten Lumie speech bubble, with a lime primary suggestion and two dark secondary suggestions." fetchpriority="high" />
-          <figcaption>A Storybook demonstration of the Lumie HUD, with sample quests and suggested replies.</figcaption>
+          <img src="/images/forma/hud.webp" width="1020" height="1000" alt="The Quests panel shows portfolio progress and a travel checklist above Lumie’s reply and a draft message." fetchpriority="high" />
+          <figcaption>The Liquid HUD keeps the conversation open while you browse <a href={story("ai-lumiehud--quests")}>sample quests in Storybook</a>.</figcaption>
         </figure>
       </header>
 
@@ -64,21 +65,21 @@ const packages = [
       <section class="case-section forma-section" id="themes" aria-labelledby="themes-title">
         <h2 id="themes-title">One conversation, three themes</h2>
         <p>
-          Light and Dark change the canvas, ink, and surface treatments while the speech red
-          stays recognizable. Contrast switches to opaque surfaces, removes shadows and glass
-          filters, and raises the focus outline from 2 px to 3 px.
+          I used the same draft to check what changes between themes. Light and Dark keep
+          the red speech bubble. Contrast pairs black text with lavender speech, gives the
+          message field a white border, and increases the keyboard focus outline from 2 px to 3 px.
         </p>
         <div class="forma-theme-grid">
           {themes.map(({ name, image, detail }) => (
             <figure class="lm-fig forma-figure">
-              <img src={`/images/forma/conversation-${image}.webp`} width="800" height="536" alt={detail} loading="lazy" decoding="async" />
+              <img src={`/images/forma/conversation-${image}.webp`} width="840" height="410" alt={detail} loading="lazy" decoding="async" />
               <figcaption>{name}</figcaption>
             </figure>
           ))}
         </div>
         <p class="forma-note">
-          The same Storybook story supplies all three renders. Its example combines Lumie
-          speech, quest progress, and icon controls. <a href={story("conversation-conversation--default")}>Try the conversation and switch themes in Storybook</a>.
+          Typing a draft replaces the voice control with Send.
+          <a href={story("ai-conversation--default")}>Try the conversation and switch themes in Storybook</a>.
         </p>
         <p>
           Native controls carry keyboard behavior. Forma adds a visible outline and halo and
@@ -99,7 +100,7 @@ const packages = [
           <div>
             <figure class="lm-fig forma-figure">
               <img src="/images/forma/figma-modes.webp" width="688" height="221" alt="Figma sandbox frame comparing the surface/base variable in Light, Dark, and Contrast modes." loading="lazy" decoding="async" />
-              <figcaption>Native variable modes in the interoperability sandbox.</figcaption>
+              <figcaption>Earlier Figma sandbox test of native variable modes.</figcaption>
             </figure>
             <p>
               The sandbox proof exercised sync, update, and restore across 12 collections,
@@ -117,33 +118,32 @@ const packages = [
             <a class="forma-image-link" href="/images/forma/figma-button.webp">
               <img src="/images/forma/figma-button.webp" width="1392" height="1248" alt="Open the full-size Figma Button starter matrix, with six size columns and enabled and disabled rows for five visual variants." loading="lazy" decoding="async" />
             </a>
-            <figcaption>Designer Starter frame from the Figma sandbox. Select the image to inspect it at full size.</figcaption>
+            <figcaption>Earlier Button matrix with the original lime fill. Open the image at full size.</figcaption>
           </figure>
         </div>
         <p class="forma-note">
-          The sandbox demonstrates the workflow. Library publication and pattern review are
+          These frames document the original sync test, before the prototype palette changed. Library publication and pattern review are
           separate steps. CSS effects such as live backdrop filters and motion require review
           in the browser.
         </p>
       </section>
 
       <section class="case-section forma-section" id="conversation" aria-labelledby="conversation-title">
-        <h2 id="conversation-title">Make AI activity legible</h2>
+        <h2 id="conversation-title">From a suggestion to a quest</h2>
         <p>
-          The HUD above pairs a spoken line with suggested replies, while the quest content
-          stays in view. The AI package also covers stages that need their own feedback,
-          from streaming a reply to asking permission for an action.
+          The prototype gave people three ways to answer a quest offer. I built that choice
+          into Conversation. The replies appear between Lumie’s question and the message
+          field, so you can still type your own answer.
         </p>
         <div class="forma-ai-grid">
           <figure class="lm-fig forma-figure">
-            <img src="/images/forma/action-approval.webp" width="1360" height="514" alt="A sample action asks to send Ada a note about Thursday and offers Approve and Not now." loading="lazy" decoding="async" />
-            <figcaption>ActionApproval in Storybook with simulated data. <a href={story("conversation-actionapproval--default")}>Open the approval demo</a>.</figcaption>
+            <img src="/images/forma/quest-offer.webp" width="900" height="534" alt="Lumie offers to track a quest. Yes has a flag badge, Save for later is filled, and No thanks is outlined." loading="lazy" decoding="async" />
+            <figcaption>Sample quest offer. <a href={story("ai-conversation--quest-offer")}>Open the demo</a> and choose Show suggestions.</figcaption>
           </figure>
           <dl class="forma-patterns">
-            <div><dt>StreamingText</dt><dd>Displays the reply as it arrives and throttles polite screen-reader announcements.</dd></div>
-            <div><dt>ToolExecutionProgress</dt><dd>Gives background work a visible label and announces changes through a polite live region.</dd></div>
-            <div><dt>ActionApproval</dt><dd>Explains the proposed action and exposes separate approve and dismiss callbacks.</dd></div>
-            <div><dt>AIErrorState</dt><dd>Announces errors through an alert and provides retry or dismiss actions without taking focus.</dd></div>
+            <div><dt>Show the choices</dt><dd>Hidden replies stay out of the tab order. When the row opens, the flag marks the choice that starts a quest.</dd></div>
+            <div><dt>Confirm the selection</dt><dd>The selected reply turns white before the row closes. Conversation passes the choice to the app through <code>onProposal</code>.</dd></div>
+            <div><dt>Track progress</dt><dd>The app owns the quest data. Forma provides <a href={story("ai-questrow--quest-list")}>QuestRow</a> for the overview and <a href={story("ai-objectivelist--portfolio-site")}>ObjectiveList</a> for individual steps.</dd></div>
           </dl>
         </div>
       </section>
@@ -151,9 +151,10 @@ const packages = [
       <section class="case-section forma-section" id="workflow" aria-labelledby="workflow-title">
         <h2 id="workflow-title">One source for designers, engineers, and agents</h2>
         <p>
-          I implemented the shared token source, component packages, and tooling around them.
-          Earlier Luminora product UI informed the work. The shared system gives designers,
-          engineers, and agents a place to check the same roles and component contracts.
+          I separated the prototype’s reusable parts from the screens that use them.
+          For example, LumieHud docks Conversation beneath a panel. The app supplies
+          the panel content and decides what happens when someone opens Quests.
+          Storybook uses sample cards to exercise that same boundary.
         </p>
         <figure class="lm-fig">
           <ol class="lm-pipeline" role="list" aria-label="Forma’s workflow from source tokens to its consumers">
@@ -237,8 +238,9 @@ const packages = [
       <section class="case-section forma-section" id="product" aria-labelledby="product-title">
         <h2 id="product-title">In use in Active Mirror</h2>
         <p>
-          The Active Mirror checkout pins the three published Forma packages at 0.1.0.
-          It imports Forma’s theme and layers app CSS on top during the migration.
+          The Active Mirror checkout pins the three published Forma packages at 0.4.1.
+          The Storybook examples on this page show Forma 0.5.0.
+          Active Mirror imports Forma’s theme and layers app CSS on top during the migration.
           <a href="/work/luminora/active-mirror">Read the Active Mirror case study</a> for the
           conversation layout and product engineering behind that experience.
         </p>

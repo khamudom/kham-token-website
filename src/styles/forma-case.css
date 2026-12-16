@@ -225,13 +225,13 @@
   padding: 0.8rem;
   margin-bottom: 0.75rem;
   border: 1px solid #dedbe7;
-  background: #f6f5fb;
+  background: #f7f7f4;
 }
 
 .forma-surface i {
   width: 3.5rem;
   height: 2.1rem;
-  border: 1px solid rgb(14 11 31 / 12%);
+  border: 1px solid rgb(14 14 14 / 12%);
   border-radius: 8px;
   background: #fff;
 }
@@ -240,7 +240,7 @@
   /* Light theme's elevated alias and panel shadow at the default glass alpha. */
   background: rgb(255 255 255 / 43.4%);
   border-radius: 14px;
-  box-shadow: 0 28px 70px rgb(14 11 31 / 6.4%), 0 3px 10px rgb(14 11 31 / 2.4%);
+  box-shadow: 0 28px 70px rgb(14 14 14 / 6.4%), 0 3px 10px rgb(14 14 14 / 2.4%);
 }
 
 .forma-button-sheet {
@@ -254,12 +254,12 @@
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
   padding: clamp(1rem, 3vw, 1.75rem);
-  background: #f6f5fb;
-  color: #0e0b1f;
+  background: #f7f7f4;
+  color: #0e0e0e;
 }
 
 .forma-button-states {
-  border-top: 1px solid rgb(14 11 31 / 12%);
+  border-top: 1px solid rgb(14 14 14 / 12%);
 }
 
 .forma-button-variants > div,
@@ -285,24 +285,24 @@
   padding-inline: 22px;
   border: 1.5px solid transparent;
   border-radius: 8px;
-  font: 600 16px / 1.25 "Inter", system-ui, sans-serif;
+  font: 600 16px / 1.25 "Open Sans", system-ui, sans-serif;
 }
 
-.forma-button-sample.sample-primary { background: #bdf26a; }
-.forma-button-sample.sample-default { background: #0e0b1f; color: #fff; }
-.forma-button-sample.sample-outline { border-color: #0e0b1f; }
+.forma-button-sample.sample-primary { background: #de5aa8; }
+.forma-button-sample.sample-default { background: #0e0e0e; color: #fff; }
+.forma-button-sample.sample-outline { border-color: #0e0e0e; }
 .forma-button-sample.sample-glass { background: rgb(255 255 255 / 43.4%); border-color: rgb(255 255 255 / 95%); }
 .forma-button-sample.sample-destructive { background: #ff2e59; }
 
 .forma-button-sample.sample-focus {
   outline: 2px solid #0b0b0f;
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px #bdf26a;
+  box-shadow: 0 0 0 5px #de5aa8;
 }
 
 .forma-button-sample.sample-disabled {
   appearance: none;
-  color: #0e0b1f;
+  color: #0e0e0e;
   opacity: 0.5;
 }
 

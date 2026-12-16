@@ -1,15 +1,18 @@
 # Luminora Forma case study assets
 
-The included Storybook images show public demos rendered in Chromium with reduced motion enabled. Demo data is identified in the case study. The Figma images show the sandbox frames that were accessible during Phase 2. The frames demonstrate variable modes and the Button starter matrix.
+Captured from the local Forma 0.5.0 Storybook build at bb8db66 in Chromium with reduced motion, 2× device scale, and lossless WebP. The Luminora Product Design artifact supplied the prototype component inventory. Use the Forma package changelogs, generated token CSS and stories to check current implementation details. Active Mirror pins 0.4.1, so distinguish Storybook examples from product screenshots.
 
-| Included asset | Source | Portfolio path |
+| Story ID or source | Capture | File under `public/images/` |
 | --- | --- | --- |
-| Lumie HUD overview | Storybook, Patterns / Hud Panel / Lumie Hud | `public/images/forma/hud.webp` |
-| Type scale | Storybook, Tokens / Typography | `public/images/forma/typography.webp` |
-| Conversation in Light, Dark, and Contrast | Storybook, Conversation / Conversation / Default | `public/images/forma/conversation-{light,dark,contrast}.webp` |
-| Approval prompt | Storybook, Conversation / ActionApproval / Default | `public/images/forma/action-approval.webp` |
-| Native variable modes | Sandbox, Foundations / Forma Variable Interoperability — Theme Modes | `public/images/forma/figma-modes.webp` |
-| Button variant matrix | Sandbox, Components / Forma / Button · Designer Starter | `public/images/forma/figma-button.webp` |
+| `ai-lumiehud--quests` | Quests with the draft “What’s next?” | `forma/hud.webp` |
+| `tokens-typography--default` | Sizes from Display Large through Title Large | `forma/typography.webp` |
+| `ai-conversation--default` | Same draft with Light, Dark and Contrast globals | `forma/conversation-{light,dark,contrast}.webp` |
+| `ai-conversation--quest-offer` | Show suggestions, then anonymize the field placeholder to “Message Lumie” in the capture only | `forma/quest-offer.webp` |
+| `patterns-chat-composer--active-mirror-style` | Keyboard focus with a sample project draft | `active-mirror/composer.webp` |
+| Earlier Figma sandbox, Foundations | Native theme modes before the palette update | `forma/figma-modes.webp` |
+| Earlier Figma sandbox, Components | Original Designer Starter Button matrix | `forma/figma-button.webp` |
+
+For recaptures run `npm run build` and `npm run build-storybook` in Luminora-Forma, serve `storybook-static`, and open `iframe.html?viewMode=story&id=<story-id>&globals=theme:light;reduceMotion:on`. Wait for fonts before capture. Keep personal names out of visible text and alternative text. Refresh the Figma frames only from a verified updated sandbox.
 
 ## Remaining captures
 

@@ -55,7 +55,7 @@ export const projects: Record<ProjectId, Project> = {
     href: "/work/luminora/forma",
     disciplines: ["Design Systems", "Design Engineering", "Accessibility", "Developer Experience"],
     summary:
-      "I created a design system that connects visual foundations and accessible React components to Figma, Storybook, and AI coding tools. Its tokens drive themes and Figma variables, and I prototyped a native Figma component workflow.",
+      "I aligned Forma with the Luminora prototype, translating its component inventory into shared tokens, accessible React controls, and a conversational HUD. I documented the interactions in Storybook and prototyped a Figma workflow.",
   },
   recipeRoom: {
     title: "The Recipe Room",
