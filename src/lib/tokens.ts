@@ -124,7 +124,7 @@ function makeCaptionUpdater(tokens: TokenState): () => void {
 
 export function initTokenPanel(): void {
   const pane = byId('token-pane');
-  const toggles = document.querySelectorAll<CharmButton>('ch-button[shows="token-pane"]');
+  const triggerSelector = 'ch-button[shows="token-pane"]';
   let opener = byId<CharmButton>('tokens-toggle');
   const hue = byId<HTMLInputElement>('hue');
   const hueOut = byId('hue-out');
@@ -211,18 +211,21 @@ export function initTokenPanel(): void {
 
   /* Charm opens the drawer through `shows`. Capture the opener before
      Charm moves focus into the dialog. */
-  toggles.forEach((toggle) => {
-    toggle.addEventListener('click', () => {
-      if (!pane.hasAttribute('open')) opener = toggle;
-    }, true);
-  });
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const toggle = event.target.closest<CharmButton>(triggerSelector);
+    if (toggle && !pane.hasAttribute('open')) opener = toggle;
+  }, true);
 
   function syncTriggers(): void {
     const open = pane.hasAttribute('open');
-    toggles.forEach((toggle) => { toggle.expanded = open; });
+    document.querySelectorAll<CharmButton>(triggerSelector).forEach((toggle) => {
+      toggle.expanded = open;
+    });
   }
 
   syncTriggers();
+  document.addEventListener('astro:after-swap', syncTriggers);
   new MutationObserver(syncTriggers).observe(pane, { attributes: true, attributeFilter: ['open'] });
 
   /* Start trapping focus as soon as the native dialog opens. */

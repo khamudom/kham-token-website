@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import TokenDrawer from "../components/TokenDrawer.astro";
 import "@charm-ux/core/dist/themes/charm/reset.css";
@@ -19,6 +20,9 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      if (location.hash) document.documentElement.setAttribute("data-anchor-load", "");
+    </script>
     <script is:inline set:html={tokenBoot} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -31,6 +35,7 @@ const { title, description } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400..900&family=Azeret+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <ClientRouter fallback="swap" />
     <slot name="head" />
   </head>
   <body>
