@@ -3,8 +3,10 @@ import {
   normalizeHex, paletteDeclarations, presets,
 } from "../lib/contrast-studio";
 
-const studio = document.querySelector<HTMLElement>("[data-contrast-studio]");
-if (studio) {
+document.addEventListener("astro:page-load", () => {
+  const studio = document.querySelector<HTMLElement>("[data-contrast-studio]");
+  if (!studio) return;
+
   const paletteControls = studio.querySelector<HTMLFieldSetElement>("[data-palette-controls]")!;
   const preview = studio.querySelector<HTMLElement>("[data-preview]")!;
   const presetButtons = studio.querySelectorAll<HTMLButtonElement>("[data-preset]");
@@ -152,4 +154,4 @@ if (studio) {
   studio.querySelectorAll<HTMLButtonElement>("[data-copy-css], [data-copy-link]").forEach(button => {
     button.disabled = false;
   });
-}
+});

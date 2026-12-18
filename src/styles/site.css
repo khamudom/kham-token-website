@@ -226,6 +226,7 @@ ch-button:not(:defined) {
 /* ============ hero: horizon split ============ */
 .horizon {
   background: var(--paper);
+  scroll-margin-top: 2rem;
   overflow: clip;
 }
 .horizon-inner {
@@ -483,8 +484,9 @@ ch-button:not(:defined) {
   max-width: 18ch;
 }
 .work-collection-link {
-  font-size: var(--step--1);
-  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  font-size: var(--step-1);
+  font-weight: 600;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
 }
 .org {
   font-family: var(--font-mono);
@@ -579,6 +581,7 @@ ch-button:not(:defined) {
   max-width: 22ch;
 }
 .feature-band-media {
+  display: block;
   min-width: 0;
   overflow: hidden;
   width: 100%;
@@ -586,6 +589,9 @@ ch-button:not(:defined) {
   background: var(--media-ground);
   box-shadow: 0 0 0 var(--border-w) var(--line);
   line-height: 0;
+}
+a.feature-band-media:hover {
+  box-shadow: 0 0 0 2px var(--accent-ink);
 }
 .product-cover {
   display: block;
@@ -1048,25 +1054,79 @@ ch-button::part(button-control):focus:not(:focus-visible) {
   font-family: var(--font-mono);
 }
 
-/* ============ project pages ============ */
+/* ============ page entrances ============ */
+/* Land on the destination before painting a cross-page section link. */
+html[data-astro-transition] {
+  scroll-behavior: auto;
+}
+
+/* Client navigation animates the live content, never the page snapshots. */
+html[data-astro-transition]::view-transition-old(*) {
+  display: none;
+}
+
+html[data-astro-transition]::view-transition-group(*),
+html[data-astro-transition]::view-transition-new(*) {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-project-entrance]:not(:focus-within, :target, :has(:target)) {
-    animation: project-rise-in 440ms cubic-bezier(0.35, 0, 0.2, 1);
+  @view-transition {
+    navigation: auto;
   }
 
-  @keyframes project-rise-in {
+  header.site {
+    view-transition-name: site-header;
+  }
+
+  /* Let the browser blend the two pages while the header stays in place. */
+  ::view-transition-group(root) {
+    animation-duration: 440ms;
+    animation-timing-function: cubic-bezier(0.35, 0, 0.2, 1);
+  }
+
+  html:not([data-anchor-load])::view-transition-old(root) {
+    animation: none;
+  }
+
+  html:not([data-anchor-load], [data-astro-transition])::view-transition-new(root) {
+    animation: page-enter 440ms cubic-bezier(0.35, 0, 0.2, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes page-enter {
     from {
       opacity: 0;
       transform: translateY(1rem);
     }
+  }
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
+  html[data-route-swap]:not([data-anchor-load]) [data-project-entrance] {
+    animation: route-enter 440ms cubic-bezier(0.35, 0, 0.2, 1);
+  }
+
+  @keyframes route-enter {
+    from { transform: translateY(1rem); }
+  }
+
+  /* Only enter on first paint, never when focus or the URL fragment changes. */
+  html:not([data-anchor-load], [data-route-swap]) [data-project-entrance]:where(:not(:focus-within, :target, :has(:target))) {
+    transition: opacity 440ms cubic-bezier(0.35, 0, 0.2, 1),
+                transform 440ms cubic-bezier(0.35, 0, 0.2, 1);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(1rem);
     }
+  }
+
+  /* Avoid a second entrance underneath the incoming snapshot. */
+  html:active-view-transition [data-project-entrance] {
+    transition: none;
   }
 }
 
+/* ============ project pages ============ */
 .case-page > .wrap {
   background: var(--surface);
   border: var(--border-w) solid var(--line);

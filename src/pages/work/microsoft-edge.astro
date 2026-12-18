@@ -271,36 +271,43 @@ const edgeReleaseNotes = "https://learn.microsoft.com/en-us/microsoft-edge/devto
 </Base>
 
 <script>
-  const image = document.querySelector<HTMLImageElement>("#edge-tabs-image");
-  const playback = document.querySelector<HTMLButtonElement>("#edge-tabs-playback");
-  const motionSource = image?.dataset.motionSrc;
+  document.addEventListener("astro:page-load", () => {
+    const image = document.querySelector<HTMLImageElement>("#edge-tabs-image");
+    const playback = document.querySelector<HTMLButtonElement>("#edge-tabs-playback");
+    const motionSource = image?.dataset.motionSrc;
 
-  if (image && playback && motionSource) {
-    const stillSource = image.src;
-    const stillAlt = image.alt;
+    if (image && playback && motionSource) {
+      const stillSource = image.src;
+      const stillAlt = image.alt;
 
-    const showStill = () => {
-      image.src = stillSource;
-      image.alt = stillAlt;
-      playback.textContent = "Play Vertical Tabs recording";
-    };
+      const showStill = () => {
+        image.src = stillSource;
+        image.alt = stillAlt;
+        playback.textContent = "Play Vertical Tabs recording";
+      };
 
-    playback.hidden = false;
-    playback.addEventListener("click", () => {
-      if (image.src !== stillSource) {
-        showStill();
-        return;
-      }
+      playback.hidden = false;
+      playback.addEventListener("click", () => {
+        if (image.src !== stillSource) {
+          showStill();
+          return;
+        }
 
-      image.src = motionSource;
-      image.alt = "Recording of the Vertical Tabs panel sliding out from the left rail and sliding back in.";
-      playback.textContent = "Stop Vertical Tabs recording";
-    });
+        image.src = motionSource;
+        image.alt = "Recording of the Vertical Tabs panel sliding out from the left rail and sliding back in.";
+        playback.textContent = "Stop Vertical Tabs recording";
+      });
 
-    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (event) => {
-      if (event.matches && image.src !== stillSource) showStill();
-    });
-  }
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const onMotionChange = (event: MediaQueryListEvent) => {
+        if (event.matches && image.src !== stillSource) showStill();
+      };
+      motion.addEventListener("change", onMotionChange);
+      document.addEventListener("astro:before-swap", () => {
+        motion.removeEventListener("change", onMotionChange);
+      }, { once: true });
+    }
+  });
 </script>
 
 <style>

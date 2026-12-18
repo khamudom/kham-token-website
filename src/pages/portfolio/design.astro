@@ -12,46 +12,15 @@ const additional = [projects.coreAI, projects.charm, projects.edgeAndFast, proje
 ---
 
 <Base title={`${title} · Kham Udom`} description={description}>
-  <style slot="head" is:inline>
-    @media (prefers-reduced-motion: no-preference) {
-      #main {
-        --portfolio-entrance-duration: 440ms;
-      }
-
-      #main > .collection-intro,
-      #main [data-entrance] {
-        animation: portfolio-rise-in var(--portfolio-entrance-duration) cubic-bezier(0.35, 0, 0.2, 1) backwards;
-        animation-delay: calc(var(--entrance-step, 0) * var(--portfolio-entrance-duration));
-      }
-
-      #main [data-entrance]:is(:focus-within, :target, :has(:target)) {
-        animation: none;
-      }
-
-      @keyframes portfolio-rise-in {
-        from {
-          opacity: 0;
-          transform: translateY(2.25rem);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    }
-  </style>
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1" data-project-entrance>
     <CollectionIntro title={title} description={description} label="Design portfolio" />
 
     <section class="band collection-work" aria-labelledby="featured-title">
       <div class="wrap">
-        <h2 class="band-title" id="featured-title" data-entrance style="--entrance-step: 1">Featured case studies</h2>
+        <h2 class="band-title" id="featured-title">Featured case studies</h2>
         {featured.map(({ title, href, disciplines, summary, image }, index) => (
           <article
             class:list={["feature-band", { "feature-band-flip": index === 2, "text-feature": !image }]}
-            data-entrance
-            style={`--entrance-step: ${index + 2}`}
           >
             <div class="feature-band-copy">
               <h3>{title}</h3>
@@ -63,7 +32,7 @@ const additional = [projects.coreAI, projects.charm, projects.edgeAndFast, proje
             </div>
             {image ? (
               <figure class="project-figure">
-                <div class="feature-band-media">
+                <a class="feature-band-media" href={href} aria-label={`View project: ${title}`}>
                   <img
                     src={image.src}
                     srcset={responsiveSrcset(image.src)}
@@ -74,7 +43,7 @@ const additional = [projects.coreAI, projects.charm, projects.edgeAndFast, proje
                     loading={index === 0 ? "eager" : "lazy"}
                     decoding="async"
                   />
-                </div>
+                </a>
                 {image.caption && <figcaption>{image.caption}</figcaption>}
               </figure>
             ) : null}
@@ -83,12 +52,7 @@ const additional = [projects.coreAI, projects.charm, projects.edgeAndFast, proje
       </div>
     </section>
 
-    <section
-      class="band additional-work"
-      aria-labelledby="additional-title"
-      data-entrance
-      style={`--entrance-step: ${featured.length + 2}`}
-    >
+    <section class="band additional-work" aria-labelledby="additional-title">
       <div class="wrap">
         <h2 class="band-title" id="additional-title">More professional work</h2>
         <ul class="additional-index" role="list">
