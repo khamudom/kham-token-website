@@ -5,34 +5,48 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import "../../styles/luminora.css";
 
 const repository = "https://github.com/khamudom/the-recipe-room";
-const source = `${repository}/blob/92b1cd85cf7ecaab41bef4451b71da0da46eb875`;
+const source = `${repository}/blob/692cfb9a6e41c6a1215e1389777236e99dc54932`;
 const cookbook = "https://www.thereciperoom.net/";
 
-const mobileFlow = [
-  {
-    title: "Choose the recipe photo",
-    description: "Select one or more images. The importer previews them before you start analysis.",
-    image: "import",
-    alt: "A mobile preview of the sample recipe card for Lemon & Herb White Beans above the Analyze Recipe button.",
+const captures = {
+  home: {
+    alt: "Mobile home with Chef Milo, search, cookbook shortcuts, a featured personal recipe and bottom navigation.",
+    caption: "A personal home that prioritizes the cook’s own recipes.",
   },
-  {
-    title: "Review the editable draft",
-    description: "The form opens with the extracted fields filled in. Here, I corrected the amount of salt before saving.",
-    image: "draft",
-    alt: "The recipe draft shows editable ingredient fields, including a corrected quantity of 1/2 teaspoon of sea salt.",
+  library: {
+    alt: "My Recipes grid with search, category and sort controls, grid and list toggles, and saved recipe cards.",
+    caption: "A searchable library with sorting and alternate layouts.",
   },
-  {
-    title: "Open the saved recipe",
-    description: "Save Recipe stores the reviewed version and takes you to its dedicated recipe page.",
-    image: "saved",
-    alt: "The saved Lemon & Herb White Beans detail page showing the attached card, 5 minutes of prep, 10 minutes of cooking, and 2 servings.",
+  import: {
+    alt: "Import Recipe screen explaining that one or more photos will fill an editable form, with a Choose Images button.",
+    caption: "Photo import explains what will happen before analysis starts.",
   },
-];
+  editor: {
+    alt: "Create Recipe form with a sample Lemon & Herb White Beans title, category, timing fields and grouped ingredients.",
+    caption: "An unsaved sample draft in the same editor used by photo import.",
+  },
+  servings: {
+    alt: "Vietnamese Lemongrass Pork Chops adjusted to four servings, with unchanged prep and cook times and twelve pork chops in the ingredient list.",
+    caption: "Adjust portions without changing the original recipe.",
+  },
+  "shopping-picker": {
+    alt: "Add to List dialog with selected ingredients and doubled quantities for four servings.",
+    caption: "Select what to buy using the adjusted quantities.",
+  },
+  "cooking-mode": {
+    alt: "Guided cooking view for four servings showing step six of twenty, a progress bar, the next instruction, an expandable ingredient checklist and step navigation.",
+    caption: "Stay focused on the current step and resume later.",
+  },
+};
+type CaptureName = keyof typeof captures;
+const cookbookScreens: CaptureName[] = ["home", "library"];
+const importScreens: CaptureName[] = ["import", "editor"];
+const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-mode"];
 ---
 
 <Base
   title="The Recipe Room · Kham Udom"
-  description="I designed and built a full-stack digital cookbook with photo-to-recipe import, editable drafts, and a streaming cooking assistant."
+  description="An end-to-end product design and engineering case study: a personal digital cookbook, photo-based AI import, serving-aware shopping, guided cooking and a streaming cooking assistant."
 >
   <main id="main" tabindex="-1" data-project-entrance>
     <article class="case-page" aria-labelledby="recipe-title">
@@ -41,219 +55,270 @@ const mobileFlow = [
 
         <header class="recipe-header">
           <h1 id="recipe-title">The Recipe Room</h1>
-          <p class="lm-subtitle">From a recipe photo to a cookbook you can search.</p>
+          <p class="lm-subtitle">A personal cookbook that goes beyond saving recipes.</p>
           <p class="recipe-intro">
-            I designed and built The Recipe Room to bring recipes from cookbook pages,
-            handwritten cards, and scattered notes into one place. On a phone, you can
-            choose a photo, review the extracted recipe in an editable form, and save it
-            to your collection.
+            I designed and built a full-stack cooking experience that connects the moment you discover a recipe
+            with the next time you shop, cook, or make it your own. The redesign shifts the focus from browsing
+            featured recipes to building a personal library, with AI supporting the moments where it can remove friction.
           </p>
           <dl class="lm-facts">
             <div><dt>Role</dt><dd>Independent product designer and full-stack engineer</dd></div>
             <div><dt>Timeline</dt><dd>June 2025–present</dd></div>
-            <div><dt>Stack</dt><dd>Next.js, React, TypeScript, Supabase, PostgreSQL, GPT‑4o</dd></div>
+            <div><dt>Stack</dt><dd>Next.js, React, TypeScript, Supabase, PostgreSQL, OpenAI GPT-4o</dd></div>
           </dl>
+          <div class="recipe-actions">
+            <ch-button class="kh-btn-primary" href={cookbook} target="_blank">Explore the live app</ch-button>
+            <ch-button class="kh-btn-ghost" href={repository} target="_blank">View source</ch-button>
+          </div>
         </header>
 
-        <section class="case-section recipe-flow" aria-labelledby="recipe-photo">
-          <h2 id="recipe-photo">From photo to saved recipe</h2>
-          <p class="recipe-demo-note">Mobile captures from the running app with a sample recipe and local test services.</p>
-          <ol class="recipe-journey" role="list">
-            {mobileFlow.map(({ title, description, image, alt }) => (
-              <li>
-                <h3>{title}</h3>
-                <div class="shot recipe-mobile-shot">
-                  <figure>
-                    <div class="media-frame">
-                      <img
-                        src={`/images/recipe-room/${image}.webp`}
-                        width="780"
-                        height="1688"
-                        alt={alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  </figure>
-                </div>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ol>
-          <p>
-            A recipe can span several photos. The server extracts each image separately,
-            merges usable results, and removes repeated ingredients and instructions.
-            The draft gives the cook a chance to check quantities and regroup ingredients
-            or steps before deciding what goes into the collection.
-          </p>
+        <div class="shot recipe-hero">
+          <figure>
+            <div class="media-frame">
+              <img
+                src="/images/recipe-room-cookbook.webp"
+                srcset={responsiveSrcset("/images/recipe-room-cookbook.webp")}
+                sizes="(max-width: 1180px) calc(100vw - 2.5rem), 1120px"
+                width="1320"
+                height="830"
+                alt="The redesigned desktop Recipe Room home, with Chef Milo’s illustration, a recipe search, personal cookbook shortcuts, recent recipes and a vertical navigation rail."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <figcaption>Desktop home · captured from the live redesigned app in December 2026.</figcaption>
+          </figure>
+        </div>
+
+        <section class="case-section" aria-labelledby="recipe-direction">
+          <h2 id="recipe-direction">Designing a cookbook people can return to</h2>
+          <div class="recipe-two-col">
+            <div class="recipe-copy">
+              <p>
+                Recipe discovery matters, but retrieval matters just as much. I designed the signed-in home
+                around the user’s recent recipes, favorites, collections and cooking history; guests can still
+                explore public recipes. Search and creation remain within easy reach.
+              </p>
+              <p>
+                I carried the illustrated cookbook identity into the product through warm paper surfaces,
+                burgundy actions, editorial typography and shared CSS tokens. Mobile bottom navigation becomes a
+                desktop rail, while recipe screens preserve the same visual hierarchy.
+              </p>
+              <p>
+                <strong>Engineering decision:</strong> Separate public and account-specific query caches.
+                My Recipes keeps category, search, sort, page and layout in URL parameters; a PostgreSQL function
+                returns 24 records per page and the matching count, rather than loading every full recipe.
+              </p>
+              <ul class="recipe-links" role="list">
+                <li><a href={`${source}/design-system/tokens/cookbook.css`} target="_blank" rel="noopener">Visual tokens</a></li>
+                <li><a href={`${source}/app/%28with-navigation%29/my-recipes/page.tsx`} target="_blank" rel="noopener">Library UI</a></li>
+                <li><a href={`${source}/supabase/migrations/20261218073100_my_recipe_page.sql`} target="_blank" rel="noopener">Pagination and search</a></li>
+              </ul>
+            </div>
+            <div class="recipe-screen-grid recipe-pair">
+              {cookbookScreens.map((name) => (
+                <figure class="shot recipe-screen">
+                  <div class="media-frame">
+                    <img src={`/images/recipe-room/${name}.webp`} width="430" height="930" alt={captures[name].alt} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption>{captures[name].caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section class="case-section" aria-labelledby="recipe-browsing">
-          <h2 id="recipe-browsing">A cookbook for finding it again</h2>
-          <div class="recipe-cookbook">
-            <div class="shot recipe-desktop-shot">
-              <figure>
+        <section class="case-section" aria-labelledby="recipe-photo">
+          <h2 id="recipe-photo">Turning a recipe photo into an editable draft</h2>
+          <div class="recipe-two-col">
+            <div class="recipe-copy">
+              <p>
+                Transcribing a cookbook page or handwritten card is tedious. I designed photo import as an
+                alternative entry point to the existing recipe editor rather than a separate AI-only workflow.
+                The importer previews one or more images and explains that the extracted fields will replace the current draft.
+              </p>
+              <p>
+                GPT-4o extracts structured recipe data on the server. For multiple images, the handler processes
+                each separately, merges usable results and removes duplicates. Users can review quantities,
+                reorganize ingredient and instruction groups and correct mistakes before saving.
+              </p>
+              <p><strong>Design decision:</strong> AI prepares the draft; the cook decides what becomes part of the collection.</p>
+              <ul class="recipe-links" role="list">
+                <li><a href={`${source}/app/api/analyze-recipe/route.ts`} target="_blank" rel="noopener">AI extraction handler</a></li>
+                <li><a href={`${source}/components/features/recipe/recipe-form/recipe-form.tsx`} target="_blank" rel="noopener">Shared recipe editor</a></li>
+              </ul>
+            </div>
+            <div class="recipe-screen-grid recipe-pair">
+              {importScreens.map((name) => (
+                <figure class="shot recipe-screen">
+                  <div class="media-frame">
+                    <img src={`/images/recipe-room/${name}.webp`} width="430" height="930" alt={captures[name].alt} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption>{captures[name].caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="recipe-cooking">
+          <h2 id="recipe-cooking">One recipe, from planning to cooking</h2>
+          <p class="recipe-section-lede">
+            I connected serving controls, the shopping list and cooking mode so the cook doesn’t have to
+            recalculate quantities or repeatedly switch screens. Changing two servings to four updates the
+            ingredients and recognized amounts in instructions while preserving times and temperatures.
+          </p>
+          <div class="recipe-screen-grid recipe-triplet">
+            {cookingScreens.map((name) => (
+              <figure class="shot recipe-screen">
                 <div class="media-frame">
-                  <img
-                    src="/images/recipe-room-cookbook.webp"
-                    srcset={responsiveSrcset("/images/recipe-room-cookbook.webp")}
-                    sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1180px) 57vw, 650px"
-                    width="1320"
-                    height="830"
-                    alt="The live desktop cookbook has a burgundy header, a recipe search field, and three featured recipe cards with food photography."
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img src={`/images/recipe-room/${name}.webp`} width="430" height="930" alt={captures[name].alt} loading="lazy" decoding="async" />
                 </div>
-                <figcaption>The public cookbook on desktop.</figcaption>
+                <figcaption>{captures[name].caption}</figcaption>
               </figure>
+            ))}
+          </div>
+
+          <div class="recipe-decisions">
+            <div>
+              <h3>Reliable quantities</h3>
+              <p>A deterministic TypeScript utility handles fractions, ranges and supported units. It preserves ambiguous quantities and leaves package sizes, cooking times and temperatures alone. It does not rewrite the stored recipe.</p>
+              <a href={`${source}/lib/recipe-scaling.ts`} target="_blank" rel="noopener">Serving and unit logic →</a>
             </div>
             <div>
-              <p>
-                I used serif headings, burgundy accents, and ruled recipe cards to evoke a
-                printed cookbook. Search sits above the featured collection so a cook can
-                look up a name or ingredient and use categories to browse. The same visual
-                hierarchy carries into the mobile recipe detail and editor.
-              </p>
-              <p>
-                Inside a recipe, ingredients and instructions can be grouped by preparation,
-                such as a sauce or filling. That gives a saved recipe a structure you can
-                follow while cooking.
-              </p>
-              <a href={cookbook} target="_blank" rel="noopener">Browse the live cookbook</a>
+              <h3>Shopping without duplicate work</h3>
+              <p>Recipe-linked list entries retain the source line’s identity. Compatible amounts can be combined; unrelated, purchased or ambiguous entries remain separate. Account list updates use row-level changes and a conditional database function, not a replacement of the whole list.</p>
+              <a href={`${source}/hooks/use-shopping-list.ts`} target="_blank" rel="noopener">Shopping-list state →</a>
+            </div>
+            <div>
+              <h3>A cooking workflow that can pause</h3>
+              <p>A focused step-by-step view supports keyboard arrows, step navigation, an ingredient checklist and live progress. The current step and checks persist in session storage; finishing offers an optional private cooking-history entry.</p>
+              <a href={`${source}/components/features/recipe/recipe-detail/cooking-mode.tsx`} target="_blank" rel="noopener">Cooking mode →</a>
             </div>
           </div>
         </section>
 
-        <section class="case-section recipe-feature" aria-labelledby="recipe-chef">
-          <div>
-            <h2 id="recipe-chef">Cooking help with Chef Gusto</h2>
-            <p>
-              I added a chat for questions that come up while cooking, such as
-              substitutions and technique. The server sends GPT‑4o the current
-              conversation, and the client renders chunks as they arrive so
-              the user can start reading before the response is complete.
-            </p>
-          </div>
-          <div class="shot recipe-preview">
-            <figure>
+        <section class="case-section" aria-labelledby="recipe-chef">
+          <h2 id="recipe-chef">Chef Milo: assistance without interrupting the recipe</h2>
+          <div class="recipe-two-col recipe-chef-layout">
+            <div class="recipe-copy">
+              <p>
+                An illustrated character gives the assistant a recognizable place within the cookbook. I designed
+                suggested prompts for dinner ideas, substitutions and techniques, alongside a free-form composer
+                and access to previous conversations.
+              </p>
+              <p>
+                The Next.js server handler streams GPT-4o text deltas to the client. The UI renders an
+                incremental response, preserves the completed conversation across window sizes, and exposes an
+                error state if the request fails. Signed-in users can revisit saved chat history and start a fresh conversation.
+              </p>
+              <ul class="recipe-links" role="list">
+                <li><a href={`${source}/app/api/chef/route.ts`} target="_blank" rel="noopener">Streaming route</a></li>
+                <li><a href={`${source}/components/features/ai-chef/ai-chef-chat-window/ai-chef-chat-window.tsx`} target="_blank" rel="noopener">Chat interaction</a></li>
+              </ul>
+            </div>
+
+            <figure class="shot recipe-screen recipe-chef-demo">
               <div class="media-frame">
-                <img
-                  src="/images/recipe-room-chef-gusto.webp"
-                  width="450"
-                  height="491"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Chef Gusto chat showing a question about keeping basil fresh and the completed reply."
-                />
+                <video
+                  controls
+                  playsinline
+                  muted
+                  preload="none"
+                  poster="/images/recipe-room/chef-milo-mobile-demo-poster.webp"
+                  width="430"
+                  height="930"
+                  style="display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 43 / 93;"
+                  aria-label="Chef Milo’s mobile cooking assistant demo"
+                  aria-describedby="chef-demo-caption"
+                >
+                  <source src="/images/recipe-room/chef-milo-mobile-demo.mp4" type="video/mp4" />
+                  <a href="/images/recipe-room/chef-milo-mobile-demo.gif">Open the animated GIF of the mobile Chef Milo interaction</a>
+                </video>
               </div>
-              <figcaption>A reply from the live Chef Gusto chat.</figcaption>
+              <figcaption id="chef-demo-caption">
+                Live mobile app capture, edited for length. Open Chef Milo from a recipe, ask for a cream cheese
+                substitution, wait for the response, maximize the chat, restore its compact size and close it to
+                return to the recipe. <a href="/images/recipe-room/chef-milo-mobile-demo.gif" target="_blank" rel="noopener">View GIF version</a>.
+              </figcaption>
             </figure>
           </div>
         </section>
 
         <section class="case-section" aria-labelledby="recipe-architecture">
-          <h2 id="recipe-architecture">How the app is wired</h2>
+          <h2 id="recipe-architecture">The engineering behind the experience</h2>
+          <p>
+            I structured the application around server-rendered entry points, reusable React components and
+            typed domain utilities. The frontend can evolve independently of the database and AI workflows.
+          </p>
           <figure class="lm-fig">
             <div class="lm-arch">
               <ul class="lm-layer" role="list" aria-label="Frontend">
-                <li><strong>Cookbook in the browser</strong><span>Next.js App Router, React, and TypeScript</span></li>
+                <li><strong>Responsive cookbook</strong><span>Next.js App Router, React, TypeScript, CSS Modules and Lumen UI controls</span></li>
               </ul>
               <div class="lm-split">
                 <div>
-                  <p class="lm-link">Browser to Supabase</p>
-                  <ul class="lm-layer" role="list" aria-label="Direct data path">
-                    <li><strong>Supabase Auth and PostgreSQL</strong><span>Sessions, search, and recipe reads and writes</span></li>
+                  <p class="lm-link">Account and recipe data</p>
+                  <ul class="lm-layer" role="list" aria-label="Data layer">
+                    <li><strong>TanStack Query + Supabase</strong><span>Query hydration, account-scoped caches, PostgreSQL functions and row-level security</span></li>
                   </ul>
                 </div>
                 <div>
-                  <p class="lm-link">Browser to Next.js</p>
+                  <p class="lm-link">AI and media</p>
                   <ul class="lm-layer" role="list" aria-label="Server request path">
-                    <li><strong>Next.js Route Handlers</strong><span>Send AI requests to OpenAI GPT‑4o and image uploads to Supabase Storage.</span></li>
+                    <li><strong>Next.js Route Handlers</strong><span>GPT-4o photo extraction and streamed replies, authenticated storage uploads</span></li>
                   </ul>
                 </div>
               </div>
             </div>
-            <figcaption>Recipe data can go directly to Supabase. The browser calls server routes for AI and file uploads.</figcaption>
+            <figcaption>Recipe and account data use Supabase; AI requests and uploads run through server handlers.</figcaption>
           </figure>
+
+          <div class="recipe-technical">
+            <details>
+              <summary>Performance and state boundaries</summary>
+              <p>The home page prefetches featured recipes on the server and hydrates the client cache. Card queries avoid fetching each recipe’s ingredient and instruction groups; detail views load them when needed. React Query manages server data while local React state handles form and widget interactions. Next.js Image manages responsive image delivery.</p>
+              <ul class="recipe-links" role="list">
+                <li><a href={`${source}/app/%28with-navigation%29/page.tsx`} target="_blank" rel="noopener">Server prefetch</a></li>
+                <li><a href={`${source}/hooks/use-recipes-query.ts`} target="_blank" rel="noopener">Query boundaries</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Privacy and data integrity</summary>
+              <p>Favorites, collections, cooking history, notes, recent views and shopping lists are account-scoped. PostgreSQL policies enforce ownership, while shared recipes and public reviews have separate visibility rules. A private recipe can be shared as an intentional text copy without granting access to the original. The repository includes rollback-only SQL policy tests.</p>
+              <ul class="recipe-links" role="list">
+                <li><a href={`${repository}/tree/692cfb9a6e41c6a1215e1389777236e99dc54932/supabase/migrations`} target="_blank" rel="noopener">Schema migrations</a></li>
+                <li><a href={`${repository}/tree/692cfb9a6e41c6a1215e1389777236e99dc54932/supabase/tests`} target="_blank" rel="noopener">Policy tests</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Interaction and accessibility</summary>
+              <p>The app uses native input labels, named controls, accessible dialogs and keyboard navigation in the recipe tabs and cooking mode. Shared Lumen UI controls provide reusable dialog and button behaviors, while the cookbook’s visual system is defined in CSS tokens and scoped modules.</p>
+              <ul class="recipe-links" role="list">
+                <li><a href={`${source}/components/features/recipe/recipe-detail/recipe-method.tsx`} target="_blank" rel="noopener">Recipe method and keyboard tabs</a></li>
+                <li><a href={`${source}/components/providers/LumenProvider.tsx`} target="_blank" rel="noopener">Lumen integration</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Progressive web app</summary>
+              <p>The manifest supplies a standalone launch mode and app icons. The service worker caches static assets and provides a network-first fallback for general requests. API routes are network-only, so AI import and chat require a connection.</p>
+              <ul class="recipe-links" role="list">
+                <li><a href={`${source}/public/manifest.json`} target="_blank" rel="noopener">Manifest</a></li>
+                <li><a href={`${source}/next.config.mjs`} target="_blank" rel="noopener">Caching configuration</a></li>
+              </ul>
+            </details>
+          </div>
         </section>
 
-        <section class="case-section recipe-technical" aria-labelledby="recipe-technical">
-          <h2 id="recipe-technical">Technical deep dive</h2>
-          <details>
-            <summary>Next.js and frontend state</summary>
-            <p>
-              The App Router home page dehydrates a prefetched featured-recipe
-              query into the client cache. React Query updates and invalidates
-              queries after mutations succeed. Form fields and widget state use
-              local React state. Recipe cards and details use responsive
-              Next.js images, while search uses a Suspense skeleton.
-            </p>
-            <ul class="recipe-links" role="list">
-              <li><a href={`${source}/app/%28with-navigation%29/page.tsx`} target="_blank" rel="noopener">Home page hydration</a></li>
-              <li><a href={`${source}/hooks/use-recipes-query.ts`} target="_blank" rel="noopener">Recipe queries and mutations</a></li>
-            </ul>
-          </details>
-          <details>
-            <summary>Photo extraction, response checks, and URL import</summary>
-            <p>
-              The OpenAI credentials stay in the server handlers. Photo analysis runs
-              sequentially, keeps usable responses if an image fails, and checks
-              required fields after merging. Those checks cover the title and
-              non-empty ingredient and instruction arrays. The form gives the user
-              a chance to verify the content. The URL extraction handler and
-              component are present in source, with the form hookup commented out.
-            </p>
-            <ul class="recipe-links" role="list">
-              <li><a href={`${source}/app/api/analyze-recipe/route.ts`} target="_blank" rel="noopener">Photo analysis handler</a></li>
-              <li><a href={`${source}/components/features/recipe/recipe-form/recipe-form.tsx`} target="_blank" rel="noopener">Recipe form and draft review</a></li>
-              <li><a href={`${source}/app/api/extract-recipe-url/route.ts`} target="_blank" rel="noopener">URL extraction handler</a></li>
-            </ul>
-          </details>
-          <details>
-            <summary>How Chef Gusto streams replies</summary>
-            <p>
-              The server combines cooking instructions for the model with the chat
-              history it receives from the browser. A plain-text stream relays
-              GPT‑4o deltas. The client accumulates them in a typing bubble, keeps
-              the completed reply in the conversation, and displays a retry
-              message if a request fails.
-            </p>
-            <ul class="recipe-links" role="list">
-              <li><a href={`${source}/app/api/chef/route.ts`} target="_blank" rel="noopener">Chef Route Handler</a></li>
-              <li><a href={`${source}/components/features/ai-chef/ai-chef-chat-window/ai-chef-chat-window.tsx`} target="_blank" rel="noopener">Chat stream rendering</a></li>
-            </ul>
-          </details>
-          <details>
-            <summary>Recipe ownership and image uploads</summary>
-            <p>
-              The signed-in editor uses the browser’s Supabase client to save
-              recipes. The checked-in SQL scopes recipe writes to the row owner
-              and permits public reads of featured and admin-created recipes.
-              The upload handler checks the Supabase session before writing to
-              Storage. These checks apply to their respective paths.
-            </p>
-            <ul class="recipe-links" role="list">
-              <li><a href={`${source}/supabase/schema.sql#L132-L158`} target="_blank" rel="noopener">Recipe schema and row policies</a></li>
-              <li><a href={`${source}/lib/database.ts`} target="_blank" rel="noopener">Recipe persistence</a></li>
-              <li><a href={`${source}/app/api/upload-image/route.ts`} target="_blank" rel="noopener">Image upload handler</a></li>
-            </ul>
-          </details>
-          <details>
-            <summary>Installation and offline behavior</summary>
-            <p>
-              The manifest supplies icons and a standalone launch mode. The
-              source configures the production service worker to cache app
-              assets and use a network-first strategy for general GET requests,
-              which can fall back to a cached response. AI import and chat
-              require a connection.
-            </p>
-            <ul class="recipe-links" role="list">
-              <li><a href={`${source}/public/manifest.json`} target="_blank" rel="noopener">Web app manifest</a></li>
-              <li><a href={`${source}/next.config.mjs`} target="_blank" rel="noopener">Service worker configuration</a></li>
-              <li><a href={`${source}/app/%28without-navigation%29/offline/page.tsx`} target="_blank" rel="noopener">Offline screen source</a></li>
-            </ul>
-          </details>
+        <section class="case-section recipe-validation" aria-labelledby="recipe-validation">
+          <h2 id="recipe-validation">A working product, not just a concept</h2>
+          <p>
+            The redesigned revision builds successfully, and all nine checked-in serving and shopping-logic
+            tests pass. The live screens demonstrate a signed-in library, a four-serving ingredient calculation,
+            the corresponding shopping selection and resumed cooking progress. The editor screenshot uses an
+            unsaved sample; no AI response is simulated.
+          </p>
+          <a href={`${source}/tests/recipe-scaling.test.mjs`} target="_blank" rel="noopener">Explore the test cases →</a>
         </section>
 
         <div class="case-footer-nav">
@@ -267,139 +332,52 @@ const mobileFlow = [
 </Base>
 
 <style>
-  .case-page {
-    padding-block: clamp(2rem, 5vw, 3.5rem);
-  }
+  .case-page { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .recipe-wrap { padding-block: clamp(2rem, 5vw, 4rem); overflow-wrap: anywhere; }
+  .recipe-header { margin-block: clamp(2rem, 5vw, 3.5rem) 0; }
+  .recipe-header h1 { font-size: var(--step-4); margin: 0; }
+  .recipe-intro { max-width: var(--measure); margin: 1.25rem 0 0; color: var(--muted); }
+  .recipe-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .recipe-hero { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .recipe-hero img, .recipe-screen img { height: auto; }
+  .recipe-wrap > .case-section { padding-block: 0; margin-top: clamp(3rem, 7vw, 5.5rem); }
+  .recipe-wrap > .case-section h2 { font-size: var(--step-3); margin-bottom: 1.25rem; }
+  .recipe-two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .recipe-copy > :first-child { margin-top: 0; }
+  .recipe-screen-grid { display: grid; gap: clamp(0.85rem, 2vw, 1.75rem); align-items: start; }
+  .recipe-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recipe-triplet { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.75rem; }
+  .recipe-screen { margin: 0; width: 100%; max-width: 430px; }
+  .recipe-screen .media-frame { border-radius: var(--border-radius-md); }
+  .recipe-screen figcaption { line-height: 1.5; }
+  .recipe-section-lede { max-width: var(--measure); }
+  .recipe-decisions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin-top: 2rem; }
+  .recipe-decisions > div { border-top: var(--border-w) solid var(--line); padding-top: 0.9rem; }
+  .recipe-decisions h3 { margin: 0 0 0.6rem; }
+  .recipe-chef-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .recipe-chef-demo { margin: 0; width: 100%; max-width: 360px; justify-self: center; }
+  .recipe-chef-demo video { background: var(--media-ground); }
+  .recipe-chef-demo figcaption { line-height: 1.5; }
+  .recipe-chef-demo figcaption a { text-underline-offset: 0.2em; }
+  .recipe-technical { margin-top: 2rem; }
+  .recipe-technical details { border-bottom: var(--border-w) solid var(--line); }
+  .recipe-technical details[open] { padding-bottom: 1rem; }
+  .recipe-technical summary { cursor: pointer; font-weight: 600; padding-block: 0.85rem; }
+  .recipe-technical summary:hover { text-decoration: underline; }
+  .recipe-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; margin: 1rem 0 0; padding: 0; font-size: var(--step--1); }
 
-  .recipe-wrap {
-    padding-block: clamp(2rem, 5vw, 4rem);
-    overflow-wrap: anywhere;
+  .case-footer-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+  @media (max-width: 900px) {
+    .recipe-two-col { grid-template-columns: minmax(0, 1fr); }
+    .recipe-pair { max-width: 640px; }
   }
-
-  .recipe-header {
-    margin-block: clamp(2rem, 5vw, 3.5rem) 0;
-  }
-
-  .recipe-header h1 {
-    font-size: var(--step-4);
-    margin: 0;
-  }
-
-  .recipe-intro {
-    max-width: var(--measure);
-    margin: 1.25rem 0 0;
-    color: var(--muted);
-  }
-
-  .recipe-wrap > .case-section {
-    padding-block: 0;
-    margin-top: clamp(2rem, 5vw, 4rem);
-  }
-
-  .recipe-wrap > .case-section h2 {
-    font-size: var(--step-3);
-  }
-
-  .recipe-flow .recipe-demo-note {
-    margin-bottom: 1.5rem;
-    font-size: var(--step--1);
-  }
-
-  .recipe-journey {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: clamp(1.25rem, 4vw, 3rem);
-    list-style: none;
-    margin: 0 0 1.5rem;
-    padding: 0;
-  }
-
-  .recipe-journey h3 {
-    margin: 0 0 0.65rem;
-    font-size: var(--step-1);
-  }
-
-  .recipe-journey li > p {
-    margin: 0.65rem 0 0;
-  }
-
-  .recipe-mobile-shot,
-  .recipe-desktop-shot,
-  .recipe-preview {
-    margin: 0;
-  }
-
-  .recipe-mobile-shot .media-frame,
-  .recipe-desktop-shot .media-frame {
-    border: var(--border-w) solid var(--line);
-    border-radius: var(--border-radius-md);
-  }
-
-  .recipe-mobile-shot img,
-  .recipe-desktop-shot img,
-  .recipe-preview img {
-    height: auto;
-  }
-
-  .recipe-cookbook,
-  .recipe-feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    gap: clamp(1rem, 4vw, 3rem);
-    align-items: start;
-  }
-
-  .recipe-preview {
-    max-width: 19rem;
-  }
-
-  .recipe-technical details {
-    border-bottom: var(--border-w) solid var(--line);
-  }
-
-  .recipe-technical details[open] {
-    padding-bottom: 1rem;
-  }
-
-  .recipe-technical summary {
-    cursor: pointer;
-    font-weight: 600;
-    padding-block: 0.85rem;
-  }
-
-  .recipe-technical summary:hover {
-    text-decoration: underline;
-  }
-
-  .recipe-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .case-footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-  }
-
   @media (max-width: 700px) {
-    .recipe-journey,
-    .recipe-cookbook,
-    .recipe-feature {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .recipe-journey {
-      gap: 2rem;
-    }
-
-    .recipe-mobile-shot {
-      max-width: 24rem;
-    }
+    .recipe-chef-layout { grid-template-columns: minmax(0, 1fr); }
+    .recipe-triplet, .recipe-decisions { grid-template-columns: minmax(0, 1fr); }
+    .recipe-triplet { gap: 1.75rem; }
+    .recipe-screen { max-width: 360px; margin-inline: auto; }
+  }
+  @media (max-width: 480px) {
+    .recipe-pair { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   }
 </style>
