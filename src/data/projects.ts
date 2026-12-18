@@ -62,10 +62,10 @@ export const projects: Record<ProjectId, Project> = {
     href: "/work/the-recipe-room",
     disciplines: ["Visual Design", "UX Engineering", "Software Engineering", "AI Experiences"],
     summary:
-      "I designed and built a responsive digital cookbook inspired by printed cookbooks. The product brings browsing, search, and editing together with photo-to-recipe import and a streaming cooking assistant.",
+      "I designed and built a personal digital cookbook that connects photo-to-recipe import, searchable libraries, serving-aware shopping lists, guided cooking and Chef Milo’s streaming AI assistance.",
     image: {
       src: "/images/recipe-room-cookbook.webp",
-      alt: "The desktop cookbook with an Add Recipe button, a search field, and three featured recipe cards with food photography.",
+      alt: "The redesigned desktop cookbook featuring Chef Milo, a recipe search, personal-library shortcuts and recent recipes.",
       width: 1320,
       height: 830,
     },
