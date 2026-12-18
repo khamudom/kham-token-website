@@ -11,7 +11,7 @@ const cookbook = "https://www.thereciperoom.net/";
 const captures = {
   home: {
     alt: "Mobile home with Chef Milo, search, cookbook shortcuts, a featured personal recipe and bottom navigation.",
-    caption: "A personal home that prioritizes the cook’s own recipes.",
+    caption: "Mobile home · bottom navigation.",
   },
   library: {
     alt: "My Recipes grid with search, category and sort controls, grid and list toggles, and saved recipe cards.",
@@ -39,7 +39,6 @@ const captures = {
   },
 };
 type CaptureName = keyof typeof captures;
-const cookbookScreens: CaptureName[] = ["home", "library"];
 const importScreens: CaptureName[] = ["import", "editor"];
 const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-mode"];
 ---
@@ -78,7 +77,7 @@ const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-m
               <img
                 src="/images/recipe-room-cookbook.webp"
                 srcset={responsiveSrcset("/images/recipe-room-cookbook.webp")}
-                sizes="(max-width: 1180px) calc(100vw - 2.5rem), 1120px"
+                sizes="(max-width: 900px) calc(100vw - 2.5rem), (max-width: 1180px) 70vw, 835px"
                 width="1320"
                 height="830"
                 alt="The redesigned desktop Recipe Room home, with Chef Milo’s illustration, a recipe search, personal cookbook shortcuts, recent recipes and a vertical navigation rail."
@@ -87,6 +86,18 @@ const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-m
               />
             </div>
             <figcaption>Desktop home · captured from the live redesigned app in December 2026.</figcaption>
+          </figure>
+          <figure class="recipe-hero-mobile">
+            <div class="media-frame">
+              <img
+                src="/images/recipe-room/home.webp"
+                width="430"
+                height="930"
+                alt={captures.home.alt}
+                decoding="async"
+              />
+            </div>
+            <figcaption>{captures.home.caption}</figcaption>
           </figure>
         </div>
 
@@ -115,16 +126,12 @@ const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-m
                 <li><a href={`${source}/supabase/migrations/20261218073100_my_recipe_page.sql`} target="_blank" rel="noopener">Pagination and search</a></li>
               </ul>
             </div>
-            <div class="recipe-screen-grid recipe-pair">
-              {cookbookScreens.map((name) => (
-                <figure class="shot recipe-screen">
-                  <div class="media-frame">
-                    <img src={`/images/recipe-room/${name}.webp`} width="430" height="930" alt={captures[name].alt} loading="lazy" decoding="async" />
-                  </div>
-                  <figcaption>{captures[name].caption}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <figure class="shot recipe-screen recipe-library-screen">
+              <div class="media-frame">
+                <img src="/images/recipe-room/library.webp" width="430" height="930" alt={captures.library.alt} loading="lazy" decoding="async" />
+              </div>
+              <figcaption>{captures.library.caption}</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -338,7 +345,14 @@ const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-m
   .recipe-header h1 { font-size: var(--step-4); margin: 0; }
   .recipe-intro { max-width: var(--measure); margin: 1.25rem 0 0; color: var(--muted); }
   .recipe-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-  .recipe-hero { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .recipe-hero {
+    display: grid;
+    /* Match the native screenshot heights without cropping either view. */
+    grid-template-columns: minmax(0, 3.44fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    align-items: start;
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+  }
   .recipe-hero img, .recipe-screen img { height: auto; }
   .recipe-wrap > .case-section { padding-block: 0; margin-top: clamp(3rem, 7vw, 5.5rem); }
   .recipe-wrap > .case-section h2 { font-size: var(--step-3); margin-bottom: 1.25rem; }
@@ -348,6 +362,7 @@ const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-m
   .recipe-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .recipe-triplet { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.75rem; }
   .recipe-screen { margin: 0; width: 100%; max-width: 430px; }
+  .recipe-library-screen { max-width: 360px; justify-self: center; }
   .recipe-screen .media-frame { border-radius: var(--border-radius-md); }
   .recipe-screen figcaption { line-height: 1.5; }
   .recipe-section-lede { max-width: var(--measure); }
@@ -368,6 +383,8 @@ const cookingScreens: CaptureName[] = ["servings", "shopping-picker", "cooking-m
 
   .case-footer-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
   @media (max-width: 900px) {
+    .recipe-hero { grid-template-columns: minmax(0, 1fr); }
+    .recipe-hero-mobile { width: 100%; max-width: 360px; justify-self: center; }
     .recipe-two-col { grid-template-columns: minmax(0, 1fr); }
     .recipe-pair { max-width: 640px; }
   }
