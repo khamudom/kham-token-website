@@ -1,6 +1,5 @@
 ---
 const pathname = Astro.url.pathname.replace(/\/$/, "");
-const isPlayground = pathname === "/playground";
 ---
 <header class="site">
   <div class="wrap nav">
@@ -11,7 +10,7 @@ const isPlayground = pathname === "/playground";
       <a href="/#skills">Skills</a>
       <a href="/#approach">Approach</a>
       <a href="/#contact">Contact</a>
-      <a href="/playground" aria-current={isPlayground ? "page" : undefined}>Playground</a>
+      <!-- <a href="/playground">Playground</a> -->
     </nav>
     <ch-button class="kh-btn-pill" transition:persist id="tokens-toggle" shows="token-pane"><span class="tok-dot" aria-hidden="true"></span>customize</ch-button>
   </div>
