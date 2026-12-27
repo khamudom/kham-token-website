@@ -8,6 +8,8 @@ const title = "Contrast Studio";
 const description = "Edit a color palette, see it applied to a sample interface, and check which text pairs meet WCAG contrast thresholds.";
 const initial = presets[0].colors;
 const results = contrastResults(initial);
+
+return Astro.redirect("/");
 ---
 
 <Base title={`${title} · Kham Udom`} description={description}>
